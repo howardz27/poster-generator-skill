@@ -36,6 +36,7 @@ Extract only fields that help the poster communicate.
 - **Main headline**: shortest accurate title or offer.
 - **Subheadline**: one supporting line when useful.
 - **Key points**: up to 3-5 concise benefits, facts, or details.
+- **Lineup / speakers / guests**: for events, concerts, conferences, and festivals — the performer or speaker list is core content, not secondary detail. Include all named performers/speakers unless the list exceeds 30 entries.
 - **CTA**: register, buy, attend, scan, learn more, download, apply.
 - **Metadata**: date, time, location, price, speaker, brand, product, URL.
 - **Visual subject**: product, person, venue, object, mood, symbol, or abstract concept.
@@ -49,22 +50,49 @@ Extract only fields that help the poster communicate.
 - Long paragraphs that cannot fit on a poster.
 - Multiple CTAs competing with each other.
 - Internal notes, chat noise, signatures, timestamps, navigation text.
+- Organizational affiliations or parenthetical annotations (e.g., company/school names after performer names) — unless the user explicitly requires them or they are the poster's selling point.
 
 ## 4. Control Information Density
 
+### Step A: Assess Input Structure
+
+Before applying density limits, determine the compression level from the input's structural characteristics — not word count:
+
+- **Structured input** (bullet points, schedule, lineup, table, or clearly segmented sections with named entities): Apply light filtering only — remove obvious noise (boilerplate, internal notes) but preserve all named entities, facts, and structured items. Do not artificially cap key points.
+- **Semi-structured input** (mix of prose paragraphs and key facts, or a brief with some narrative explanation): Apply moderate compression — keep all named entities (people, brands, places) and key facts; trim explanatory prose and redundant descriptions.
+- **Unstructured long-form input** (articles, essays, reports, meeting transcripts, multi-paragraph descriptions): Apply the long-text compression rules in Step D below.
+
+### Step B: Classify by Content Type
+
+Different content types have different "core information":
+
+| Content type | Must show (in addition to headline/CTA/metadata) |
+|---|---|
+| Music festival / concert / performance | Full performer/band lineup per session/day |
+| Conference / summit / workshop | Speaker names and talk titles |
+| Product launch | Product name, key specs, price |
+| Recruitment | Role title, key requirements, compensation highlights |
+| Promotion / sale | Offer details, discount amount, valid period |
+| Course / training | Instructor, schedule, key topics |
+
+If the content type has a "Must show" rule above, that content cannot be moved to "Can show" or "Do not show" regardless of density.
+
+### Step C: Three-Bucket Classification
+
 Classify extracted content into three buckets:
 
-- **Must show**: headline, key offer/message, required time/place/CTA.
-- **Can show**: secondary benefits, short context, supporting labels.
-- **Do not show**: background explanation, redundant details, low-priority paragraphs.
+- **Must show**: headline, key offer/message, required time/place/CTA, AND content-type-specific must-show items from Step B.
+- **Can show**: secondary benefits, short context, supporting labels, organizational affiliations.
+- **Do not show**: background explanation, redundant details, low-priority paragraphs, content that adds no decision value for the audience.
 
-For long text:
+### Step D: Long-Text Compression (only for long input > 2000 chars)
 
 - Use 1 main headline.
 - Use 0-1 subheadline.
-- Use at most 3-5 key points.
+- Use at most 5-8 key points (raised from 3-5 to avoid losing named entities).
 - Move details to footer-style metadata.
 - Prefer a concept poster if exact copy would overload the layout.
+- Even for long text: named performers, speakers, or guests are key points, not details.
 
 ## 5. Missing Information Policy
 
