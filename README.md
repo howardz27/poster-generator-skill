@@ -1,10 +1,10 @@
 # Designer-Grade Poster Skill
 
+**English** · [中文](README.zh.md)
+
 Use online: [https://www.summagraph.com/poster](https://www.summagraph.com/poster)
 
-**English** · [简体中文](README.zh.md)
-
-A portable [Agent Skill](https://agentskills.io) that turns any text into production-ready, designer-grade posters.
+A portable **Agent Skill** that turns any text into production-ready, designer-grade posters.
 
 ![20 poster styles arranged in a 4-row by 5-column grid](examples/poster-grid-en.jpg)
 

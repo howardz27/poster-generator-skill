@@ -1,10 +1,10 @@
 # 设计师级海报 Skill
 
-在线使用：[https://www.summagraph.com/poster](https://www.summagraph.com/poster)
+[English](README.md) · **中文**
 
-[English](README.md) · **简体中文**
+**在线使用：**[https://www.summagraph.com/poster](https://www.summagraph.com/poster)
 
-一个海报生成 [Agent Skill](https://agentskills.io)，能把任意形式的文本转化为生产级、设计师水准的海报。
+一个海报生成 Agent Skill，能把任意形式的文本转化为生产级、设计师水准的海报。
 
 ![20 种海报风格，按 4 行 5 列网格排列](examples/poster-grid-zh.jpg)
 
