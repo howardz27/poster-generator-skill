@@ -11,7 +11,7 @@
 
 1. Large headline or image creates first read.
 2. Column copy provides context.
-3. Metadata and CTA sit in a small typographic lockup.
+3. Source-supplied metadata sits in a small typographic lockup. Source-supplied action copy may appear only as plain text.
 
 ## Text Placement
 

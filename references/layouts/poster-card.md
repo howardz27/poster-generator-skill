@@ -11,7 +11,7 @@
 
 1. Card acts as the main reading container.
 2. Background supports mood without stealing focus.
-3. CTA/details sit inside or directly attached to the card.
+3. Source-supplied details sit inside or directly attached to the card; action copy must remain plain typography without a control-like container.
 
 ## Text Placement
 

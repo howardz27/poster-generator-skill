@@ -25,7 +25,7 @@ Glossy product lighting, halftone dots, screenprint texture, paper cutouts, clea
 ## Composition Rules
 
 - Put the product or offer in the first read.
-- Use clear price/CTA placement.
+- Use clear source-supplied price and offer placement. If action copy is supplied, render it as plain promotional typography without button styling.
 - Keep energy high but hierarchy simple.
 - Use repetition to amplify, not clutter.
 

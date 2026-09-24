@@ -11,7 +11,7 @@
 
 1. Headline announces the event or theme.
 2. Sequence reveals order or agenda.
-3. CTA/details close the poster.
+3. Source-supplied details close the poster.
 
 ## Text Placement
 

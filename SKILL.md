@@ -81,7 +81,7 @@ If found: read, parse, and display a short summary. If not found: continue with 
 
 1. Save source content (file path or paste → `source-{slug}.{ext}`).
 2. Use `references/content-analysis.md` to identify input type, poster goal, audience, channel, language, constraints, and missing information.
-3. Extract only poster-useful fields: headline, subheadline, key points, CTA, metadata, visual subject, tone, and information priority.
+3. Extract only poster-useful fields: headline, subheadline, key points, source-supplied CTA, metadata, visual subject, tone, and information priority. A CTA is extractive-only: leave it empty unless its wording exists in the source. If output language differs, preserve the exact source quote alongside the translated CTA for verification.
 4. Save analysis.
 
 ### Step 2: Generate Structured Poster Content → `structured-content.md`
@@ -91,11 +91,11 @@ Transform `analysis.md` into poster-ready structure:
 1. Main headline / title.
 2. Subheadline or supporting message.
 3. Must-show copy, optional copy, and omitted content.
-4. CTA or intended action.
+4. Source-supplied CTA or intended communication goal. Do not invent action/status copy such as "敬请期待", "了解更多", "立即选购", "Coming soon", "Learn more", or "Shop now".
 5. Metadata, visual subject, brand cues, required text labels.
 6. Production constraints and design instructions.
 
-**Rules**: Markdown only. Preserve required copy verbatim. Do not invent missing facts.
+**Rules**: Markdown only. Preserve required copy verbatim. Do not invent missing facts, CTA copy, or interface/status labels. If the source explicitly supplies a CTA, retain it as static poster copy; later prompt construction must not style it as a clickable button, pill, chip, tab, or input field.
 
 See `references/structured-poster-template.md` for detailed format.
 
@@ -132,6 +132,14 @@ Combine:
 3. Base template from `references/base-prompt.md`.
 4. Structured content from Step 2.
 5. All confirmed output options.
+
+Before rendering, apply this CTA guard to the combined prompt:
+
+1. Verify every CTA against the source. If the output is translated, verify its recorded exact source quote instead.
+2. Remove invented action/status copy even when it appears in headline, subheadline, key points, metadata, or must-show lists rather than the CTA field.
+3. If no CTA is sourced, explicitly tell the renderer to leave the action area empty and invent no action/status wording.
+4. If a CTA is sourced, render it as ordinary static poster typography in a footer or text lockup—no filled/outlined button, rounded rectangle, pill, chip, shadow, arrow, chevron, or cursor icon.
+5. Treat the poster canvas as static print/editorial artwork. Preserve a browser window, dashboard, device mockup, or product UI when the user explicitly requests it as depicted content; only prohibit invented poster-level interaction chrome.
 
 ### Step 6: Generate Image
 

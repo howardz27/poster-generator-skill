@@ -3,7 +3,7 @@
 ## Composition Structure
 
 - Present product as a hero object, shelf row, grid, or curated lineup.
-- Use benefit callouts, price/offer blocks, and CTA around product hierarchy.
+- Use source-supplied benefit callouts and price/offer blocks around the product hierarchy. Do not invent action copy.
 - Keep background controlled so product remains desirable.
 - Use consistent baseline, shadow, and scale logic for multiple products.
 
@@ -11,7 +11,7 @@
 
 1. Product or product collection is first read.
 2. Offer/headline explains value.
-3. Details and CTA guide action.
+3. Source-supplied details complete the product story.
 
 ## Text Placement
 

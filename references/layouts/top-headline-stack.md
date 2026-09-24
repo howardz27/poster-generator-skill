@@ -4,14 +4,14 @@
 
 - Put the main headline in the top third.
 - Place hero image, illustration, or shape system in the middle.
-- Place details and CTA in the lower third.
+- Place source-supplied details in the lower third. If action copy is supplied, keep it as plain typography without a container.
 - Align elements to a clear vertical axis or grid.
 
 ## Hierarchy Rules
 
 1. Headline is the first read.
 2. Image clarifies mood or subject.
-3. Details/CTA complete the action.
+3. Supplied details complete the reading sequence.
 
 ## Text Placement
 

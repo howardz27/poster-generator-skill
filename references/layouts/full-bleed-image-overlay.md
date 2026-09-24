@@ -11,7 +11,7 @@
 
 1. Image mood and subject create immediate impact.
 2. Headline anchors interpretation.
-3. Details/CTA sit in a stable overlay or footer.
+3. Source-supplied details sit in a stable overlay or footer; action copy must remain plain typography, never a UI button.
 
 ## Text Placement
 

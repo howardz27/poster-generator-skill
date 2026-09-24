@@ -20,6 +20,7 @@ Copy required text verbatim.
 - **Subheadline**:
 - **Key points**:
 - **CTA**:
+- **CTA source quote**: Exact wording from the source; required when CTA is translated, otherwise same as CTA or `None`.
 - **Metadata**:
 - **Other required text**:
 

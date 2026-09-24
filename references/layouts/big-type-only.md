@@ -10,7 +10,7 @@
 ## Hierarchy Rules
 
 1. Main words dominate the page.
-2. Secondary phrase or CTA supports the main claim.
+2. A source-supplied secondary phrase supports the main claim.
 3. Metadata sits as a precise small lockup.
 
 ## Text Placement

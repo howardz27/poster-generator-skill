@@ -8,7 +8,7 @@ Create a sleek digital poster built from translucent panels, blurred depth, soft
 
 - Use crisp modern sans-serif typography.
 - Place text inside translucent panels with strong contrast.
-- Keep labels minimal and interface-like without becoming fake UI clutter.
+- Keep labels minimal. Use glass as a compositional material, not as fake interactive UI.
 
 ## Palette
 
@@ -31,4 +31,4 @@ Frosted glass, background blur, subtle border highlights, soft shadow, luminous 
 
 ## Avoid
 
-Random fake UI controls, tiny dashboard text, excessive blur, low contrast, cluttered cards, and generic crypto visuals.
+Random fake UI controls, button-like poster CTA labels, and unrequested interactive chrome. Preserve product UI elements explicitly required by the source. Also avoid tiny dashboard text, excessive blur, low contrast, cluttered cards, and generic crypto visuals.

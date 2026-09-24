@@ -5,7 +5,7 @@
 - Place one dominant subject in the optical center.
 - Keep headline above, below, or tightly integrated with the hero subject.
 - Use symmetrical or near-symmetrical balance with subtle asymmetry for sophistication.
-- Reserve bottom area for date, location, CTA, or sponsor details.
+- Reserve the bottom area for source-supplied date, location, sponsor, or other factual details. If the source includes action copy, typeset it as a plain footer line rather than a button.
 
 ## Hierarchy Rules
 

@@ -4,14 +4,14 @@
 
 - Divide the poster into upper and lower bands.
 - Use one band for hero image or large headline.
-- Use the other band for structured text, details, CTA, or schedule.
+- Use the other band for source-supplied structured text, details, or schedule.
 - Vary band height to create hierarchy.
 
 ## Hierarchy Rules
 
 1. Larger band is the first read.
 2. Smaller band organizes details.
-3. CTA or date receives a clear emphasis inside the detail band.
+3. Source-supplied date or primary detail receives clear emphasis inside the detail band.
 
 ## Text Placement
 

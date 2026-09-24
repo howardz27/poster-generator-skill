@@ -7,7 +7,7 @@ Create a high-conversion product poster using hyperreal product rendering, premi
 ## Typography
 
 - Use clean commercial sans-serif typography.
-- Keep product name, benefit, and CTA direct.
+- Keep the product name and supplied benefits direct. Include action copy only when explicitly provided in the source.
 - Use callouts sparingly and align them with product geometry.
 
 ## Palette
@@ -27,7 +27,7 @@ Studio lighting, glossy highlight, soft shadow, realistic material, liquid/metal
 - Product is the main hero and must look accurate and desirable.
 - Use benefit callouts only where they support conversion.
 - Keep background premium and uncluttered.
-- Make CTA easy to locate.
+- When action copy is supplied, integrate it as a plain typographic footer or caption without button styling.
 
 ## Avoid
 

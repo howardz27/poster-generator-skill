@@ -27,7 +27,7 @@ Photocopy grain, screenprint noise, visible borders, rough paper, hard shadows, 
 - Use chunky blocks and hard edges.
 - Embrace tension, overlap, and deliberate imbalance.
 - Make the headline feel immediate and unavoidable.
-- Keep CTA/details in a brutally clear label or footer.
+- Keep source-supplied details in a brutally clear footer. Never turn action copy into a UI label or button.
 
 ## Avoid
 

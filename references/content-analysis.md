@@ -37,7 +37,7 @@ Extract only fields that help the poster communicate.
 - **Subheadline**: one supporting line when useful.
 - **Key points**: up to 3-5 concise benefits, facts, or details.
 - **Lineup / speakers / guests**: for events, concerts, conferences, and festivals — the performer or speaker list is core content, not secondary detail. Include all named performers/speakers unless the list exceeds 30 entries.
-- **CTA**: register, buy, attend, scan, learn more, download, apply.
+- **CTA**: an exact action phrase explicitly present in the source, such as register, buy, attend, scan, download, or apply. Record its exact source quote when translating it. Otherwise leave CTA empty.
 - **Metadata**: date, time, location, price, speaker, brand, product, URL.
 - **Visual subject**: product, person, venue, object, mood, symbol, or abstract concept.
 - **Tone**: premium, energetic, calm, playful, technical, editorial, urgent, warm.
@@ -100,7 +100,8 @@ Do not invent facts.
 
 - If missing fields are not essential, continue and mark them as omitted.
 - If the poster goal depends on a missing field, ask the user.
-- If no CTA exists, use a neutral action such as "Learn more" only when the user allows rewriting or the source implies it.
+- CTA is extractive-only. If no exact CTA wording exists in the source, leave CTA empty; never add a neutral fallback such as "Learn more", "Coming soon", "Shop now", "了解更多", "敬请期待", or "立即选购".
+- A source-supplied CTA remains ordinary static poster copy. It must not imply a clickable button, pill, chip, tab, or other interactive control.
 - If exact text rendering matters, keep required copy short and flag post-editing risk.
 
 ## 6. `analysis.md` Output Format
