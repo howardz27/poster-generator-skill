@@ -16,7 +16,7 @@ To achieve high visual craft without template repetition or image-asset maintena
    - **Medium & Tactile Craft** (e.g., hard side-lit macro photography + dry ink brushstrokes, aged kraft halftone screenprint, layered cotton paper relief)
    - **Typography Skeleton** (e.g., ultra-condensed distressed display type, geometric grotesque sandwich type, dry-brush vertical calligraphy)
    - **Contrast & Material Grammar** (e.g., deep dark ground + 1 saturated primary accent + 1 sharp highlight)
-   - **Anti-Degradation (`A 而非 B`)**: Explicitly names the generic AI failure mode to avoid.
+   - **Trigger Anchors**: High-precision, de-themed craft & composition phrases ready to weave directly into the image prompt.
 3. **Open Theme Variables (Decided Fresh Per Brief)**: For every new poster, derive these freshly from the user's topic, copy density, and aspect ratio so two posters using the same style card never look like swapped templates:
    - **Design Device (设计装置)**: A content-specific visual concept transforming the subject (not a generic stock object).
    - **Theme Palette**: Color harmony grounded in the topic rather than a hardcoded card palette.
@@ -58,7 +58,7 @@ Follow `references/prompt-recipe.md` strictly:
 1. **Opening Line**: `一张【题材】海报，【风格名】——` (anchors medium immediately).
 2. **Gene + Variable Scene Block**: Concrete positive description of medium, tactile cues, theme palette, composition skeleton, subject action/crop/bleed, lighting, and purposeful 2nd-layer details. Avoid percentage coordinates and avoid "leave giant empty blank boxes".
 3. **Verbatim Copy Block (Native Typography)**: List every visible text item inside `“双引号”` paired with explicit position + typography/color treatment (e.g., `顶部一整行顶天立地冷银白超粗磨损大字：“午夜噪浪”`).
-4. **Anti-Degradation (`A 而非 B`) & Guardrail Footer**: Close with the card's `A 而非 B` anchor plus strict verbatim-text guardrail.
+4. **Guardrail Footer**: Close with orientation/aspect and the strict verbatim-text guardrail.
 
 ### Step 4: Render via `image-gen` (Default: MiniMax H3)
 Invoke `image-gen`'s `scripts/seedream.py` directly (default `-m h3`):
@@ -80,7 +80,7 @@ python3 ~/.claude/skills/image-gen/scripts/seedream.py \
 1. **Inspect the generated `poster.png`** with an image-reading tool. Check:
    - **Copy accuracy**: Every Chinese/English character, digit, and punctuation mark matches the brief with zero typos or duplicated words.
    - **Layout & legibility**: No unintended subject-over-text occlusion, strong contrast on small copy, clean margins.
-   - **Craft**: Matches the card's tactile medium and `A 而非 B` bar; zero invented QR codes, watermarks, or fake UI buttons.
+   - **Craft**: Matches the card's tactile medium and trigger anchors; zero invented QR codes, watermarks, or fake UI buttons.
 2. If any defect is found, diagnose the exact root cause in `prompts/poster.md`, fix it, and regenerate once (max 2 renders per poster by default).
 3. Deliver the final clickable path to `poster/{topic-slug}/poster.png` and a brief summary (style card used, chosen variables, aspect, backend).
 

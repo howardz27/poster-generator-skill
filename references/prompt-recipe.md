@@ -18,7 +18,7 @@ Immediately lock the medium before describing any objects:
 Write concrete positive visual descriptions—**no percentage coordinates, no "keep 40% completely empty blank area"**:
 1. **【风格基因】**: State the card's tactile medium, lighting, ink/paper craft, and font skeleton.
 2. **【本次主题变量】**: State this poster's specific **theme palette** (explicitly excluding cliché colors if needed), **composition skeleton**, **subject + concrete action verb + bleed/crop** (e.g., `从右下向左上方大角度蹬踏冲入`, `左右下三边出血`), **type-subject interlock** (e.g., `部分水珠飞跃在左侧白色大字笔画前方`), and **purposeful 2nd-layer craft details** (wordless ticks, halftone shadows, creases, steam).
-3. **【A 而非 B 反向锚】**: Name the exact generic degradation to avoid (e.g., `像顶级运动品牌旗舰灯箱广告，而非电商白底图或固定套壳模板`), followed by orientation & aspect (`竖版3:4。` / `横版16:9。`).
+3. **【触发锚词与画幅】**: Weave the card's de-themed trigger anchors naturally into the scene description (positive visual language first; only add concise material guardrails like `无折痕`/`无褶皱` when the card requires them), followed by orientation & aspect (`竖版9:16。` / `竖版3:4。` / `横版16:9。`).
 
 ### Part 3: Verbatim Copy Map (One line per text group)
 List every text element inside `“双引号”` with **exact position + typography + color + scale**:
@@ -40,7 +40,7 @@ List every text element inside `“双引号”` with **exact position + typogra
 
 ### Medium & Texture（媒介与质感）
 - **丝网版画**：复古四色平涂丝网版画、细腻旧纸纤维、油墨颗粒、轻微套色错位、绝无平滑数码渐变
-- **工业网点做旧**：旧米白做旧厚纸、四角磨损、十字折痕、半写实黑色粗描边网点插画、错位单色半调网点阴影
+- **工业网点说明书**：平整旧米白特种纸底无中间折痕、半写实黑色粗描边网点插画、错位单色半调网点阴影、边缘无字测量标尺与十字准星
 - **硬核商业棚拍**：极深暗调硬侧光超近景商业摄影、锐利质感、动态飞溅细节、真实油光与薄蒸汽
 - **手绘涂鸦贴纸**：清新纯色纸底、粗黑手写马克笔抖动线条、厚实白色贴纸剪影外边、亮色手绘胶带与撕纸边缘
 - **手作黏土**：圆润哑光黏土与厚卡纸微缩立体场景、手工压痕、柔和阴影、玩具般比例、绝无塑料反光

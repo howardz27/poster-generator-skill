@@ -1,7 +1,7 @@
 # Art Direction: Gene vs. Variable Separation
 
 Every poster combines **two layers**:
-- **Locked Genes** (from `references/styles/<style>.md`): medium, tactile craft, typography skeleton, contrast rule, and `A 而非 B` guardrail.
+- **Locked Genes** (from `references/styles/<style>.md`): medium, tactile craft, typography skeleton, contrast rule, and de-themed trigger anchors.
 - **Dynamic Variables** (decided freshly here for each brief): design device, theme palette, composition skeleton, and decorative restraint.
 
 Never copy a previous poster's exact palette, corner badges, or layout just because it used the same style card.

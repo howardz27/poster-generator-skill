@@ -1,6 +1,6 @@
 # Visual Grammar Style Index (36 De-Themed Styles)
 
-Select a style by the **visual behavior, medium, and emotional energy** the brief needs—never by a single narrow industry. After selecting an ID, read `references/styles/<id>.md` for its locked genes, open variables, and `A 而非 B` guardrails.
+Select a style by the **visual behavior, medium, and emotional energy** the brief needs—never by a single narrow industry. After selecting an ID, read `references/styles/<id>.md` for its locked genes, open variables, and trigger anchors.
 
 | Style ID | 中文名 | Locked Medium & Typography Gene | Great Fits (Cross-Domain) |
 |---|---|---|---|
