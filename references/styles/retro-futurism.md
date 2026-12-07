@@ -1,34 +1,15 @@
-# Retro Futurism
+# `retro-futurism`（复古未来主义风）
 
-## Intent
+## 锁定基因（Style Genes）
+- **媒介与工艺**：**1950s–1960s 乐观太空时代复古丝网插画海报**——四边带做旧磨损纸纹与轻微泛黄油墨颗粒；前景是仰望未来的复古纪实插画人物特写（如透明头盔宇航员/探索者），中远景是巨型橙红星球、冲天火箭尾焰与流线型科幻穹顶建筑群，充满复古浪漫与宏大探索感。
+- **字体骨架**：带**动感斜向星轨弧线与星芒穿绕**的复古粗斜体标题（极具 50 年代科幻电影与太空海报张力），副标用紧凑全大写复古无衬线排在左侧深色留白区。
+- **对比法则**：经典三色复古丝网油墨——深青蓝（Teal Navy）+ 炽热宇航橙红（Rocket Orange）+ 暖米白（Warm Cream），色彩浓郁复古而不艳俗。
 
-Create a nostalgic-yet-modern poster blending vintage space-age optimism, analog technology, warm gradients, and contemporary polish.
+## 开放变量（Theme Variables — 每次按主题重选）
+- **探索主题**：太空/天文展、科幻影展、科技大会、未来城市展览、复古潮流品牌、电子音乐节；前景人物与远景未来建筑随主题变化。
 
-## Typography
+## 触发锚词
+`1950年代乐观太空时代复古丝网插画海报`、`做旧纸纹与边缘磨损印刷颗粒`、`深青蓝配炽热宇航橙与暖米白三色复古平涂`、`仰望未来的复古插画人物与科幻穹顶火箭`、`星轨弧线穿绕的动感复古粗斜体大字`
 
-- Use rounded geometric type, vintage sci-fi display, or clean sans-serif with retro spacing.
-- Keep typography bold and readable.
-- Use small metadata like a vintage label or mission tag.
-
-## Palette
-
-Burnt orange, cream, teal, midnight blue, mustard, dusty pink, chrome, warm sunset gradients.
-
-## Imagery
-
-Planets, orbits, grids, retro screens, chrome devices, star fields, sunrise horizons, analog machinery.
-
-## Texture / Material
-
-Film grain, airbrush gradients, screenprint dots, old paper, chrome, CRT glow.
-
-## Composition Rules
-
-- Combine vintage motifs with modern spacing.
-- Use one strong retro-future symbol.
-- Keep the poster optimistic, cinematic, and clean.
-- Avoid pure nostalgia by preserving contemporary hierarchy.
-
-## Avoid
-
-Overcrowded space clichés, unreadable novelty fonts, excessive stars, cheap synthwave tropes, and muddy retro colors.
+## 反向锚（A 而非 B）
+像 1950–1960 年代黄金时代科幻与太空探索经典丝网海报，**而非**土味 80 年代粉紫网格配霓虹跑车的廉价蒸汽波。

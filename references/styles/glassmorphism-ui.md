@@ -1,34 +1,16 @@
-# Glassmorphism UI
+# `glassmorphism-ui`（柔光毛玻璃界面风）
 
-## Intent
+## 锁定基因（Style Genes）
+- **媒介与工艺**：清透梦幻的**蓝紫与粉蓝弥散发光球体柔和渐变背景**；画面中下部斜向错落悬浮多层高透柔光磨砂玻璃圆角界面卡片，每层玻璃带有**清晰的半透明发亮白色边框、真实背景高斯磨砂模糊透视、柔和波浪/山峦光影与极简清透线性图标**，前景边缘点缀半透明发光玻璃气泡球，轻盈通透、层次分明。
+- **字体骨架**：左上角留白区排布极度干净现代的纯白粗体无衬线主标题、上方极细疏排类别小字、下方简洁清晰的说明正文，科技感与现代设计感极强。
+- **对比法则**：清透发光的冷蓝、薰衣草紫与柔和粉白渐变光场 + 纯白极简字体 + 晶莹半透明磨砂玻璃层。
 
-Create a sleek digital poster built from translucent panels, blurred depth, soft gradients, and clean product-interface hierarchy.
+## 开放变量（Theme Variables — 每次按主题重选）
+- **色场与界面内容**：AI/设计系统可用蓝紫粉光场，健康/生态科技可用青绿薄荷光场，音频/创意软件可用琥珀紫蓝光场；玻璃卡片内的抽象图形（声波、折线、山峰、图层）随主题定制。
+- **适用题材**：AI 产品发布、UI/设计系统大会、SaaS/软件新品、数字工具、科技教育。
 
-## Typography
+## 触发锚词
+`清透蓝紫弥散发光球体渐变背景`、`多层斜向悬浮高透柔光磨砂玻璃圆角卡片`、`发亮白色玻璃描边与真实背景柔和雾化透视`、`极简发光线性图标与透明玻璃球前景`、`左上角干净现代纯白粗体无衬线标题`
 
-- Use crisp modern sans-serif typography.
-- Place text inside translucent panels with strong contrast.
-- Keep labels minimal. Use glass as a compositional material, not as fake interactive UI.
-
-## Palette
-
-Soft gradients: blue, violet, cyan, mint, charcoal, frosted white, silver. Support dark or light modes.
-
-## Imagery
-
-Glass cards, blurred blobs, abstract product panels, icons, floating dashboard-like modules, soft 3D objects.
-
-## Texture / Material
-
-Frosted glass, background blur, subtle border highlights, soft shadow, luminous gradient, depth layers.
-
-## Composition Rules
-
-- Use one hero panel and a few supporting cards.
-- Keep transparency effects legible.
-- Maintain generous padding and rounded geometry.
-- Use depth to guide attention, not decorate everything.
-
-## Avoid
-
-Random fake UI controls, button-like poster CTA labels, and unrequested interactive chrome. Preserve product UI elements explicitly required by the source. Also avoid tiny dashboard text, excessive blur, low contrast, cluttered cards, and generic crypto visuals.
+## 反向锚（A 而非 B）
+像一线设计系统与现代科技产品发布会的柔光毛玻璃主视觉，**而非**杂乱截图、厚重暗黑塑料按钮或刺眼廉价霓虹。

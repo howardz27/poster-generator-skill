@@ -1,34 +1,16 @@
-# Swiss Editorial
+# `swiss-editorial`（瑞士国际主义网格风）
 
-## Intent
+## 锁定基因（Style Genes）
+- **媒介与工艺**：**极度纯净平滑的亮白平面底面（锋利干净，完全不需要任何粗糙纸纹、凹凸肌理或做旧颗粒）**，画面上清晰可见极细的红色数学网格参考线（精确划分列网与行网）；由**一块纯正瑞士红正方形色块**与一张**严丝合缝锁死在网格中的高反差黑白摄影**共同构成极具张力的不对称现代构图。
+- **字体骨架**：左上角巨幅紧凑纯墨黑无衬线堆叠大标题（Helvetica / Neue Haas 气质）压住网格线；左下角一枚**巨型瑞士红粗体编号（如 `01`）**；右上与右下按网格列精密左对齐排布极克制的细小栏文与极短黑横线。
+- **对比法则**：极端克制的经典瑞士三色——极净纯白底 + 纯墨黑 + 高纯度瑞士朱红，理性、锋利、秩序感无敌。
 
-Create a refined, typography-led poster with strict grid discipline, asymmetry, clarity, and modern editorial restraint.
+## 开放变量（Theme Variables — 每次按主题重选）
+- **网格摄影与专色**：黑白雪山、粗野主义建筑、乐器局部、工业设计器物；专色默认瑞士红，也可按主题换为国际克莱因蓝或包豪斯明黄。
+- **适用题材**：设计展、建筑展、学术论坛、文化机构年报、古典音乐会、品牌方法论海报。
 
-## Typography
+## 触发锚词
+`极度纯净平滑亮白平面底面绝无纸张凹凸肌理`、`清晰可见的极细红色数学网格参考线`、`左上巨幅紧凑纯黑现代无衬线堆叠大字`、`网格中跨格叠压的高纯度瑞士红正方形`、`严丝合缝嵌在网格中的高反差黑白摄影`、`左下巨型瑞士红编号与精密左对齐极小栏文`
 
-- Use clean neo-grotesk or grotesk sans-serif direction.
-- Favor strong scale contrast: oversized headline, compact metadata.
-- Use left alignment, asymmetric placement, and disciplined baseline rhythm.
-- Avoid decorative fonts and excessive type effects.
-
-## Palette
-
-Neutral base: white, warm white, black, charcoal, gray. Add one precise accent such as red, cobalt, acid green, or orange.
-
-## Imagery
-
-Use one restrained image, abstract crop, simple object, or no image. Imagery should support the typographic grid, not dominate it.
-
-## Texture / Material
-
-Mostly clean matte paper or subtle print grain. Keep surface treatment minimal.
-
-## Composition Rules
-
-- Use visible or implied grid columns.
-- Keep text blocks aligned and intentional.
-- Use rules, numbers, or small labels sparingly.
-
-## Avoid
-
-Centered generic flyer layouts, random decoration, too many colors, fake Swiss clichés, illegible tiny type, and cluttered backgrounds.
+## 反向锚（A 而非 B）
+像苏黎世设计博物馆馆藏级瑞士国际主义网格海报，**而非**粗糙水彩纸肌理、呆板空洞的企业 PPT 封面或无网格随意摆字。

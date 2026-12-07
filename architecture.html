@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Poster Generator Skill 架构与工作原理可视化</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --card: #ffffff;
+    --ink: #161618;
+    --muted: #5c5c63;
+    --line: #e4e3dc;
+    --accent: #d93829;
+    --blue: #2563eb;
+    --green: #1f8a4c;
+    --amber: #d97706;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 36px 24px 80px; }
+  .hero { background: #141417; color: #fff; border-radius: 20px; padding: 36px 38px; margin-bottom: 28px; position: relative; overflow: hidden; }
+  .hero-kicker { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #a1a1aa; margin-bottom: 10px; }
+  .hero h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.25; }
+  .hero p { margin: 0 0 24px; color: #d4d4d8; max-width: 820px; font-size: 15px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 14px 16px; }
+  .kpi .v { font-size: 24px; font-weight: 700; color: #fff; }
+  .kpi .k { font-size: 12px; color: #a1a1aa; margin-top: 3px; }
+
+  .sec { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 28px; margin-bottom: 24px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .sec-head h2 { margin: 0; font-size: 20px; }
+  .sec-head span { font-size: 12.5px; color: var(--muted); }
+
+  /* Pipeline interactive diagram */
+  .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
+  .step { border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; cursor: pointer; background: #fafaf7; transition: all .15s ease; position: relative; }
+  .step:hover { border-color: #999; transform: translateY(-2px); }
+  .step.active { border-color: var(--ink); background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.07); }
+  .step-num { display: inline-block; font-size: 11px; font-weight: 700; background: var(--ink); color: #fff; padding: 2px 7px; border-radius: 999px; margin-bottom: 8px; }
+  .step h3 { margin: 0 0 6px; font-size: 15px; }
+  .step p { margin: 0; font-size: 12px; color: var(--muted); }
+  .step-detail { background: #f8f8f5; border-left: 4px solid var(--ink); border-radius: 0 10px 10px 0; padding: 16px 18px; font-size: 13.5px; }
+  .step-detail strong { color: var(--ink); }
+  .step-detail code { background: #ecebe4; padding: 2px 6px; border-radius: 4px; font-size: 12.5px; }
+
+  /* Gene vs Variable */
+  .gv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .gv-box { border-radius: 12px; padding: 18px; border: 1px solid var(--line); }
+  .gv-box.gene { background: #fdf6f5; border-color: #f3cbc7; }
+  .gv-box.var { background: #f3f7fe; border-color: #c7dafb; }
+  .gv-box h3 { margin: 0 0 10px; font-size: 16px; }
+  .gv-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .gv-box li { margin-bottom: 6px; }
+  .demo-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .demo-item { background: #fafaf7; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+  .demo-item img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 7px; cursor: zoom-in; display: block; }
+  .demo-item .cap { font-size: 11.5px; color: #333; margin-top: 6px; line-height: 1.4; }
+
+  /* Prompt Anatomy */
+  .anatomy { display: flex; flex-direction: column; gap: 10px; }
+  .p-block { border-radius: 10px; padding: 12px 14px; font-size: 13px; border-left: 4px solid; }
+  .p-1 { background: #fef3f2; border-color: var(--accent); }
+  .p-2 { background: #eff6ff; border-color: var(--blue); }
+  .p-3 { background: #ecfdf5; border-color: var(--green); }
+  .p-4 { background: #fffbeb; border-color: var(--amber); }
+  .p-tag { font-size: 11.5px; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* Comparison Table & Latency Bars */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { background: #fafaf7; font-weight: 600; }
+  .win { color: var(--green); font-weight: 700; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 13px; }
+  .bar-label { width: 210px; flex-shrink: 0; font-weight: 500; }
+  .bar-track { flex: 1; height: 24px; background: #eeeeea; border-radius: 6px; overflow: hidden; display: flex; }
+  .bar-agent { background: #3b82f6; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+  .bar-h3 { background: #10b981; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+  .bar-val { width: 70px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* 36 Styles Matrix */
+  .g-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .g-btn { border: 1px solid var(--line); background: #fafaf7; color: #333; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; cursor: pointer; }
+  .g-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
+  .s-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+  .s-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+  .s-card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; cursor: zoom-in; background: #eee; }
+  .s-body { padding: 10px 12px; }
+  .s-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .s-top code { font-size: 11px; background: #f2f2ee; padding: 2px 5px; border-radius: 4px; }
+  .s-top span { font-size: 10.5px; color: var(--muted); }
+  .s-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .s-gene { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+
+  /* Lightbox */
+  #lb { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(12,12,14,.92); backdrop-filter: blur(4px); align-items: center; justify-content: center; flex-direction: column; padding: 24px; }
+  #lb.open { display: flex; }
+  #lb img { max-width: 90vw; max-height: 82vh; border-radius: 10px; box-shadow: 0 12px 44px rgba(0,0,0,.65); }
+  #lb-cap { color: #f2f2f0; margin-top: 12px; font-size: 14px; }
+  #lb-close { position: fixed; top: 18px; right: 24px; color: #fff; font-size: 28px; cursor: pointer; background: rgba(255,255,255,.14); border: none; border-radius: 50%; width: 42px; height: 42px; }
+
+  @media (max-width: 900px) {
+    .kpi-grid, .pipe, .gv-grid, .demo-strip { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-kicker">Poster Generator Skill · Architecture &amp; Principles</div>
+    <h1>纯 Text-Only + 去题材化视觉语法卡（基因与变量分离）</h1>
+    <p>
+      从「写死布局模板 / 依赖第三方参考图」彻底进化为「<strong>风格基因锁定 + 主题变量动态展开</strong>」的轻量纯文范式，默认直连 <code>image-gen</code> 的 <strong>MiniMax H3 (<code>-m h3</code>)</strong> 原生中文渲染，实现零图片资产包袱、跨题材强泛化与高密度商用级海报直出。
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="v">36 种</div><div class="k">去题材化视觉语法卡（1-to-1 索引）</div></div>
+      <div class="kpi"><div class="v">72 / 72</div><div class="k">全量中英文高密度实测一次通过率 (100%)</div></div>
+      <div class="kpi"><div class="v">~12.4s</div><div class="k">MiniMax H3 单次 1536×2048 平均生图耗时</div></div>
+      <div class="kpi"><div class="v">0 资产</div><div class="k">纯 Text-Only · 零母版维护 · 零版权风控</div></div>
+    </div>
+  </section>
+
+  <!-- 1. PIPELINE -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>1. 端到端 5 步执行工作流（点击各节点查看内部机制）</h2>
+      <span>文件结构：SKILL.md + references/{style-index, art-direction, prompt-recipe}.md + 36 张 styles/*.md</span>
+    </div>
+    <div class="pipe">
+      <div class="step active" onclick="selectStep(0, this)">
+        <span class="step-num">STEP 1</span>
+        <h3>提取与锁死事实</h3>
+        <p>分离原话文案与设计指令，严禁编造日期/价格/二维码/假按钮。</p>
+      </div>
+      <div class="step" onclick="selectStep(1, this)">
+        <span class="step-num">STEP 2</span>
+        <h3>选卡 &amp; 展开变量</h3>
+        <p>按情绪与信息密度选 1 张视觉语法卡，现场决定 4 大动态变量。</p>
+      </div>
+      <div class="step" onclick="selectStep(2, this)">
+        <span class="step-num">STEP 3</span>
+        <h3>4 段式纯文组装</h3>
+        <p>开头定媒介 → 基因+变量场景 → 双引号逐项标字形 → A 而非 B。</p>
+      </div>
+      <div class="step" onclick="selectStep(3, this)">
+        <span class="step-num">STEP 4</span>
+        <h3>MiniMax H3 渲染</h3>
+        <p>直连 image-gen <code>-m h3</code>，自动映射画幅像素，原生渲染中英文。</p>
+      </div>
+      <div class="step" onclick="selectStep(4, this)">
+        <span class="step-num">STEP 5</span>
+        <h3>强制视觉 QA</h3>
+        <p>实际读图验字、查遮挡与质感，发现缺陷精准修正后最多重出 1 次。</p>
+      </div>
+    </div>
+    <div class="step-detail" id="step-detail"></div>
+  </section>
+
+  <!-- 2. GENE VS VARIABLE -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>2. 核心原理：基因锁定 × 变量开放（为什么既高级又不雷同？）</h2>
+      <span>解决旧版「一选同风格就长得像换皮模板」和「跨题材失灵」两大痛点</span>
+    </div>
+    <div class="gv-grid">
+      <div class="gv-box gene">
+        <h3>🔴 锁定在风格卡内（Style Genes · 决定“像谁做的”）</h3>
+        <ul>
+          <li><strong>媒介与表面工艺</strong>：如极净无纸纹纯白底、四色平涂丝网颗粒、物理磨砂光学玻璃、哑光黏土压痕。</li>
+          <li><strong>字体骨架语言</strong>：如超粗压缩磨损字、几何怪诞三明治黑字、日式明朝竖排、厚白边贴纸手写字。</li>
+          <li><strong>色彩对比法则</strong>：只规定色数与对比关系（如“暗底 + 1 主撞色 + 1 强调色”），不锁死具体颜色。</li>
+          <li><strong>反向锚（A 而非 B）</strong>：精准点名模型最易退化的平庸画法（如“而非电商白底图 / 廉价蒸汽波 / 粗糙水彩纸”）。</li>
+        </ul>
+      </div>
+      <div class="gv-box var">
+        <h3>🔵 每次按 Brief 现场决断（Theme Variables · 决定“千人千面”）</h3>
+        <ul>
+          <li><strong>核心设计装置（Design Device）</strong>：把主题物转化成视觉意象（旧书变山谷悬桥、羽面变观鸟地图、针脚长成植物）。</li>
+          <li><strong>主题色盘（Theme Palette）</strong>：随题材情绪动态替换（跑鞋电光蓝×荧光黄、摇滚品红×冷银、咖啡黑棕×琥珀橙）。</li>
+          <li><strong>构图骨架（Composition）</strong>：按文案密度与画幅（3:4 / 16:9 / 1:1）动态选上下三明治、左右破框、居中爆发或留白偏心。</li>
+          <li><strong>装饰克制</strong>：有价格/规格才加角标或引线，绝不机械套用固定边框。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="demo-strip">
+      <div class="demo-item">
+        <img src="eval/paradigm-v7/v8-grammar-test/01-sneaker-blue-vertical.png" onclick="openLb(this.src, 'dark-brush-impact · 跑鞋（电光蓝×荧光黄｜左字右冲）')" />
+        <div class="cap"><strong>同卡变体 ①</strong>：<code>dark-brush-impact</code> 做运动跑鞋（电光蓝 + 左字右冲）</div>
+      </div>
+      <div class="demo-item">
+        <img src="eval/paradigm-v7/v8-grammar-test/02-livehouse-magenta-sandwich.png" onclick="openLb(this.src, 'dark-brush-impact · 摇滚演出（品红×冷银｜上下三明治）')" />
+        <div class="cap"><strong>同卡变体 ②</strong>：同卡做摇滚演出（品红 + 上下三明治劈裂）</div>
+      </div>
+      <div class="demo-item">
+        <img src="eval/paradigm-v7/v8-grammar-test/03-coffee-amber-center.png" onclick="openLb(this.src, 'dark-brush-impact · 重烘咖啡（深棕×琥珀橙｜居中液浪穿字）')" />
+        <div class="cap"><strong>同卡变体 ③</strong>：同卡做精品咖啡（琥珀橙 + 居中液浪穿字）</div>
+      </div>
+      <div class="demo-item">
+        <img src="eval/paradigm-v7/v8-grammar-test/04-matcha-halftone-cross.png" onclick="openLb(this.src, 'halftone-editorial-spec · 跨界抹茶拿铁拆解')" />
+        <div class="cap"><strong>跨界泛化</strong>：<code>halftone-editorial-spec</code> 工业网点跨界做抹茶拆解</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PROMPT ANATOMY -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>3. 4 段式纯文 Prompt 组装协议（高出图率与原生文字准确率的秘密）</h2>
+      <span>实测规律：动词/裁切比百分比坐标有效；逐项双引号标字形彻底告别系统黑体</span>
+    </div>
+    <div class="anatomy">
+      <div class="p-block p-1">
+        <div class="p-tag">Part 1 · 开头定调句（决定全局媒介，模型注意力最高权重）</div>
+        <code>一张【具体题材】海报，【风格中文名】——</code>
+      </div>
+      <div class="p-block p-2">
+        <div class="p-tag">Part 2 · 风格基因 + 主题动态变量场景段（禁止写百分比留白框）</div>
+        先写 <strong>【风格基因】</strong>（媒介、纸面/光影、字形骨架），再写 <strong>【本次主题变量】</strong>（定制色盘、构图骨架、主体动词与三边出血、前景与文字的空间穿插、无字二层工艺细节），最后收一句 <strong>【A 而非 B】</strong> + 画幅比例（<code>竖版3:4。</code> / <code>横版16:9。</code>）。
+      </div>
+      <div class="p-block p-3">
+        <div class="p-tag">Part 3 · 双引号逐项文案映射表（原生中英文 100% 准确关键）</div>
+        每一组文字单独成行，写清 <code>&lt;位置&gt; + &lt;颜色/字形描述&gt;：“精确原话文案”</code> —— 例如：<code>顶部三行巨幅极粗紧凑纯黑现代无衬线大字：“宇树科技”“科创板”“正式上市”</code>。
+      </div>
+      <div class="p-block p-4">
+        <div class="p-tag">Part 4 · 防幻觉与防套壳安全尾注（固定兜底）</div>
+        <code>画面文字仅使用双引号内的文案，逐字准确、清晰无乱码、每项只出现一次，不画引号，不把设计描述写成文字，不添加二维码、水印、伪造标志或额外按钮。</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EMPIRICAL DECISIONS & LATENCY -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>4. 技术选型依据与线上部署耗时拆解</h2>
+      <span>基于 v7 范式实验、v8 pi+DeepSeek v4.1 Flash 端到端实测与 v11 全量 72 张压测</span>
+    </div>
+    <table style="margin-bottom: 22px;">
+      <thead><tr><th>对比维度</th><th>旧版 / 备选方案</th><th>当前终极方案</th><th>实测胜出依据</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>生成范式</strong></td>
+          <td>原图 <code>-i</code> 迁移 / 自有母版双轨</td>
+          <td class="win">纯 Text-Only + 视觉语法卡</td>
+          <td>原图 <code>-i</code> 触发版权拒答且画幅受限、易模板雷同；纯 Text-Only 基因变量分离后完成度齐平且零资产维护。</td>
+        </tr>
+        <tr>
+          <td><strong>生图后端</strong></td>
+          <td>Seedream 5.0 Flash (<code>5.0flash</code>)</td>
+          <td class="win">MiniMax H3 (<code>h3</code>)</td>
+          <td>H3 更快（~12.4s vs ~14.6s）、0 版权误杀、版式碰撞极少、高密度中英文与数字准确率最高（72/72 一次通过）。</td>
+        </tr>
+        <tr>
+          <td><strong>文字排版</strong></td>
+          <td>本地 PIL 覆盖系统黑体/宋体</td>
+          <td class="win">生图模型原生渲染 + 视觉 QA</td>
+          <td>系统字体会瞬间摧毁海报风格感；MiniMax H3 原生渲染手写/磨损/书法/明朝体与多行小字已达商用级准确率。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin: 0 0 12px; font-size: 15px;">上线链路耗时拆解（pi + DeepSeek v4.1 Flash + Poster Skill + MiniMax H3）</h3>
+    <div class="bar-row">
+      <div class="bar-label">实测均值（含 2–3 次重试）</div>
+      <div class="bar-track">
+        <div class="bar-agent" style="width:74.9%">Agent 思考+工具+切图 72.7s</div>
+        <div class="bar-h3" style="width:25.1%">H3 24.4s</div>
+      </div>
+      <div class="bar-val">97.1s</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">一次过实测（无重试用例）</div>
+      <div class="bar-track">
+        <div class="bar-agent" style="width:38%">Agent 37.1s</div>
+        <div class="bar-h3" style="width:12.4%">H3 12.0s</div>
+      </div>
+      <div class="bar-val">49.1s</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">线上优化目标（内联文档+限1次）</div>
+      <div class="bar-track">
+        <div class="bar-agent" style="width:20%">Agent ~18s</div>
+        <div class="bar-h3" style="width:12.4%">H3 ~12s</div>
+      </div>
+      <div class="bar-val" style="color:var(--green)">~30s</div>
+    </div>
+  </section>
+
+  <!-- 5. 36 STYLES MATRIX -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>5. 全量 36 种去题材化视觉语法卡全景图谱</h2>
+      <span>点击分类筛选 · 点击任意成品图放大预览</span>
+    </div>
+    <div class="g-filters"><button class="g-btn active" onclick="filterGroup('all', this)">全部 (36)</button><button class="g-btn" onclick="filterGroup('商业冲击与潮流', this)">商业冲击与潮流 (5)</button><button class="g-btn" onclick="filterGroup('现代主义与编辑', this)">现代主义与编辑 (6)</button><button class="g-btn" onclick="filterGroup('科技与未来界面', this)">科技与未来界面 (3)</button><button class="g-btn" onclick="filterGroup('东方美学与水彩', this)">东方美学与水彩 (6)</button><button class="g-btn" onclick="filterGroup('高密度信息与路径', this)">高密度信息与路径 (6)</button><button class="g-btn" onclick="filterGroup('概念隐喻与手作', this)">概念隐喻与手作 (10)</button></div>
+    <div class="s-grid">
+        <div class="s-card" data-group="商业冲击与潮流">
+          <img src="eval/v11-full-37-bilingual/zh/dark-brush-impact.png" loading="lazy" onclick="openLb(this.src, 'dark-brush-impact — 暗调笔刷冲击风')" />
+          <div class="s-body">
+            <div class="s-top"><code>dark-brush-impact</code><span>商业冲击与潮流</span></div>
+            <div class="s-title">暗调笔刷冲击风</div>
+            <div class="s-gene">极深暗调硬侧光近景摄影 + 豪放干笔刷痕 + 超粗压缩磨损大字</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="商业冲击与潮流">
+          <img src="eval/v11-full-37-bilingual/zh/kinetic-action-type.png" loading="lazy" onclick="openLb(this.src, 'kinetic-action-type — 动感运动巨字穿插风')" />
+          <div class="s-body">
+            <div class="s-top"><code>kinetic-action-type</code><span>商业冲击与潮流</span></div>
+            <div class="s-title">动感运动巨字穿插风</div>
+            <div class="s-gene">高速快门户外硬光运动摄影 + 满出血奶油白巨字被主体水花穿透 + 运动日志栏与斜杠条</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="商业冲击与潮流">
+          <img src="eval/v11-full-37-bilingual/zh/pop-burst-commercial.png" loading="lazy" onclick="openLb(this.src, 'pop-burst-commercial — 高饱和波普爆炸风')" />
+          <div class="s-body">
+            <div class="s-top"><code>pop-burst-commercial</code><span>商业冲击与潮流</span></div>
+            <div class="s-title">高饱和波普爆炸风</div>
+            <div class="s-gene">高饱和纯色底 + 漫画速度线/爆炸框 + 粗黑描边硬阴影贴纸大字 + 夸张角色</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="商业冲击与潮流">
+          <img src="eval/v11-full-37-bilingual/zh/editorial-hero-photo.png" loading="lazy" onclick="openLb(this.src, 'editorial-hero-photo — 编辑型大主体商业摄影风')" />
+          <div class="s-body">
+            <div class="s-top"><code>editorial-hero-photo</code><span>商业冲击与潮流</span></div>
+            <div class="s-title">编辑型大主体商业摄影风</div>
+            <div class="s-gene">超大真实商业静物摄影 + 大字沿主体轮廓咬合叠压 + 克制杂志参数排布</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="商业冲击与潮流">
+          <img src="eval/v11-full-37-bilingual/zh/inflatable-transparent-pop.png" loading="lazy" onclick="openLb(this.src, 'inflatable-transparent-pop — 透明充气波普展风')" />
+          <div class="s-body">
+            <div class="s-top"><code>inflatable-transparent-pop</code><span>商业冲击与潮流</span></div>
+            <div class="s-title">透明充气波普展风</div>
+            <div class="s-gene">极高饱和纯色满铺底 + 漂浮透明充气 PVC/玻璃气球雕塑穿插巨幅粗黑字 + 箭头日期列表</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="现代主义与编辑">
+          <img src="eval/v11-full-37-bilingual/zh/swiss-editorial.png" loading="lazy" onclick="openLb(this.src, 'swiss-editorial — 瑞士国际主义网格风')" />
+          <div class="s-body">
+            <div class="s-top"><code>swiss-editorial</code><span>现代主义与编辑</span></div>
+            <div class="s-title">瑞士国际主义网格风</div>
+            <div class="s-gene">极净平滑纯白底（无纸纹）+ 可见极细红色数学网格线 + 瑞士红方块 + 网格黑白摄影 + 左下巨型红编号</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="现代主义与编辑">
+          <img src="eval/v11-full-37-bilingual/zh/bauhaus-modernism.png" loading="lazy" onclick="openLb(this.src, 'bauhaus-modernism — 包豪斯现代主义风')" />
+          <div class="s-body">
+            <div class="s-top"><code>bauhaus-modernism</code><span>现代主义与编辑</span></div>
+            <div class="s-title">包豪斯现代主义风</div>
+            <div class="s-gene">纯净平滑暖米白底（无纸纹）+ 红黄蓝大几何圆矩形 + 贯穿纯黑斜梁与结构细线 + 几何无衬线大字</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="现代主义与编辑">
+          <img src="eval/v11-full-37-bilingual/zh/graphic-brutalism.png" loading="lazy" onclick="openLb(this.src, 'graphic-brutalism — 粗野平面拼贴风')" />
+          <div class="s-body">
+            <div class="s-top"><code>graphic-brutalism</code><span>现代主义与编辑</span></div>
+            <div class="s-title">粗野平面拼贴风</div>
+            <div class="s-gene">做旧折痕旧纸 + 满幅超粗压缩粗糙黑字 + 半调网点撕纸雕塑 + 荧光亮色贴条与手绘箭头</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="现代主义与编辑">
+          <img src="eval/v11-full-37-bilingual/zh/risograph-zine.png" loading="lazy" onclick="openLb(this.src, 'risograph-zine — 孔版油墨志风')" />
+          <div class="s-body">
+            <div class="s-top"><code>risograph-zine</code><span>现代主义与编辑</span></div>
+            <div class="s-title">孔版油墨志风</div>
+            <div class="s-gene">平整浅米白环保纸（轻微粒无凹凸）+ 钴蓝/荧光粉/明黄三色油墨网点套印 + 错位叠影大字与粗网点主体</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="现代主义与编辑">
+          <img src="eval/v11-full-37-bilingual/zh/luxury-editorial.png" loading="lazy" onclick="openLb(this.src, 'luxury-editorial — 高奢思辨杂志风')" />
+          <div class="s-body">
+            <div class="s-top"><code>luxury-editorial</code><span>现代主义与编辑</span></div>
+            <div class="s-title">高奢思辨杂志风</div>
+            <div class="s-gene">浅米白微纸纹 + 极细高对比衬线英/细宋中 + 暗酒红几何大圆托黑白主体 + 底部三栏编号</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="现代主义与编辑">
+          <img src="eval/v11-full-37-bilingual/zh/magazine-type-layer.png" loading="lazy" onclick="openLb(this.src, 'magazine-type-layer — 杂志巨字穿插摄影风')" />
+          <div class="s-body">
+            <div class="s-top"><code>magazine-type-layer</code><span>现代主义与编辑</span></div>
+            <div class="s-title">杂志巨字穿插摄影风</div>
+            <div class="s-gene">强烈人像或核心摄影 + 超大压缩无衬线/高对比衬线与主体前后遮挡穿插</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="科技与未来界面">
+          <img src="eval/v11-full-37-bilingual/zh/glassmorphism-ui.png" loading="lazy" onclick="openLb(this.src, 'glassmorphism-ui — 柔光毛玻璃界面风')" />
+          <div class="s-body">
+            <div class="s-top"><code>glassmorphism-ui</code><span>科技与未来界面</span></div>
+            <div class="s-title">柔光毛玻璃界面风</div>
+            <div class="s-gene">清透蓝紫发光球体渐变底 + 多层斜叠磨砂玻璃圆角界面卡（亮白边+线性图标）+ 纯白无衬线</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="科技与未来界面">
+          <img src="eval/v11-full-37-bilingual/zh/retro-futurism.png" loading="lazy" onclick="openLb(this.src, 'retro-futurism — 复古未来主义风')" />
+          <div class="s-body">
+            <div class="s-top"><code>retro-futurism</code><span>科技与未来界面</span></div>
+            <div class="s-title">复古未来主义风</div>
+            <div class="s-gene">1950s 太空时代丝网插画 + 深青蓝×宇航橙×米白 + 仰望人物/星球火箭 + 星轨粗斜体字</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="科技与未来界面">
+          <img src="eval/v11-full-37-bilingual/zh/liquid-mineral-tech.png" loading="lazy" onclick="openLb(this.src, 'liquid-mineral-tech — 暗调矿物流体科技风')" />
+          <div class="s-body">
+            <div class="s-top"><code>liquid-mineral-tech</code><span>科技与未来界面</span></div>
+            <div class="s-title">暗调矿物流体科技风</div>
+            <div class="s-gene">深色静谧场域 + 一条连续矿物流体或真实精密产品光影动势 + 极简现代无衬线排布</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="东方美学与水彩">
+          <img src="eval/v11-full-37-bilingual/zh/japanese-ma-minimal.png" loading="lazy" onclick="openLb(this.src, 'japanese-ma-minimal — 日式留白禅意风')" />
+          <div class="s-body">
+            <div class="s-top"><code>japanese-ma-minimal</code><span>东方美学与水彩</span></div>
+            <div class="s-title">日式留白禅意风</div>
+            <div class="s-gene">平整细腻柔滑和纸底（无粗糙颗粒）+ 七成以上极致留白 + 晕染朱红圆日 + 淡墨远山红叶 + 竖排细宋与方印</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="东方美学与水彩">
+          <img src="eval/v11-full-37-bilingual/zh/watercolor-field-notes.png" loading="lazy" onclick="openLb(this.src, 'watercolor-field-notes — 水彩博物手记风')" />
+          <div class="s-body">
+            <div class="s-top"><code>watercolor-field-notes</code><span>东方美学与水彩</span></div>
+            <div class="s-title">水彩博物手记风</div>
+            <div class="s-gene">干净平顺浅米白素纸（无凹凸纸纹）+ 大面积通透水彩水痕晕染 + 极细墨黑剪影地平线 + 竖排细宋与三栏博物编目</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="东方美学与水彩">
+          <img src="eval/v11-full-37-bilingual/zh/ink-wash-editorial.png" loading="lazy" onclick="openLb(this.src, 'ink-wash-editorial — 东方水墨留白风')" />
+          <div class="s-body">
+            <div class="s-top"><code>ink-wash-editorial</code><span>东方美学与水彩</span></div>
+            <div class="s-title">东方水墨留白风</div>
+            <div class="s-gene">宣纸纤维与淡墨晕染完整画卷 + 大幅干笔书法主标题 + 书刊题签式竖排小字</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="东方美学与水彩">
+          <img src="eval/v11-full-37-bilingual/zh/heritage-craft-print.png" loading="lazy" onclick="openLb(this.src, 'heritage-craft-print — 东方工艺画报风')" />
+          <div class="s-body">
+            <div class="s-top"><code>heritage-craft-print</code><span>东方美学与水彩</span></div>
+            <div class="s-title">东方工艺画报风</div>
+            <div class="s-gene">木刻/剪纸/古籍插画多材质叠合 + 异形纸窗与实物穿插 + 书法/刻印大字与印章</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="东方美学与水彩">
+          <img src="eval/v11-full-37-bilingual/zh/narrative-scroll-paint.png" loading="lazy" onclick="openLb(this.src, 'narrative-scroll-paint — 叙事工笔/厚涂长卷风')" />
+          <div class="s-body">
+            <div class="s-top"><code>narrative-scroll-paint</code><span>东方美学与水彩</span></div>
+            <div class="s-title">叙事工笔/厚涂长卷风</div>
+            <div class="s-gene">工笔/水彩/厚涂满幅长卷插画 + 流动路径/飘带串联远近人物景物 + 书法/宋体大字</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="东方美学与水彩">
+          <img src="eval/v11-full-37-bilingual/zh/envelope-card-suite.png" loading="lazy" onclick="openLb(this.src, 'envelope-card-suite — 信封框景邀请函风')" />
+          <div class="s-body">
+            <div class="s-top"><code>envelope-card-suite</code><span>东方美学与水彩</span></div>
+            <div class="s-title">信封框景邀请函风</div>
+            <div class="s-gene">正面平铺满幅出血特种纸信封（封口在底30%）+ 烫金双线框米白主卡 + 正式邀请层级</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="高密度信息与路径">
+          <img src="eval/v11-full-37-bilingual/zh/halftone-editorial-spec.png" loading="lazy" onclick="openLb(this.src, 'halftone-editorial-spec — 工业网点说明书风')" />
+          <div class="s-body">
+            <div class="s-top"><code>halftone-editorial-spec</code><span>高密度信息与路径</span></div>
+            <div class="s-title">工业网点说明书风</div>
+            <div class="s-gene">做旧折痕米白纸 + 黑色粗描边半调网点插画 + 错位单色网点影 + 巨幅怪诞黑字</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="高密度信息与路径">
+          <img src="eval/v11-full-37-bilingual/zh/doodle-sticker-board.png" loading="lazy" onclick="openLb(this.src, 'doodle-sticker-board — 手绘涂鸦贴纸风')" />
+          <div class="s-body">
+            <div class="s-top"><code>doodle-sticker-board</code><span>高密度信息与路径</span></div>
+            <div class="s-title">手绘涂鸦贴纸风</div>
+            <div class="s-gene">清新纯色纸底 + 厚白边粗黑手写贴纸大字 + 手绘撕纸公告栏 + 简笔角色交叠</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="高密度信息与路径">
+          <img src="eval/v11-full-37-bilingual/zh/retro-kraft-collage.png" loading="lazy" onclick="openLb(this.src, 'retro-kraft-collage — 复古纸张拼贴风')" />
+          <div class="s-body">
+            <div class="s-top"><code>retro-kraft-collage</code><span>高密度信息与路径</span></div>
+            <div class="s-title">复古纸张拼贴风</div>
+            <div class="s-gene">旧牛皮纸/做旧纸纹 + 压印粗衬线大字 + 撕纸、胶带、邮戳、老物件分层拼贴</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="高密度信息与路径">
+          <img src="eval/v11-full-37-bilingual/zh/object-map-route.png" loading="lazy" onclick="openLb(this.src, 'object-map-route — 物面路径叙事风')" />
+          <div class="s-body">
+            <div class="s-top"><code>object-map-route</code><span>高密度信息与路径</span></div>
+            <div class="s-title">物面路径叙事风</div>
+            <div class="s-gene">饱和天空平面 + 三边出血厚涂油画日常物变地图 + 路线定位针 + 白线涂鸦与圆润手写字</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="高密度信息与路径">
+          <img src="eval/v11-full-37-bilingual/zh/torn-horizon-travel.png" loading="lazy" onclick="openLb(this.src, 'torn-horizon-travel — 撕纸地平线画报风')" />
+          <div class="s-body">
+            <div class="s-top"><code>torn-horizon-travel</code><span>高密度信息与路径</span></div>
+            <div class="s-title">撕纸地平线画报风</div>
+            <div class="s-gene">不规则白毛边横向撕纸串联多段真实风光成连续山海地平线 + 竖排粗宋与地名注脚</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="高密度信息与路径">
+          <img src="eval/v11-full-37-bilingual/zh/polaroid-scrapbook.png" loading="lazy" onclick="openLb(this.src, 'polaroid-scrapbook — 多层影像档案手账风')" />
+          <div class="s-body">
+            <div class="s-top"><code>polaroid-scrapbook</code><span>高密度信息与路径</span></div>
+            <div class="s-title">多层影像档案手账风</div>
+            <div class="s-gene">背景放大黑白特写 + 暖光彩色主照 + 竖排拍立得与撕纸胶带 + 灵动手写花体英文层</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="概念隐喻与手作">
+          <img src="eval/v11-full-37-bilingual/zh/screenprint-silhouette.png" loading="lazy" onclick="openLb(this.src, 'screenprint-silhouette — 丝网版画剪影隐喻风')" />
+          <div class="s-body">
+            <div class="s-top"><code>screenprint-silhouette</code><span>概念隐喻与手作</span></div>
+            <div class="s-title">丝网版画剪影隐喻风</div>
+            <div class="s-gene">四色平涂丝网版画纸纹 + 巨型黑剪影内藏“画中画”斜带 + 粗宋大字</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="概念隐喻与手作">
+          <img src="eval/v11-full-37-bilingual/zh/surreal-macro-scale.png" loading="lazy" onclick="openLb(this.src, 'surreal-macro-scale — 超现实微距尺度隐喻风')" />
+          <div class="s-body">
+            <div class="s-top"><code>surreal-macro-scale</code><span>概念隐喻与手作</span></div>
+            <div class="s-title">超现实微距尺度隐喻风</div>
+            <div class="s-gene">真实微距材质的巨型日常物 + 极小人物与之发生因果动作 + 统一物理光影</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="概念隐喻与手作">
+          <img src="eval/v11-full-37-bilingual/zh/layered-paper-relief.png" loading="lazy" onclick="openLb(this.src, 'layered-paper-relief — 叠纸镂空浮雕风')" />
+          <div class="s-body">
+            <div class="s-top"><code>layered-paper-relief</code><span>概念隐喻与手作</span></div>
+            <div class="s-title">叠纸镂空浮雕风</div>
+            <div class="s-gene">3–5层厚棉卡纸同轮廓镂空叠合 + 清晰切面厚度与统一柔影 + 同色系刻印字</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="概念隐喻与手作">
+          <img src="eval/v11-full-37-bilingual/zh/cinematic-contrast.png" loading="lazy" onclick="openLb(this.src, 'cinematic-contrast — 电影双情绪叙事风')" />
+          <div class="s-body">
+            <div class="s-top"><code>cinematic-contrast</code><span>概念隐喻与手作</span></div>
+            <div class="s-title">电影双情绪叙事风</div>
+            <div class="s-gene">两个强烈对比的光影/情绪空间 + 人物立于边界或破框而出 + 电影片名与极小演职排布</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="概念隐喻与手作">
+          <img src="eval/v11-full-37-bilingual/zh/botanical-stamp-pun.png" loading="lazy" onclick="openLb(this.src, 'botanical-stamp-pun — 印章拼形极简风')" />
+          <div class="s-body">
+            <div class="s-top"><code>botanical-stamp-pun</code><span>概念隐喻与手作</span></div>
+            <div class="s-title">印章拼形极简风</div>
+            <div class="s-gene">六成纯白留白 + 平面印章单元聚合成象征物 + 真实微距实物长出带投影 + 竖排楷书方印</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="概念隐喻与手作">
+          <img src="eval/v11-full-37-bilingual/zh/masked-letter-window.png" loading="lazy" onclick="openLb(this.src, 'masked-letter-window — 镂空字窗叙事风')" />
+          <div class="s-body">
+            <div class="s-top"><code>masked-letter-window</code><span>概念隐喻与手作</span></div>
+            <div class="s-title">镂空字窗叙事风</div>
+            <div class="s-gene">巨幅几何粗黑字作镂空窗口填主题摄影 + 下方因果呼应第二主体 + 满宽粗体英文压脚</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="概念隐喻与手作">
+          <img src="eval/v11-full-37-bilingual/zh/cutout-layer-reveal.png" loading="lazy" onclick="openLb(this.src, 'cutout-layer-reveal — 切纸翻层揭秘风')" />
+          <div class="s-body">
+            <div class="s-top"><code>cutout-layer-reveal</code><span>概念隐喻与手作</span></div>
+            <div class="s-title">切纸翻层揭秘风</div>
+            <div class="s-gene">与底同色厚纸切出巨型立体字翻起 + 切口露异质壁画/第二世界 + 金框标题章</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="概念隐喻与手作">
+          <img src="eval/v11-full-37-bilingual/zh/tactile-clay-diorama.png" loading="lazy" onclick="openLb(this.src, 'tactile-clay-diorama — 黏土微缩立体书风')" />
+          <div class="s-body">
+            <div class="s-top"><code>tactile-clay-diorama</code><span>概念隐喻与手作</span></div>
+            <div class="s-title">黏土微缩立体书风</div>
+            <div class="s-gene">圆润哑光黏土与卡纸立体微缩场景 + 手工压痕柔影 + 胖圆手写标题</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="概念隐喻与手作">
+          <img src="eval/v11-full-37-bilingual/zh/gouache-storybook.png" loading="lazy" onclick="openLb(this.src, 'gouache-storybook — 明亮水粉绘本风')" />
+          <div class="s-body">
+            <div class="s-top"><code>gouache-storybook</code><span>概念隐喻与手作</span></div>
+            <div class="s-title">明亮水粉绘本风</div>
+            <div class="s-gene">水粉干刷与蜡笔描边叙事场景 + 明亮开阔天空承接手写大字 + 丰富生活群像</div>
+          </div>
+        </div>
+        <div class="s-card" data-group="概念隐喻与手作">
+          <img src="eval/v11-full-37-bilingual/zh/quiet-window-luxury.png" loading="lazy" onclick="openLb(this.src, 'quiet-window-luxury — 自然光留白高级风')" />
+          <div class="s-body">
+            <div class="s-top"><code>quiet-window-luxury</code><span>概念隐喻与手作</span></div>
+            <div class="s-title">自然光留白高级风</div>
+            <div class="s-gene">自然窗光/柔和棚拍偏心构图 + 哑光细腻质感 + 极细衬线/疏排小字与大面积呼吸留白</div>
+          </div>
+        </div></div>
+  </section>
+
+</div>
+
+<div id="lb">
+  <button id="lb-close" onclick="closeLb()">×</button>
+  <img id="lb-img" src="" />
+  <div id="lb-cap"></div>
+</div>
+
+<script>
+  const STEPS = [
+    `<strong>Step 1 · 提取与锁死事实</strong><br/>读取用户原始 Brief（存入 <code>source-{slug}.md</code>），严格区分「必须逐字保留的可见文案」（标题、副标、嘉宾、日程、价格、地点）与「设计指令」。硬约束：绝不编造日期、价格、人名、二维码、品牌 Logo 或可点击 UI 按钮；CTA 仅在原文存在时提取并按静态平面排版。`,
+    `<strong>Step 2 · 选视觉语法卡 &amp; 展开 4 大动态变量</strong><br/>查阅 <code>references/style-index.md</code>（36 风格总表）并读取 1 张目标卡片 <code>references/styles/&lt;id&gt;.md</code> 拿到「锁定基因」；再按 <code>references/art-direction.md</code> 为当前主题现场决断 4 个动态变量：<strong>① 设计装置</strong>、<strong>② 主题色盘</strong>、<strong>③ 构图骨架</strong>（适配 3:4 / 16:9 / 1:1）、<strong>④ 装饰克制</strong>。`,
+    `<strong>Step 3 · 4 段式纯文 Prompt 组装</strong><br/>严格按 <code>references/prompt-recipe.md</code> 编译 <code>prompts/poster.md</code>：开头定媒介句 → 风格基因+动态变量场景段（用动词和出血描述，禁用百分比留白框）→ 所有可见文字逐项放进 <code>“双引号”</code> 并标注字形/颜色/位置 → <code>A 而非 B</code> 反向锚与防幻觉尾注。`,
+    `<strong>Step 4 · MiniMax H3 原生生图</strong><br/>默认调用 <code>~/.claude/skills/image-gen/scripts/seedream.py -m h3</code>（支持 <code>--backend</code> 覆盖），自动按画幅映射分辨率（3:4 → <code>1536x2048</code>，16:9 → <code>2304x1296</code>，9:16 → <code>1296x2304</code>），默认纯 Text-Only 不传 <code>-i</code>，仅用户主动提供产品图/参考图时传 <code>-i</code>。`,
+    `<strong>Step 5 · 强制视觉 QA 与交付</strong><br/>用图像读取工具直接检视 <code>poster.png</code>：逐字核对中英文/数字零错字与零重复、检查主体与文字无致命遮挡、确认质感达到卡片 <code>A 而非 B</code> 标准且无幻觉杂物。若不通过则精准修改 <code>prompts/poster.md</code> 重出 1 次，最终交付 <code>poster.png</code>。`
+  ];
+  function selectStep(idx, el) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('step-detail').innerHTML = STEPS[idx];
+  }
+  document.getElementById('step-detail').innerHTML = STEPS[0];
+
+  function filterGroup(g, btn) {
+    document.querySelectorAll('.g-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.s-card').forEach(c => {
+      c.style.display = (g === 'all' || c.dataset.group === g) ? '' : 'none';
+    });
+  }
+
+  const lb = document.getElementById('lb');
+  function openLb(src, cap) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = cap;
+    lb.classList.add('open');
+  }
+  function closeLb() { lb.classList.remove('open'); }
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>

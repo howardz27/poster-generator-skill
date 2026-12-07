@@ -1,34 +1,17 @@
-# Risograph Zine
+# `risograph-zine`（孔版油墨志风）
 
-## Intent
+## 锁定基因（Style Genes）
+- **媒介与工艺**：**端正水平垂直排版（绝不整体歪斜旋转！）**；平整细腻的暖米白再生纸底（带均匀细微纸浆小斑点，无褶皱），严格使用深钴蓝、亮荧光粉、柠檬黄三种真实 Risograph 孔版大豆油墨套印，专色叠加处自然正片叠底。
+- **油墨与网点**：大标题与荧光色块为**端正水平排布的实心油墨字，表面带细微滚筒干墨斑驳与露白噪点**（绝非规则大圆点阵字！），字形右下偏移 2mm 叠印一层**亮荧光粉错位实心阴影**；核心主体与右下角小照片采用**细腻单色钴蓝半调网印照片质感**，边缘带轻微荧光粉错位叠影。
+- **字体骨架**：左上方端正水平排布的两行超大粗犷钴蓝大标题（带荧光粉错位叠影）；右上角一枚荧光粉锯齿爆炸贴纸；左侧端正排布手写感日期时间与左下明黄圆角地点条。
+- **对比法则**：暖米白再生纸 + 高饱和钴蓝、亮荧光粉、柠檬黄三色 Risograph 专色油墨，鲜活、端正、孔版印刷质感纯正。
 
-Create a vibrant independent-publishing poster with limited ink colors, grainy overprint, handmade imperfection, and zine energy.
+## 开放变量（Theme Variables — 每次按主题重选）
+- **主体与场景**：跃动的动物、咖啡/书本、植物、乐器等单色钴蓝细网点主体。
+- **适用题材**：独立艺术书展、Zine 市集、社区文化节、独立音乐、手作工坊。
 
-## Typography
+## 触发锚词
+`端正水平垂直构图绝不歪斜`、`平整暖米白再生纸带细微均匀纸浆斑点无褶皱`、`真实Risograph孔版钴蓝荧光粉明黄三色大豆油墨套印`、`端正实心干墨斑驳钴蓝大标题配2毫米荧光粉错位叠影`、`细腻单色钴蓝半调网印主体`
 
-- Use friendly bold sans-serif, hand-rendered display type, or typewriter/mono accents.
-- Keep copy short and punchy.
-- Allow slight misregistration or handmade unevenness.
-
-## Palette
-
-Limited riso inks: fluorescent pink, orange, soy blue, teal, sunflower yellow, purple, black, cream paper.
-
-## Imagery
-
-Simple illustrations, doodles, icons, cutouts, hand marks, pattern blocks, rough shapes.
-
-## Texture / Material
-
-Risograph grain, overprint, misregistration, paper fibers, ink speckle, scan texture.
-
-## Composition Rules
-
-- Use 2-3 ink colors maximum.
-- Embrace print imperfection but keep hierarchy readable.
-- Use playful blocks and repeated motifs.
-- Make it feel locally printed and tactile.
-
-## Avoid
-
-Polished corporate gradients, too many colors, unreadable handwriting, messy doodle overload, and glossy 3D effects.
+## 反向锚（A 而非 B）
+像独立印刷工作室亲手印制的端正 Risograph 限量海报，**而非**歪斜失衡排版、规则大圆点阵字或皱褶纸。
