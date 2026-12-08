@@ -18,6 +18,10 @@ output/
 !examples/**/*.jpg
 !examples/**/*.jpeg
 !examples/**/*.webp
+!docs/**/*.png
+!docs/**/*.jpg
+!docs/**/*.jpeg
+!docs/**/*.webp
 
 # User / project-level overrides
 .baoyu-skills/

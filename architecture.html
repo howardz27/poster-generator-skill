@@ -78,7 +78,7 @@
   .bar-h3 { background: #10b981; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; }
   .bar-val { width: 70px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-  /* 36 Styles Matrix */
+  /* 32 Styles Matrix */
   .g-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .g-btn { border: 1px solid var(--line); background: #fafaf7; color: #333; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; cursor: pointer; }
   .g-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
@@ -115,7 +115,7 @@
       从「写死布局模板 / 依赖第三方参考图」彻底进化为「<strong>风格基因锁定 + 主题变量动态展开</strong>」的轻量纯文范式，默认直连 <code>image-gen</code> 的 <strong>MiniMax H3 (<code>-m h3</code>)</strong> 原生中文渲染，实现零图片资产包袱、跨题材强泛化与高密度商用级海报直出。
     </p>
     <div class="kpi-grid">
-      <div class="kpi"><div class="v">36 种</div><div class="k">去题材化视觉语法卡（1-to-1 索引）</div></div>
+      <div class="kpi"><div class="v">32 种</div><div class="k">去题材化视觉语法卡（1-to-1 索引）</div></div>
       <div class="kpi"><div class="v">72 / 72</div><div class="k">全量中英文高密度实测一次通过率 (100%)</div></div>
       <div class="kpi"><div class="v">~12.4s</div><div class="k">MiniMax H3 单次 1536×2048 平均生图耗时</div></div>
       <div class="kpi"><div class="v">0 资产</div><div class="k">纯 Text-Only · 零母版维护 · 零版权风控</div></div>
@@ -126,7 +126,7 @@
   <section class="sec">
     <div class="sec-head">
       <h2>1. 端到端 5 步执行工作流（点击各节点查看内部机制）</h2>
-      <span>文件结构：SKILL.md + references/{style-index, art-direction, prompt-recipe}.md + 36 张 styles/*.md</span>
+      <span>文件结构：SKILL.md + references/{style-index, art-direction, prompt-recipe}.md + 32 张 styles/*.md</span>
     </div>
     <div class="pipe">
       <div class="step active" onclick="selectStep(0, this)">
@@ -290,10 +290,10 @@
   <!-- 5. 36 STYLES MATRIX -->
   <section class="sec">
     <div class="sec-head">
-      <h2>5. 全量 36 种去题材化视觉语法卡全景图谱</h2>
+      <h2>5. 全量 32 种去题材化视觉语法卡全景图谱</h2>
       <span>点击分类筛选 · 点击任意成品图放大预览</span>
     </div>
-    <div class="g-filters"><button class="g-btn active" onclick="filterGroup('all', this)">全部 (36)</button><button class="g-btn" onclick="filterGroup('商业冲击与潮流', this)">商业冲击与潮流 (5)</button><button class="g-btn" onclick="filterGroup('现代主义与编辑', this)">现代主义与编辑 (6)</button><button class="g-btn" onclick="filterGroup('科技与未来界面', this)">科技与未来界面 (3)</button><button class="g-btn" onclick="filterGroup('东方美学与水彩', this)">东方美学与水彩 (6)</button><button class="g-btn" onclick="filterGroup('高密度信息与路径', this)">高密度信息与路径 (6)</button><button class="g-btn" onclick="filterGroup('概念隐喻与手作', this)">概念隐喻与手作 (10)</button></div>
+    <div class="g-filters"><button class="g-btn active" onclick="filterGroup('all', this)">全部 (32)</button><button class="g-btn" onclick="filterGroup('商业冲击与潮流', this)">商业冲击与潮流 (5)</button><button class="g-btn" onclick="filterGroup('现代主义与编辑', this)">现代主义与编辑 (5)</button><button class="g-btn" onclick="filterGroup('科技与未来界面', this)">科技与未来界面 (3)</button><button class="g-btn" onclick="filterGroup('东方美学与水彩', this)">东方美学与水彩 (5)</button><button class="g-btn" onclick="filterGroup('高密度信息与路径', this)">高密度信息与路径 (5)</button><button class="g-btn" onclick="filterGroup('概念隐喻与手作', this)">概念隐喻与手作 (9)</button></div>
     <div class="s-grid">
         <div class="s-card" data-group="商业冲击与潮流">
           <img src="eval/v11-full-37-bilingual/zh/dark-brush-impact.png" loading="lazy" onclick="openLb(this.src, 'dark-brush-impact — 暗调笔刷冲击风')" />
@@ -343,13 +343,6 @@
             <div class="s-gene">极净平滑纯白底（无纸纹）+ 可见极细红色数学网格线 + 瑞士红方块 + 网格黑白摄影 + 左下巨型红编号</div>
           </div>
         </div>
-        <div class="s-card" data-group="现代主义与编辑">
-          <img src="eval/v11-full-37-bilingual/zh/bauhaus-modernism.png" loading="lazy" onclick="openLb(this.src, 'bauhaus-modernism — 包豪斯现代主义风')" />
-          <div class="s-body">
-            <div class="s-top"><code>bauhaus-modernism</code><span>现代主义与编辑</span></div>
-            <div class="s-title">包豪斯现代主义风</div>
-            <div class="s-gene">纯净平滑暖米白底（无纸纹）+ 红黄蓝大几何圆矩形 + 贯穿纯黑斜梁与结构细线 + 几何无衬线大字</div>
-          </div>
         </div>
         <div class="s-card" data-group="现代主义与编辑">
           <img src="eval/v11-full-37-bilingual/zh/graphic-brutalism.png" loading="lazy" onclick="openLb(this.src, 'graphic-brutalism — 粗野平面拼贴风')" />
@@ -431,13 +424,6 @@
             <div class="s-gene">宣纸纤维与淡墨晕染完整画卷 + 大幅干笔书法主标题 + 书刊题签式竖排小字</div>
           </div>
         </div>
-        <div class="s-card" data-group="东方美学与水彩">
-          <img src="eval/v11-full-37-bilingual/zh/heritage-craft-print.png" loading="lazy" onclick="openLb(this.src, 'heritage-craft-print — 东方工艺画报风')" />
-          <div class="s-body">
-            <div class="s-top"><code>heritage-craft-print</code><span>东方美学与水彩</span></div>
-            <div class="s-title">东方工艺画报风</div>
-            <div class="s-gene">木刻/剪纸/古籍插画多材质叠合 + 异形纸窗与实物穿插 + 书法/刻印大字与印章</div>
-          </div>
         </div>
         <div class="s-card" data-group="东方美学与水彩">
           <img src="eval/v11-full-37-bilingual/zh/narrative-scroll-paint.png" loading="lazy" onclick="openLb(this.src, 'narrative-scroll-paint — 叙事工笔/厚涂长卷风')" />
@@ -455,13 +441,6 @@
             <div class="s-gene">正面平铺满幅出血特种纸信封（封口在底30%）+ 烫金双线框米白主卡 + 正式邀请层级</div>
           </div>
         </div>
-        <div class="s-card" data-group="高密度信息与路径">
-          <img src="eval/v11-full-37-bilingual/zh/halftone-editorial-spec.png" loading="lazy" onclick="openLb(this.src, 'halftone-editorial-spec — 工业网点说明书风')" />
-          <div class="s-body">
-            <div class="s-top"><code>halftone-editorial-spec</code><span>高密度信息与路径</span></div>
-            <div class="s-title">工业网点说明书风</div>
-            <div class="s-gene">做旧折痕米白纸 + 黑色粗描边半调网点插画 + 错位单色网点影 + 巨幅怪诞黑字</div>
-          </div>
         </div>
         <div class="s-card" data-group="高密度信息与路径">
           <img src="eval/v11-full-37-bilingual/zh/doodle-sticker-board.png" loading="lazy" onclick="openLb(this.src, 'doodle-sticker-board — 手绘涂鸦贴纸风')" />
@@ -519,13 +498,6 @@
             <div class="s-gene">真实微距材质的巨型日常物 + 极小人物与之发生因果动作 + 统一物理光影</div>
           </div>
         </div>
-        <div class="s-card" data-group="概念隐喻与手作">
-          <img src="eval/v11-full-37-bilingual/zh/layered-paper-relief.png" loading="lazy" onclick="openLb(this.src, 'layered-paper-relief — 叠纸镂空浮雕风')" />
-          <div class="s-body">
-            <div class="s-top"><code>layered-paper-relief</code><span>概念隐喻与手作</span></div>
-            <div class="s-title">叠纸镂空浮雕风</div>
-            <div class="s-gene">3–5层厚棉卡纸同轮廓镂空叠合 + 清晰切面厚度与统一柔影 + 同色系刻印字</div>
-          </div>
         </div>
         <div class="s-card" data-group="概念隐喻与手作">
           <img src="eval/v11-full-37-bilingual/zh/cinematic-contrast.png" loading="lazy" onclick="openLb(this.src, 'cinematic-contrast — 电影双情绪叙事风')" />
@@ -596,7 +568,7 @@
 <script>
   const STEPS = [
     `<strong>Step 1 · 提取与锁死事实</strong><br/>读取用户原始 Brief（存入 <code>source-{slug}.md</code>），严格区分「必须逐字保留的可见文案」（标题、副标、嘉宾、日程、价格、地点）与「设计指令」。硬约束：绝不编造日期、价格、人名、二维码、品牌 Logo 或可点击 UI 按钮；CTA 仅在原文存在时提取并按静态平面排版。`,
-    `<strong>Step 2 · 选视觉语法卡 &amp; 展开 4 大动态变量</strong><br/>查阅 <code>references/style-index.md</code>（36 风格总表）并读取 1 张目标卡片 <code>references/styles/&lt;id&gt;.md</code> 拿到「锁定基因」；再按 <code>references/art-direction.md</code> 为当前主题现场决断 4 个动态变量：<strong>① 设计装置</strong>、<strong>② 主题色盘</strong>、<strong>③ 构图骨架</strong>（适配 3:4 / 16:9 / 1:1）、<strong>④ 装饰克制</strong>。`,
+    `<strong>Step 2 · 选视觉语法卡 &amp; 展开 4 大动态变量</strong><br/>查阅 <code>references/style-index.md</code>（32 风格总表）并读取 1 张目标卡片 <code>references/styles/&lt;id&gt;.md</code> 拿到「锁定基因」；再按 <code>references/art-direction.md</code> 为当前主题现场决断 4 个动态变量：<strong>① 设计装置</strong>、<strong>② 主题色盘</strong>、<strong>③ 构图骨架</strong>（适配 3:4 / 16:9 / 1:1）、<strong>④ 装饰克制</strong>。`,
     `<strong>Step 3 · 4 段式纯文 Prompt 组装</strong><br/>严格按 <code>references/prompt-recipe.md</code> 编译 <code>prompts/poster.md</code>：开头定媒介句 → 风格基因+动态变量场景段（用动词和出血描述，禁用百分比留白框）→ 所有可见文字逐项放进 <code>“双引号”</code> 并标注字形/颜色/位置 → <code>A 而非 B</code> 反向锚与防幻觉尾注。`,
     `<strong>Step 4 · MiniMax H3 原生生图</strong><br/>默认调用 <code>~/.claude/skills/image-gen/scripts/seedream.py -m h3</code>（支持 <code>--backend</code> 覆盖），自动按画幅映射分辨率（3:4 → <code>1536x2048</code>，16:9 → <code>2304x1296</code>，9:16 → <code>1296x2304</code>），默认纯 Text-Only 不传 <code>-i</code>，仅用户主动提供产品图/参考图时传 <code>-i</code>。`,
     `<strong>Step 5 · 强制视觉 QA 与交付</strong><br/>用图像读取工具直接检视 <code>poster.png</code>：逐字核对中英文/数字零错字与零重复、检查主体与文字无致命遮挡、确认质感达到卡片 <code>A 而非 B</code> 标准且无幻觉杂物。若不通过则精准修改 <code>prompts/poster.md</code> 重出 1 次，最终交付 <code>poster.png</code>。`
