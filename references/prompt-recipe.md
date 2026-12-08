@@ -1,6 +1,6 @@
 # Pure Text-Only Prompt Recipe
 
-This prompt structure is empirically verified on **MiniMax H3 (`h3`)** (and Seedream 5.0 Flash) for high aesthetic craft and near-100% native Chinese/English typography accuracy.
+This prompt structure is model-agnostic and empirically verified across modern native-typography image backends (e.g., GPT-Image, MiniMax H3, Seedream) for high aesthetic craft and near-100% Chinese/English text accuracy.
 
 ---
 
