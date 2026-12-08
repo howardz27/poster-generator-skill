@@ -1,0 +1,89 @@
+<mxfile host="next-ai-draw-io" modified="2026-12-08T03:54:00.000Z" agent="poster-generator-skill" version="24.0.0">
+  <diagram id="arch-en" name="Architecture">
+    <mxGraphModel dx="1420" dy="760" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="540" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Header -->
+        <mxCell id="hdr_title" value="Poster Generator Skill · Pure Text-Only Gene × Variable Architecture" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=22;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="32" y="18" width="960" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_sub" value="Zero Reference Images · 32 De-Themed Visual Grammar Cards · Backend-Agnostic Native Typography" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=13;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="32" y="52" width="1120" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1 -->
+        <mxCell id="s1" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#1E293B;margin-bottom:8px;'&gt;Step 1 · Copy Extraction&lt;/div&gt;&lt;div style='font-size:12px;line-height:1.68;color:#475569;'&gt;Raw Brief / Free-Form Text&lt;br/&gt;• Extract headline &amp;amp; facts&lt;br/&gt;• Lock language &amp;amp; aspect&lt;br/&gt;• Zero invented dates/QR&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="32" y="148" width="214" height="176" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2 -->
+        <mxCell id="s2" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#3730A3;margin-bottom:8px;'&gt;Step 2 · Style &amp;amp; Backend&lt;/div&gt;&lt;div style='font-size:12px;line-height:1.68;color:#312E81;'&gt;1. Match 32 cards (4 axes)&lt;br/&gt;(Density · Subject · Tone · Fit)&lt;br/&gt;2. Discover host image tools&lt;br/&gt;• Single combined confirm&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#818CF8;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="286" y="148" width="222" height="176" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3 Container -->
+        <mxCell id="s3_box" value="&lt;b&gt;Core: Gene × Variable Separation&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=12.5;fontColor=#334155;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="548" y="96" width="272" height="298" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3A: Locked Genes -->
+        <mxCell id="s3a" value="&lt;div style='text-align:left;padding:3px 6px;'&gt;&lt;div style='font-size:13.5px;font-weight:700;color:#065F46;margin-bottom:6px;'&gt;Locked Style Genes&lt;/div&gt;&lt;div style='font-size:11.8px;line-height:1.6;color:#064E3B;'&gt;references/styles/&amp;lt;id&amp;gt;.md&lt;br/&gt;• Tactile medium &amp;amp; craft&lt;br/&gt;• Type skeleton &amp;amp; contrast&lt;br/&gt;• De-themed trigger anchors&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#34D399;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=6;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="566" y="136" width="236" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3B: Open Variables -->
+        <mxCell id="s3b" value="&lt;div style='text-align:left;padding:3px 6px;'&gt;&lt;div style='font-size:13.5px;font-weight:700;color:#92400E;margin-bottom:6px;'&gt;Open Theme Variables&lt;/div&gt;&lt;div style='font-size:11.8px;line-height:1.6;color:#78350F;'&gt;references/art-direction.md&lt;br/&gt;• 1. Device  2. Palette&lt;br/&gt;• 3. Layout  4. Restraint&lt;br/&gt;• Fresh design per brief&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#FBBF24;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=6;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="566" y="264" width="236" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4 -->
+        <mxCell id="s4" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#1D4ED8;margin-bottom:8px;'&gt;Step 3–4 · Prompt &amp;amp; Render&lt;/div&gt;&lt;div style='font-size:12px;line-height:1.64;color:#1E3A8A;'&gt;references/prompt-recipe.md&lt;br/&gt;• Genre + craft scene block&lt;br/&gt;• Verbatim quoted copy map&lt;br/&gt;• Render via host backend&lt;br/&gt;(GPT-Image / H3 / any tool)&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#60A5FA;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="862" y="140" width="228" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5 -->
+        <mxCell id="s5" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#9D174D;margin-bottom:8px;'&gt;Step 5 · Visual QA Loop&lt;/div&gt;&lt;div style='font-size:12px;line-height:1.68;color:#831843;'&gt;Inspect rendered poster:&lt;br/&gt;• Verbatim copy accuracy&lt;br/&gt;• Foreground depth &amp;amp; clarity&lt;br/&gt;• Surface craft &amp;amp; full bleed&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FDF2F8;strokeColor=#F472B6;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="1132" y="140" width="208" height="176" as="geometry" />
+        </mxCell>
+
+        <!-- Final Output (shifted right under Step 5 right-center so retry arrow never crosses it!) -->
+        <mxCell id="out" value="&lt;div style='font-size:13.5px;font-weight:700;color:#FFFFFF;line-height:1.45;'&gt;Final Poster&lt;br/&gt;poster.png&lt;/div&gt;" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1182" y="378" width="158" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;" edge="1" source="s1" target="s2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10B981;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="s2" target="s3a" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F59E0B;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="s2" target="s3b" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10B981;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.32;entryDx=0;entryDy=0;" edge="1" source="s3a" target="s4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F59E0B;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.68;entryDx=0;entryDy=0;" edge="1" source="s3b" target="s4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.47;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="s4" target="s5" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_pass" value="Pass" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=block;endFill=1;exitX=0.62;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=12;fontStyle=1;fontColor=#15803D;labelBackgroundColor=#FFFFFF;" edge="1" source="s5" target="out" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5_retry" value="Fix &amp;amp; Retry (≤1x)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E11D48;strokeWidth=1.8;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;exitX=0.14;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=11.5;fontColor=#BE123C;labelBackgroundColor=#FFFFFF;" edge="1" source="s5" target="s4" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1161" y="408" />
+              <mxPoint x="976" y="408" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

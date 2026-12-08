@@ -24,19 +24,9 @@ The input can be structured copy you've already organized or raw free-form text 
 
 ## Architecture & Workflow
 
-```mermaid
-flowchart TD
-    A["Raw User Brief / Text"] --> B["Step 1 · Content Extraction<br/>Headline, subhead, required facts, language & aspect ratio"]
-    B --> C["Step 2 · Style Selection<br/>Pick 1 of 32 De-Themed Style Cards<br/>(references/style-index.md → styles/&lt;id&gt;.md)"]
-    C --> D["Locked Style Genes<br/>Medium, tactile craft, typography skeleton,<br/>contrast rule &amp; de-themed trigger anchors"]
-    C --> E["Open Theme Variables<br/>Redesign per brief (references/art-direction.md):<br/>1. Concept Device · 2. Theme Palette<br/>3. Composition Skeleton · 4. Restraint"]
-    D --> F["Step 3 · Prompt Assembly<br/>(references/prompt-recipe.md)<br/>Genre + Scene/Craft + Verbatim Copy Map + Guardrail"]
-    E --> F
-    F --> G["Step 4 · Native Image Rendering<br/>Any agent image backend (GPT-Image / MiniMax H3 / Seedream)"]
-    G --> H["Step 5 · Visual QA Inspection<br/>Check verbatim text, depth occlusion, texture &amp; bleed"]
-    H -- "Defect found" --> F
-    H -- "Pass" --> I["Final Production Poster (poster.png)"]
-```
+![Poster Generator Skill Architecture & Workflow](examples/architecture-en.png)
+
+> Editable draw.io source: [examples/architecture-en.drawio](examples/architecture-en.drawio) (compatible with [next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) and draw.io)
 
 ---
 

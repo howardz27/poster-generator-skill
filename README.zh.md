@@ -24,19 +24,9 @@
 
 ## 方案思路与流程图
 
-```mermaid
-flowchart TD
-    A["用户原始输入 / 任意文本"] --> B["Step 1 · 内容提炼<br/>提取主副标题、必显信息、目标语言与画幅比例"]
-    B --> C["Step 2 · 选择视觉语法卡<br/>从 32 张去题材化风格卡中选定 1 张<br/>(references/style-index.md → styles/&lt;id&gt;.md)"]
-    C --> D["锁定基因（Style Genes）<br/>锁死媒介材质、印刷/光影工艺、<br/>字体骨架、对比法则与去题材化触发锚词"]
-    C --> E["开放变量（每次按主题重新设计）<br/>按 references/art-direction.md 现场决断：<br/>① 设计装置 · ② 主题色盘<br/>③ 构图骨架 · ④ 装饰克制"]
-    D --> F["Step 3 · 组装纯文本生图 Prompt<br/>(references/prompt-recipe.md)<br/>风格定调 + 场景工艺 + 逐字文案表 + 防乱码护栏"]
-    E --> F
-    F --> G["Step 4 · 原生直出渲染<br/>调用宿主 Agent 任意生图后端（GPT-Image / MiniMax H3 / Seedream）"]
-    G --> H["Step 5 · 视觉 QA 自检<br/>检查中英文准确性、字图遮挡、纸面质感与满幅出血"]
-    H -- "发现瑕疵 → 针对性修正" --> F
-    H -- "质检通过" --> I["交付最终海报（poster.png）"]
-```
+![Poster Generator Skill 架构与流程图](examples/architecture-zh.png)
+
+> 可编辑源文件：[examples/architecture-zh.drawio](examples/architecture-zh.drawio)（可直接导入 [next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) 或 draw.io 二次编辑）
 
 ---
 
