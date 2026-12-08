@@ -3,7 +3,7 @@
 **English** · [中文](README.zh.md)
 
 - **Use online**: [https://www.summagraph.com/poster](https://www.summagraph.com/poster)
-- **Live 32-Style E2E Benchmark (MiniMax H3 vs GPT-Image, 9:16)**: [English Comparison](https://howardz27.github.io/poster-generator-skill/en.html) · [中文对比页](https://howardz27.github.io/poster-generator-skill/)
+- **Live 32-Style 4-Model 9:16 Benchmark (MiniMax H3 · GPT-Image · Seedream 5.0 Flash · Seedream 5.5)**: [English Gallery](https://howardz27.github.io/poster-generator-skill/en.html) · [中文对比画廊](https://howardz27.github.io/poster-generator-skill/)
 
 A portable **Agent Skill** that turns any text into production-ready, designer-grade posters using a **Pure Text-Only + Gene-vs-Variable Separation** visual grammar architecture.
 
@@ -17,7 +17,7 @@ The input can be structured copy you've already organized or raw free-form text 
 
 - **Pure Text-Only Paradigm (Zero Bundled Reference Images)**: Replaced legacy reference-image transfer with pure text visual grammar cards — eliminating third-party copyright rejections, template repetition, and aspect-ratio distortion.
 - **Gene-vs-Variable Separation**: Replaced the old 20 styles + 15 static layout templates with **32 curated, de-themed Visual Grammar Cards** (`references/styles/*.md`). Each card uses a clean 3-section structure (**Locked Genes + Theme Variables + Trigger Anchors**) that locks only enduring medium/typography craft while letting the agent redesign the subject, palette, and composition fresh for every brief.
-- **Cross-Model Generalization**: Verified end-to-end (`pi + DeepSeek v4.1 Flash`, 64/64 bilingual 9:16 benchmark) across both **GPT-Image** and **MiniMax H3** — [explore the side-by-side 4-column comparison](https://howardz27.github.io/poster-generator-skill/en.html).
+- **Cross-Model Generalization (4 Models, 256/256 E2E Verified)**: Verified end-to-end (`pi + DeepSeek v4.1 Flash`, 32 styles × bilingual 9:16, 64/64 each) across **MiniMax H3**, **GPT-Image**, **Seedream 5.0 Flash**, and **Seedream 5.5** — [explore the interactive 4-model gallery](https://howardz27.github.io/poster-generator-skill/en.html).
 - **Native Typography & Depth Discipline**: Enforces verbatim copy maps, zero invented QR codes/buttons/watermarks, clean surface-texture control (preventing unwanted creases/wrinkles), and unambiguous single-direction foreground-over-type layering.
 
 ---
@@ -33,7 +33,7 @@ The input can be structured copy you've already organized or raw free-form text 
 ## Features
 
 - **32 De-Themed Visual Grammar Styles** — covers commercial impact, modernist/editorial, tech/UI, Eastern ink/watercolor, routes/guides, and conceptual/tactile illustration.
-- **Pure Text-Only & Model-Agnostic** — works seamlessly with **GPT-Image**, **MiniMax H3**, **Seedream**, or any image-generation tool exposed to your host agent.
+- **Pure Text-Only & Model-Agnostic** — works seamlessly with **GPT-Image**, **MiniMax H3**, **Seedream 5.0 Flash / 5.5**, or any image-generation tool exposed to your host agent.
 - **Native Multi-Language Typography** — renders high-density Chinese, English, and bilingual copy accurately without post-hoc text overlay scripts.
 - **Multi-Aspect Native Composition** — adapts composition naturally to `9:16`, `3:4`, `2:3`, `4:5`, `1:1`, and `16:9`.
 - **Auditable Output Trail** — preserves `source-*.md -> prompts/poster.md -> poster.png` for easy review and iteration.
@@ -46,50 +46,67 @@ The input can be structured copy you've already organized or raw free-form text 
 
 ---
 
-## Use with Claude Code
+## Installation & Usage
 
-### 1. Install
+### Option 1: One-Command Install (Recommended)
 
+Works across **Antigravity**, **Claude Code**, **Codex**, **Cursor**, **OpenCode**, and other Agent Skills-compatible clients:
+
+```bash
+npx skills add howardz27/poster-generator-skill
+```
+
+### Option 2: Manual `git clone` by Agent
+
+| Agent | Global Install Path | Project-Scoped Path |
+|---|---|---|
+| **Antigravity** | `~/.gemini/config/skills/poster-generator` (or `~/.agents/skills/poster-generator`) | `.agents/skills/poster-generator` |
+| **Claude Code** | `~/.claude/skills/poster-generator` | `.claude/skills/poster-generator` |
+| **Codex** | `~/.agents/skills/poster-generator` | `.agents/skills/poster-generator` |
+| **Pi / Others** | `~/.agents/skills/poster-generator` (or pass `--skill <path>`) | `.agents/skills/poster-generator` |
+
+<details>
+<summary>Show manual clone commands</summary>
+
+**Antigravity** (built-in image generation works out of the box):
+```bash
+git clone https://github.com/howardz27/poster-generator-skill.git \
+  ~/.gemini/config/skills/poster-generator
+```
+
+**Claude Code** (requires an image-generation skill/MCP tool; restart after install):
 ```bash
 git clone https://github.com/howardz27/poster-generator-skill.git \
   ~/.claude/skills/poster-generator
 ```
 
-Ensure Claude Code has access to an image-generation skill or tool, then restart Claude Code so the skill is discovered.
-
-### 2. Invoke
-
-```text
-/poster-generator Make me a 9:16 vertical poster for this event, in English.
-Dates: June 26–28, 2026
-...
-```
-
-You can specify any **style ID** (32 options below), **aspect ratio** (`9:16`, `3:4`, `2:3`, `4:5`, `1:1`, `16:9`), and **language** in natural language. When unspecified, the skill recommends matching styles automatically.
-
----
-
-## Use with Codex
-
-### 1. Install
-
+**Codex / Universal `.agents` directory**:
 ```bash
 git clone https://github.com/howardz27/poster-generator-skill.git \
   ~/.agents/skills/poster-generator
 ```
 
-### 2. Invoke
+</details>
+
+### How to Invoke
+
+Just describe your poster in natural language (or trigger explicitly with `/poster-generator` in Claude Code / `$poster-generator` in Codex):
 
 ```text
-$poster-generator Make a vertical 9:16 event poster from the following text, keep dates and venue accurate.
-(paste content)
+Make me a 9:16 vertical poster for this event in English (style: swiss-editorial).
+Title: Design Systems Summit 2026
+Dates: June 26–28, 2026 · San Francisco
+...
 ```
+
+- **Optional parameters**: specify any **style ID** (32 options below), **aspect ratio** (`9:16`, `3:4`, `2:3`, `4:5`, `1:1`, `16:9`), **language**, or **image backend**.
+- When unspecified, the skill automatically recommends the best-fitting styles based on your copy density, subject, and tone.
 
 ---
 
 ## Styles (32)
 
-All previews below are **9:16 English end-to-end outputs rendered with GPT-Image** (`pi + DeepSeek v4.1 Flash + poster-generator skill`). Want to inspect the exact Query, Generated Prompt, and **MiniMax H3 vs GPT-Image** side-by-side? Visit the **[Live Comparison Page](https://howardz27.github.io/poster-generator-skill/en.html)**.
+All previews below are **9:16 English end-to-end outputs rendered with GPT-Image** (`pi + DeepSeek v4.1 Flash + poster-generator skill`). Want to compare **MiniMax H3, GPT-Image, Seedream 5.0 Flash, and Seedream 5.5** side-by-side and inspect every generated prompt? Visit the **[Live 4-Model Gallery](https://howardz27.github.io/poster-generator-skill/en.html)**.
 
 |  |  |  |  |
 |:-:|:-:|:-:|:-:|

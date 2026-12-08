@@ -3,7 +3,7 @@
 [English](README.md) · **中文**
 
 - **在线使用**：[https://www.summagraph.com/poster](https://www.summagraph.com/poster)
-- **32 风格 9:16 端到端效果对比（MiniMax H3 vs GPT-Image）**：[中文对比页](https://howardz27.github.io/poster-generator-skill/) · [English Comparison](https://howardz27.github.io/poster-generator-skill/en.html)
+- **32 风格四模型 9:16 端到端效果对比（MiniMax H3 · GPT-Image · Seedream 5.0 Flash · Seedream 5.5）**：[中文对比画廊](https://howardz27.github.io/poster-generator-skill/) · [English Gallery](https://howardz27.github.io/poster-generator-skill/en.html)
 
 一个海报生成 **Agent Skill**，基于**「纯文本驱动 + 基因与变量分离」**视觉语法架构，把任意形式的文本转化为生产级、设计师水准的海报。
 
@@ -17,7 +17,7 @@
 
 - **升级为纯文本驱动范式（零内置参考图）**：彻底摒弃旧版参考图迁移方案，避免第三方版权风控拦截、模板重复感与跨画幅变形，原生适配任意竖版/横版比例。
 - **基因与变量分离 + 32 张精简语法卡**：重构并清理了旧版 20 套风格与 15 套静态构图模板，沉淀出 **32 张去题材化视觉语法卡**（`references/styles/*.md`）。每张卡统一采用极简三段式结构（**锁定基因 + 开放变量（每次按主题重新设计）+ 触发锚词**），只锁材质工艺与字形骨架，全面释放跨题材创作力。
-- **双生图模型全量端到端验证**：同一份 Skill + 同一冷启动 Agent（`pi + DeepSeek v4.1 Flash`）已在 **GPT-Image（64/64）** 与 **MiniMax H3（64/64）** 上完成全部 32 风格中英文 9:16 实测——[点击查看四列完整横评页](https://howardz27.github.io/poster-generator-skill/)。
+- **四生图模型全量端到端验证（256/256）**：同一份 Skill + 同一冷启动 Agent（`pi + DeepSeek v4.1 Flash`）已在 **MiniMax H3（64/64）**、**GPT-Image（64/64）**、**Seedream 5.0 Flash（64/64）** 与 **Seedream 5.5（64/64）** 上完成全部 32 风格中英文 9:16 实测——[点击查看四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)。
 - **原生排版与工艺防跑偏升级**：强化逐字文案映射、禁止凭空添加二维码/水印/按钮，针对纸张质感（消除多余折痕/褶皱）、满幅出血构图与前景压字景深做了系统性调优。
 
 ---
@@ -33,7 +33,7 @@
 ## 特性
 
 - **32 种去题材化视觉语法风格** —— 覆盖商业冲击、现代主义与编辑、科技与未来界面、东方留白与水彩、路径指南与手账、概念隐喻与手作 6 大风格家族。
-- **纯文本、生图模型无关** —— 不绑定单一模型，在 **GPT-Image**、**MiniMax H3**、**Seedream** 等主流生图后端上均能稳定发挥高水准。
+- **纯文本、生图模型无关** —— 不绑定单一模型，在 **GPT-Image**、**MiniMax H3**、**Seedream 5.0 Flash / 5.5** 等主流生图后端上均能稳定发挥高水准。
 - **原生高密度中英文排版** —— 由生图模型原生渲染全部标题、副标、列表与日期，无需后期代码贴字。
 - **全比例原生自适应** —— 原生支持 `9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`16:9`。
 - **完整可复盘链路** —— 自动保留 `source-*.md -> prompts/poster.md -> poster.png`，方便复盘与微调。
@@ -46,50 +46,67 @@
 
 ---
 
-## 在 Claude Code 中使用
+## 安装与使用
 
-### 1. 安装
+### 方式一：一行命令安装（推荐）
 
+自动适配 **Antigravity**、**Claude Code**、**Codex**、**Cursor**、**OpenCode** 等主流 Agent 客户端：
+
+```bash
+npx skills add howardz27/poster-generator-skill
+```
+
+### 方式二：按客户端手动 `git clone`
+
+| 客户端 | 全局安装路径 | 项目级路径 |
+|---|---|---|
+| **Antigravity** | `~/.gemini/config/skills/poster-generator`（或 `~/.agents/skills/poster-generator`） | `.agents/skills/poster-generator` |
+| **Claude Code** | `~/.claude/skills/poster-generator` | `.claude/skills/poster-generator` |
+| **Codex** | `~/.agents/skills/poster-generator` | `.agents/skills/poster-generator` |
+| **Pi / 其他 Agent** | `~/.agents/skills/poster-generator`（或传 `--skill <路径>`） | `.agents/skills/poster-generator` |
+
+<details>
+<summary>展开手动安装命令</summary>
+
+**Antigravity**（内置生图能力，安装即用）：
+```bash
+git clone https://github.com/howardz27/poster-generator-skill.git \
+  ~/.gemini/config/skills/poster-generator
+```
+
+**Claude Code**（需已接入生图 Skill 或 MCP 工具，安装后重启发现）：
 ```bash
 git clone https://github.com/howardz27/poster-generator-skill.git \
   ~/.claude/skills/poster-generator
 ```
 
-确保 Claude Code 已接入生图 Skill 或工具，重启后即可发现。
-
-### 2. 调用
-
-```text
-/poster-generator 帮我做一张这个活动的 9:16 竖版中文海报
-举办时间：2026年6月26日-6月28日
-...
-```
-
-可在自然语言中直接指定**风格 ID**（见下文 32 种）、**画幅比例**与**语言**；不指定时 Skill 会自动根据内容基调推荐匹配风格。
-
----
-
-## 在 Codex 中使用
-
-### 1. 安装
-
+**Codex / 通用 `.agents` 目录**：
 ```bash
 git clone https://github.com/howardz27/poster-generator-skill.git \
   ~/.agents/skills/poster-generator
 ```
 
-### 2. 调用
+</details>
+
+### 调用示例
+
+直接用自然语言描述海报需求即可（在 Claude Code 中可用 `/poster-generator`，在 Codex 中可用 `$poster-generator` 显式触发）：
 
 ```text
-$poster-generator 帮我把下面这段文字做成一张 9:16 竖版中文海报，保持时间地点准确。
-（粘贴内容）
+帮我做一张这个活动的 9:16 竖版中文海报（风格可选，例如 swiss-editorial）
+主题：2026 设计系统大会
+时间：2026年6月26日–6月28日 · 上海
+...
 ```
+
+- 可在自然语言中直接指定**风格 ID**（见下文 32 种）、**画幅比例**（`9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`16:9`）、**语言**与**生图后端**。
+- 不指定风格时，Skill 会根据文案密度、主体题材与情绪基调自动推荐最匹配的风格方案。
 
 ---
 
 ## 风格列表（共 32 种）
 
-以下全部示例均为 **GPT-Image 端到端生成的 9:16 中文成品**（`pi + DeepSeek v4.1 Flash + poster-generator skill`）。如需查看每个风格的**原始 Query、Skill 产出的完整 Prompt 以及 MiniMax H3 vs GPT-Image 同屏效果对比**，请访问 **[在线四列对比页（中文版）](https://howardz27.github.io/poster-generator-skill/)** 或 **[English Comparison](https://howardz27.github.io/poster-generator-skill/en.html)**。
+以下全部示例均为 **GPT-Image 端到端生成的 9:16 中文成品**（`pi + DeepSeek v4.1 Flash + poster-generator skill`）。如需同屏对比 **MiniMax H3、GPT-Image、Seedream 5.0 Flash 与 Seedream 5.5** 的四模型成图效果并查看完整 Prompt，请访问 **[在线四模型对比画廊（中文版）](https://howardz27.github.io/poster-generator-skill/)** 或 **[English Gallery](https://howardz27.github.io/poster-generator-skill/en.html)**。
 
 |  |  |  |  |
 |:-:|:-:|:-:|:-:|
