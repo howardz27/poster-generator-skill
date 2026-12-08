@@ -3,7 +3,6 @@
 [English](README.md) · **中文**
 
 - **在线使用**：[https://www.summagraph.com/poster](https://www.summagraph.com/poster)
-- **32 风格四模型 9:16 端到端效果对比（MiniMax H3 · GPT-Image · Seedream 5.0 Flash · Seedream 5.5）**：[中文对比画廊](https://howardz27.github.io/poster-generator-skill/) · [English Gallery](https://howardz27.github.io/poster-generator-skill/en.html)
 
 一个海报生成 **Agent Skill**，基于**「纯文本驱动 + 基因与变量分离」**视觉语法架构，把任意形式的文本转化为生产级、设计师水准的海报。
 

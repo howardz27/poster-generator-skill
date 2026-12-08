@@ -3,7 +3,6 @@
 **English** · [中文](README.zh.md)
 
 - **Use online**: [https://www.summagraph.com/poster](https://www.summagraph.com/poster)
-- **Live 32-Style 4-Model 9:16 Benchmark (MiniMax H3 · GPT-Image · Seedream 5.0 Flash · Seedream 5.5)**: [English Gallery](https://howardz27.github.io/poster-generator-skill/en.html) · [中文对比画廊](https://howardz27.github.io/poster-generator-skill/)
 
 A portable **Agent Skill** that turns any text into production-ready, designer-grade posters using a **Pure Text-Only + Gene-vs-Variable Separation** visual grammar architecture.
 
