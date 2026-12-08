@@ -110,22 +110,22 @@ All previews below are **9:16 English end-to-end outputs rendered with GPT-Image
 
 |  |  |  |  |
 |:-:|:-:|:-:|:-:|
-| <img src="examples/en/dark-brush-impact.jpg" width="180" alt="dark-brush-impact" /> | <img src="examples/en/doodle-sticker-board.jpg" width="180" alt="doodle-sticker-board" /> | <img src="examples/en/screenprint-silhouette.jpg" width="180" alt="screenprint-silhouette" /> | <img src="examples/en/pop-burst-commercial.jpg" width="180" alt="pop-burst-commercial" /> |
-| `dark-brush-impact` | `doodle-sticker-board` | `screenprint-silhouette` | `pop-burst-commercial` |
-| <img src="examples/en/retro-kraft-collage.jpg" width="180" alt="retro-kraft-collage" /> | <img src="examples/en/editorial-hero-photo.jpg" width="180" alt="editorial-hero-photo" /> | <img src="examples/en/quiet-window-luxury.jpg" width="180" alt="quiet-window-luxury" /> | <img src="examples/en/magazine-type-layer.jpg" width="180" alt="magazine-type-layer" /> |
-| `retro-kraft-collage` | `editorial-hero-photo` | `quiet-window-luxury` | `magazine-type-layer` |
-| <img src="examples/en/ink-wash-editorial.jpg" width="180" alt="ink-wash-editorial" /> | <img src="examples/en/narrative-scroll-paint.jpg" width="180" alt="narrative-scroll-paint" /> | <img src="examples/en/tactile-clay-diorama.jpg" width="180" alt="tactile-clay-diorama" /> | <img src="examples/en/gouache-storybook.jpg" width="180" alt="gouache-storybook" /> |
-| `ink-wash-editorial` | `narrative-scroll-paint` | `tactile-clay-diorama` | `gouache-storybook` |
-| <img src="examples/en/cinematic-contrast.jpg" width="180" alt="cinematic-contrast" /> | <img src="examples/en/surreal-macro-scale.jpg" width="180" alt="surreal-macro-scale" /> | <img src="examples/en/liquid-mineral-tech.jpg" width="180" alt="liquid-mineral-tech" /> | <img src="examples/en/object-map-route.jpg" width="180" alt="object-map-route" /> |
-| `cinematic-contrast` | `surreal-macro-scale` | `liquid-mineral-tech` | `object-map-route` |
-| <img src="examples/en/botanical-stamp-pun.jpg" width="180" alt="botanical-stamp-pun" /> | <img src="examples/en/polaroid-scrapbook.jpg" width="180" alt="polaroid-scrapbook" /> | <img src="examples/en/cutout-layer-reveal.jpg" width="180" alt="cutout-layer-reveal" /> | <img src="examples/en/envelope-card-suite.jpg" width="180" alt="envelope-card-suite" /> |
-| `botanical-stamp-pun` | `polaroid-scrapbook` | `cutout-layer-reveal` | `envelope-card-suite` |
-| <img src="examples/en/masked-letter-window.jpg" width="180" alt="masked-letter-window" /> | <img src="examples/en/torn-horizon-travel.jpg" width="180" alt="torn-horizon-travel" /> | <img src="examples/en/graphic-brutalism.jpg" width="180" alt="graphic-brutalism" /> | <img src="examples/en/risograph-zine.jpg" width="180" alt="risograph-zine" /> |
-| `masked-letter-window` | `torn-horizon-travel` | `graphic-brutalism` | `risograph-zine` |
-| <img src="examples/en/retro-futurism.jpg" width="180" alt="retro-futurism" /> | <img src="examples/en/glassmorphism-ui.jpg" width="180" alt="glassmorphism-ui" /> | <img src="examples/en/swiss-editorial.jpg" width="180" alt="swiss-editorial" /> | <img src="examples/en/luxury-editorial.jpg" width="180" alt="luxury-editorial" /> |
-| `retro-futurism` | `glassmorphism-ui` | `swiss-editorial` | `luxury-editorial` |
-| <img src="examples/en/japanese-ma-minimal.jpg" width="180" alt="japanese-ma-minimal" /> | <img src="examples/en/watercolor-field-notes.jpg" width="180" alt="watercolor-field-notes" /> | <img src="examples/en/inflatable-transparent-pop.jpg" width="180" alt="inflatable-transparent-pop" /> | <img src="examples/en/kinetic-action-type.jpg" width="180" alt="kinetic-action-type" /> |
-| `japanese-ma-minimal` | `watercolor-field-notes` | `inflatable-transparent-pop` | `kinetic-action-type` |
+| <img src="examples/en/kinetic-action-type.jpg" width="180" alt="kinetic-action-type" /> | <img src="examples/en/inflatable-transparent-pop.jpg" width="180" alt="inflatable-transparent-pop" /> | <img src="examples/en/watercolor-field-notes.jpg" width="180" alt="watercolor-field-notes" /> | <img src="examples/en/japanese-ma-minimal.jpg" width="180" alt="japanese-ma-minimal" /> |
+| `kinetic-action-type` | `inflatable-transparent-pop` | `watercolor-field-notes` | `japanese-ma-minimal` |
+| <img src="examples/en/luxury-editorial.jpg" width="180" alt="luxury-editorial" /> | <img src="examples/en/swiss-editorial.jpg" width="180" alt="swiss-editorial" /> | <img src="examples/en/glassmorphism-ui.jpg" width="180" alt="glassmorphism-ui" /> | <img src="examples/en/retro-futurism.jpg" width="180" alt="retro-futurism" /> |
+| `luxury-editorial` | `swiss-editorial` | `glassmorphism-ui` | `retro-futurism` |
+| <img src="examples/en/risograph-zine.jpg" width="180" alt="risograph-zine" /> | <img src="examples/en/graphic-brutalism.jpg" width="180" alt="graphic-brutalism" /> | <img src="examples/en/torn-horizon-travel.jpg" width="180" alt="torn-horizon-travel" /> | <img src="examples/en/masked-letter-window.jpg" width="180" alt="masked-letter-window" /> |
+| `risograph-zine` | `graphic-brutalism` | `torn-horizon-travel` | `masked-letter-window` |
+| <img src="examples/en/envelope-card-suite.jpg" width="180" alt="envelope-card-suite" /> | <img src="examples/en/cutout-layer-reveal.jpg" width="180" alt="cutout-layer-reveal" /> | <img src="examples/en/polaroid-scrapbook.jpg" width="180" alt="polaroid-scrapbook" /> | <img src="examples/en/botanical-stamp-pun.jpg" width="180" alt="botanical-stamp-pun" /> |
+| `envelope-card-suite` | `cutout-layer-reveal` | `polaroid-scrapbook` | `botanical-stamp-pun` |
+| <img src="examples/en/object-map-route.jpg" width="180" alt="object-map-route" /> | <img src="examples/en/liquid-mineral-tech.jpg" width="180" alt="liquid-mineral-tech" /> | <img src="examples/en/surreal-macro-scale.jpg" width="180" alt="surreal-macro-scale" /> | <img src="examples/en/cinematic-contrast.jpg" width="180" alt="cinematic-contrast" /> |
+| `object-map-route` | `liquid-mineral-tech` | `surreal-macro-scale` | `cinematic-contrast` |
+| <img src="examples/en/gouache-storybook.jpg" width="180" alt="gouache-storybook" /> | <img src="examples/en/tactile-clay-diorama.jpg" width="180" alt="tactile-clay-diorama" /> | <img src="examples/en/narrative-scroll-paint.jpg" width="180" alt="narrative-scroll-paint" /> | <img src="examples/en/ink-wash-editorial.jpg" width="180" alt="ink-wash-editorial" /> |
+| `gouache-storybook` | `tactile-clay-diorama` | `narrative-scroll-paint` | `ink-wash-editorial` |
+| <img src="examples/en/magazine-type-layer.jpg" width="180" alt="magazine-type-layer" /> | <img src="examples/en/quiet-window-luxury.jpg" width="180" alt="quiet-window-luxury" /> | <img src="examples/en/editorial-hero-photo.jpg" width="180" alt="editorial-hero-photo" /> | <img src="examples/en/retro-kraft-collage.jpg" width="180" alt="retro-kraft-collage" /> |
+| `magazine-type-layer` | `quiet-window-luxury` | `editorial-hero-photo` | `retro-kraft-collage` |
+| <img src="examples/en/pop-burst-commercial.jpg" width="180" alt="pop-burst-commercial" /> | <img src="examples/en/screenprint-silhouette.jpg" width="180" alt="screenprint-silhouette" /> | <img src="examples/en/doodle-sticker-board.jpg" width="180" alt="doodle-sticker-board" /> | <img src="examples/en/dark-brush-impact.jpg" width="180" alt="dark-brush-impact" /> |
+| `pop-burst-commercial` | `screenprint-silhouette` | `doodle-sticker-board` | `dark-brush-impact` |
 
 > Scenario names and brand/event names in these examples are fictional illustrative skill outputs.
 
