@@ -143,6 +143,17 @@ poster/{topic-slug}/
 
 ---
 
+## 由 SummaGraph 开源 · 相关视觉 AI 工具
+
+本开源 Skill 同样驱动 **[SummaGraph](https://www.summagraph.com/)** 线上海报引擎——一个专注海报与结构化信息图的双引擎视觉工作台：
+
+- **[在线 AI 海报生成器](https://www.summagraph.com/poster)** — 无需配置命令行，直接在浏览器使用全部 32 种视觉语法风格。
+- **[可编辑 AI 信息图工作室](https://www.summagraph.com/zh/editable-ai-infographic-generator)** — 把文章和报告转为可逐层改字、支持原生 PNG / PDF / SVG 导出的信息图（[免登录在线 SVG 试改沙盒](https://www.summagraph.com/zh/editable-ai-infographic-generator#try-editor)）。
+- **[8 款 AI 信息图工具同文案实测报告](https://www.summagraph.com/best-ai-infographic-generators)** — 用同一篇 940 词财经长文盲测 8 款主流工具的零修图原始产出。
+- **[SummaGraph Agent Skills 与 API 文档](https://www.summagraph.com/zh/agents)** — 将 Claude Code、Codex 与 Antigravity 接入 SummaGraph 视觉生成能力。
+
+---
+
 ## 贡献
 
 欢迎贡献新的去题材化视觉语法卡、Prompt 优化或评测案例：

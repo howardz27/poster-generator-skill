@@ -143,6 +143,17 @@ Full workflow rules live in [`SKILL.md`](SKILL.md) and [`references/`](reference
 
 ---
 
+## Built by SummaGraph · Related Visual AI Tools
+
+This open-source skill powers the online Poster Generator inside **[SummaGraph](https://www.summagraph.com/)** — an AI visual workspace for posters and structured infographics:
+
+- **[Online AI Poster Generator](https://www.summagraph.com/poster)** — Run all 32 visual grammar styles directly in the browser with no CLI setup.
+- **[Editable AI Infographic Studio](https://www.summagraph.com/editable-ai-infographic-generator)** — Turn articles and reports into layered HTML/CSS infographics with native PNG, PDF & SVG export ([try the no-login live SVG sandbox](https://www.summagraph.com/editable-ai-infographic-generator#try-editor)).
+- **[8 Best AI Infographic Generators (Same-Article Benchmark)](https://www.summagraph.com/best-ai-infographic-generators)** — Side-by-side raw outputs testing 8 leading tools on the exact same 940-word article.
+- **[SummaGraph Agent Skills & API](https://www.summagraph.com/agents)** — Connect Claude Code, Codex, and Antigravity to SummaGraph's visual generation endpoints.
+
+---
+
 ## Contributing
 
 Contributions are welcome: new de-themed visual grammar cards, prompt refinements, or benchmark cases.
