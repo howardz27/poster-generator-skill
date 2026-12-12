@@ -34,6 +34,8 @@ List every text element inside `“双引号”` with **exact position + typogra
 画面文字仅使用双引号内的文案，逐字准确、清晰无乱码、每项只出现一次，不画引号，不把设计描述写成文字，不添加二维码、水印、伪造标志或额外按钮。
 ```
 
+> **User-Supplied Reference Images**: When the user provides product/portrait/style references, a QR code, or a strict brand logo, keep this exact 4-part blueprint and apply the fidelity directives, slot-reservation rules, and conditional guardrail footer from `references/reference-assets.md`. When no user image is provided, use this pure text-only blueprint verbatim.
+
 ---
 
 ## Proven Trigger Phrases（高频有效锚词库）

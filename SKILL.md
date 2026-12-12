@@ -1,6 +1,6 @@
 ---
 name: poster-generator
-description: Generates designer-grade posters, campaign key visuals, event flyers, recruitment posters, and product visuals using pure Text-Only de-themed visual grammar cards (gene-vs-variable separation) with any image-generation capability available to the host agent. Use when the user asks for 海报, 活动主视觉, 招募海报, 产品海报, 宣传图, poster, flyer, or campaign key visual.
+description: Generates designer-grade posters, campaign key visuals, event flyers, recruitment posters, and product visuals using pure Text-Only de-themed visual grammar cards (gene-vs-variable separation) with any image-generation capability available to the host agent, plus smart reference-image routing (img2img for product/portrait/style refs; slot reservation + precision post-compositing for QR codes and strict brand logos). Use when the user asks for 海报, 活动主视觉, 招募海报, 产品海报, 宣传图, poster, flyer, or campaign key visual.
 ---
 
 # Poster Generator
@@ -11,7 +11,7 @@ Generates production-ready, designer-grade posters using **Pure Text-Only De-The
 
 To achieve high visual craft without template repetition or bundled image assets:
 
-1. **Pure Text-Only by Default**: Never rely on bundled template reference images. Only pass a reference image when the user explicitly provides a product photo, portrait, or visual reference they want incorporated.
+1. **Pure Text-Only by Default, Dual-Pipeline When User Supplies Images**: Never rely on bundled template reference images. When no user image is provided, run the pure text-only path unchanged. When the user supplies image(s) (product photos, portraits, style refs, QR codes, or strict brand logos), inspect and route each image into **Channel A (Img2Img)** or **Channel B (Reserve Slot + Precision Overlay)** via `references/reference-assets.md`.
 2. **Locked Style Genes (`references/styles/<id>.md`)**: Each visual grammar card is **de-themed** (not locked to a single industry) and specifies only the enduring aesthetic genes:
    - **Medium & Tactile Craft** (e.g., hard side-lit macro photography + dry ink brushstrokes, risograph 3-color soy-ink overprint, translucent frosted glass UI)
    - **Typography Skeleton** (e.g., ultra-condensed distressed display type, Swiss grid grotesque, dry-brush vertical calligraphy)
@@ -31,7 +31,7 @@ To achieve high visual craft without template repetition or bundled image assets
 | `--aspect` | `3:4` (default), `9:16` (mobile/vertical), `2:3`, `4:5`, `1:1`, `16:9` (widescreen) |
 | `--lang` | Defaults to the source brief's language (`zh`, `en`, `ja`, etc.) |
 | `--backend` | Runtime-discovered image tool/model (if multiple exist and unspecified, confirm once with the user) |
-| `--ref` | Optional user-supplied image path(s) to pass to the image backend |
+| `--ref` | Optional user-supplied image path(s) (auto-routed by visual intent: product/portrait/style → img2img; QR code/strict logo → reserve slot + post-composite) |
 
 Check `.baoyu-skills/poster-generator/EXTEND.md` or `~/.baoyu-skills/poster-generator/EXTEND.md` (project before user) if present for user defaults (preferred style, aspect, language, or default image backend).
 
@@ -44,6 +44,9 @@ Check `.baoyu-skills/poster-generator/EXTEND.md` or `~/.baoyu-skills/poster-gene
    - Preserve required text, numbers, names, and punctuation verbatim.
    - Never invent dates, prices, people, logos, QR codes, or clickable UI buttons/pills.
    - CTA is extractive-only: include it only if explicitly provided in the brief, rendered as ordinary static poster typography (never a clickable button).
+4. **Reference Assets (Conditional — Skip if No User Image Was Provided)**:
+   - If the user attached or passed any image(s) (`--ref`), **read `references/reference-assets.md` now** before Step 2. Visually inspect each image together with the brief and classify it into **Channel A (Img2Img: `product`, `portrait`, `scene`, `style_layout`)** or **Channel B (Exact-Pixel Overlay: `qr_code`, `strict_logo`)**.
+   - Never pass `qr_code` or `strict_logo` to the image-generation model. If no user image was provided, skip this step completely and follow the Pure Text-Only path unchanged.
 
 ### Step 2: Style Selection & Image Backend Discovery
 
@@ -69,6 +72,7 @@ Read `references/style-index.md` (32 de-themed styles) and evaluate the user's b
 #### 2B. Discover Available Image-Generation Backends
 Inspect the host agent's available tools, skills, and MCP servers for image-generation capabilities (do **not** assume any specific skill or model is installed):
 - **User specified `--backend` or `EXTEND.md` sets a default** → use it directly.
+- **Channel A reference images present** → prefer a discovered backend that supports image-to-image / reference-image input (if none supports it, inform the user instead of silently dropping the reference image).
 - **Exactly 1 image-generation tool/model is available** → use it directly.
 - **Multiple image-generation tools/models are available** (and unspecified) → include backend selection in the single combined confirmation below.
 - **No image-generation tool is available** → still complete Steps 1–3, save `poster/{topic-slug}/prompts/poster.md`, and report the prompt path so the user can render externally or install an image tool.
@@ -93,21 +97,26 @@ Follow `references/prompt-recipe.md` strictly:
 1. **Opening Line**: `一张【题材】海报，【风格名】——` (or English equivalent; anchors medium immediately).
 2. **Gene + Variable Scene Block**: Concrete positive description of medium, tactile cues, theme palette, composition skeleton, subject action/crop/bleed, lighting, and purposeful 2nd-layer details. Weave in the style card's de-themed trigger anchors naturally. Avoid percentage coordinates and avoid "leave giant empty blank boxes".
 3. **Verbatim Copy Block (Native Typography)**: List every visible text item inside `“双引号”` (or `"..."`) paired with explicit position + typography/color treatment (e.g., `顶部一整行顶天立地冷银白超粗大字：“午夜噪浪”`).
-4. **Guardrail Footer**: Close with orientation/aspect and the strict verbatim-text guardrail.
+4. **Guardrail Footer**: Close with orientation/aspect and the strict verbatim-text guardrail. *(If Channel A or Channel B reference assets are active, apply the fidelity directives, slot-reservation phrasing, and conditional guardrail footer from `references/reference-assets.md`.)*
 
-### Step 5: Render with Discovered Image Backend
+### Step 5: Render with Discovered Image Backend (and Composite Overlays if Present)
 Call the selected/confirmed image-generation tool, skill, or MCP server using the compiled prompt in `poster/{topic-slug}/prompts/poster.md`:
-- Map `--aspect` to the aspect ratio or pixel resolution supported by that backend (e.g., `9:16`, `3:4`, `16:9`).
-- Pass reference image(s) only if the user explicitly supplied `--ref` / product photos.
-- Save the rendered output to `poster/{topic-slug}/poster.png`.
+- Map `--aspect` to the aspect ratio or pixel resolution supported by that backend (for pixel-based backends: `9:16 → 1152x2048`, `3:4 → 1536x2048`, `2:3 → 1365x2048`, `4:5 → 1600x2000`, `1:1 → 2048x2048`, `16:9 → 2048x1152`, or the closest supported equivalent).
+- Pass **only Channel A** reference image(s) (product/portrait/scene/style refs) in the exact order referenced in `prompts/poster.md`. Never pass Channel B (`qr_code`, `strict_logo`) to the image backend.
+- **No Channel B overlays**: save the rendered output directly to `poster/{topic-slug}/poster.png`.
+- **Channel B overlays present (`qr_code` and/or `strict_logo`)**:
+  1. Save the rendered base poster to `poster/{topic-slug}/poster_raw.png`.
+  2. Run `<skill_dir>/scripts/composite_overlay.py inspect` (with `--grid`) to locate the reserved slot(s) and visually confirm coordinates on `poster_grid.png`.
+  3. Run `<skill_dir>/scripts/composite_overlay.py paste` to composite the exact-pixel QR code and/or strict brand logo onto `poster_raw.png` → `poster/{topic-slug}/poster.png` (following `references/reference-assets.md` Section 3C).
 
 ### Step 6: Mandatory Visual QA & Delivery
 1. **Inspect the generated `poster.png`** with an image-reading tool. Check:
    - **Copy accuracy**: Every Chinese/English character, digit, and punctuation mark matches the brief with zero typos or duplicated words.
    - **Layout & legibility**: No unintended subject-over-text occlusion, strong contrast on small copy, clean margins/bleed.
    - **Craft**: Matches the card's tactile medium and trigger anchors; zero invented QR codes, watermarks, or fake UI buttons.
-2. If any defect is found, diagnose the exact root cause in `prompts/poster.md`, fix it, and regenerate once (max 2 renders per poster by default).
-3. Deliver the final clickable path to `poster/{topic-slug}/poster.png` and a brief summary (style card used, chosen variables, aspect ratio, and image backend used).
+   - **Reference Assets (if provided)**: Channel A subject matches the original reference faithfully; Channel B QR code / brand logo is crisp, unclipped, high-contrast, properly seated in its reserved slot with clean quiet zone and zero fake-QR/duplicate-logo residue.
+2. If any defect is found: if only Channel B placement/sizing/backing needs tuning, re-run `composite_overlay.py` directly on `poster_raw.png`; otherwise diagnose the exact root cause in `prompts/poster.md`, fix it, and regenerate once (max 2 renders per poster by default).
+3. Deliver the final clickable path to `poster/{topic-slug}/poster.png` and a brief summary (style card used, chosen variables, reference-asset routing if any, aspect ratio, and image backend used).
 
 ## Output Structure
 
@@ -115,5 +124,6 @@ Call the selected/confirmed image-generation tool, skill, or MCP server using th
 poster/{topic-slug}/
 ├── source-{slug}.md
 ├── prompts/poster.md
+├── poster_raw.png        # only when Channel B (QR / strict logo) compositing is used
 └── poster.png
 ```

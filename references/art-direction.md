@@ -4,8 +4,6 @@ Every poster combines **two layers**:
 - **Locked Genes** (from `references/styles/<style>.md`): medium, tactile craft, typography skeleton, contrast rule, and de-themed trigger anchors.
 - **Dynamic Variables** (decided freshly here for each brief): design device, theme palette, composition skeleton, and decorative restraint.
 
-Never copy a previous poster's exact palette, corner badges, or layout just because it used the same style card.
-
 ---
 
 ## 1. Design Device（设计装置：把主题物变成“意象”）
@@ -24,7 +22,7 @@ A strong poster is not "a nice photo + text on top." Invent **one** concrete vis
 
 ## 2. Composition Skeletons（构图骨架随内容与画幅动态变化）
 
-Pick the skeleton that best serves the brief's copy density and `--aspect`:
+Pick the skeleton that best serves the brief's copy density and `--aspect`. Common composition skeletons include:
 
 | Skeleton | Best For | Key Execution Rule |
 |---|---|---|
@@ -37,7 +35,7 @@ Pick the skeleton that best serves the brief's copy density and `--aspect`:
 
 ### Aspect Ratio Adaptation
 - **Portrait (`3:4`, `2:3`, `9:16`)**: Vertical flow, stacked or top/bottom headline, generous bleed on left/right/bottom edges.
-- **Landscape (`16:9`)**: Switch immediately to left-right split (hero on one half, typographic hierarchy on the other); never squeeze a vertical stack into 16:9.
+- **Landscape (`4:3`, `3:2`, `16:9`)**: Switch immediately to left-right split (hero on one half, typographic hierarchy on the other); never squeeze a vertical stack into 16:9.
 - **Square (`1:1`)**: Tight centered hero or bold diagonal split with minimal copy groups.
 
 ---
@@ -46,14 +44,13 @@ Pick the skeleton that best serves the brief's copy density and `--aspect`:
 
 Respect the style card's **contrast rule** (e.g., "deep dark ground + 1 saturated primary + 1 sharp accent" or "warm aged paper + ink black + 2 print spot colors"), **not** a fixed color set:
 - Match colors to the subject's real-world emotion (e.g., electric cobalt + neon yellow for running shoes; charcoal + magenta + silver for rock livehouse; espresso brown + amber orange + cream for dark-roast coffee; matcha green + warm milk white for matcha latte).
-- Keep total dominant colors to **3–4 maximum** so the poster feels designer-controlled rather than chaotic.
+- Keep total dominant colors to **3 maximum** so the poster feels designer-controlled rather than chaotic.
 
 ---
 
 ## 4. Decorative Restraint（信息决定装饰，禁止强塞套壳）
 
 - **Only include badges, stamps, price boxes, or leader lines if the brief provides matching facts** (e.g., a price `¥999`, a series name, or 3 product specs).
-- Allow **wordless** style-native 2nd-layer craft details (thin scale ticks, crosshairs, paper creases, subtle halftone dots, ink splatters, tiny stars) to maintain editorial density without inventing fake copy.
 - Never invent QR codes, brand logos, dates, prices, or clickable UI buttons.
 
 ---
