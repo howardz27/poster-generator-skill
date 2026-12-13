@@ -12,12 +12,14 @@
 
 ---
 
-## 当前版本更新内容（v2.0 架构重构）
+## 当前版本更新内容（v2.1 双通道参考图与英文排版升级）
 
-- **升级为纯文本驱动范式（零内置参考图）**：彻底摒弃旧版参考图迁移方案，避免第三方版权风控拦截、模板重复感与跨画幅变形，原生适配任意竖版/横版比例。
-- **基因与变量分离 + 32 张精简语法卡**：重构并清理了旧版 20 套风格与 15 套静态构图模板，沉淀出 **32 张去题材化视觉语法卡**（`references/styles/*.md`）。每张卡统一采用极简三段式结构（**锁定基因 + 开放变量（每次按主题重新设计）+ 触发锚词**），只锁材质工艺与字形骨架，全面释放跨题材创作力。
-- **四生图模型全量端到端验证（256/256）**：同一份 Skill + 同一冷启动 Agent（`pi + DeepSeek v4.1 Flash`）已在 **MiniMax H3（64/64）**、**GPT-Image（64/64）**、**Seedream 5.0 Flash（64/64）** 与 **Seedream 5.5（64/64）** 上完成全部 32 风格中英文 9:16 实测——[点击查看四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)。
-- **原生排版与工艺防跑偏升级**：强化逐字文案映射、禁止凭空添加二维码/水印/按钮，针对纸张质感（消除多余折痕/褶皱）、满幅出血构图与前景压字景深做了系统性调优。
+- **智能双通道参考图支持（按需启用，对纯文本路径零影响）**：默认仍走纯文本零内置参考图范式；当用户附带自定义图片时，Skill 会结合文案意图自动分类并通过 `references/reference-assets.md` 分流处理：
+  - **通道 A（图生图 Img2Img）**：商品实物图、人物肖像、实景照、风格/构图参考图直接交给支持参考图的生图后端，在保持主体一致性的同时融入所选视觉语法风格。
+  - **通道 B（二维码与严格 Logo 像素级后贴合）**：二维码（含小程序码）与严格品牌 Logo **绝不送入生图模型**——生图时仅在提示词中预留风格融合的干净贴位，渲染出 `poster_raw.png` 后由内置脚本 `scripts/composite_overlay.py`（Python + Pillow）精确贴合，自带静默区保护、空卡自动吸附、可选去底与扫码校验。
+- **英文海报「中文画面引擎 + 西文字体映射」**：始终只维护一套 **32 张中文视觉语法卡**（`references/styles/*.md`），生成英文海报（`--lang en`）时继续用凝练中文描述材质、光影与构图张力，同时通过 6 类西文字体映射规则将东方书法/竖排基因精准转译为地道拉丁展示体（Trajan、Garamond、Didone、Druk、Helvetica Black、Poster Gothic 等），彻底消除伪毛笔英文与别扭竖排字母。
+- **纯文本驱动范式 + 基因与变量分离（v2.0）**：32 张去题材化视觉语法卡（**锁定基因 + 开放变量 + 触发锚词**），已在 **MiniMax H3**、**GPT-Image**、**Seedream 5.0 Flash** 与 **Seedream 5.5** 完成全部 256/256 中英文端到端实测——[点击查看四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)。
+- **原生排版与工艺防跑偏升级**：强化逐字文案映射、`prompts/poster.md` 纯净生图提示词隔离、精确画幅像素映射、禁止凭空添加二维码/水印/按钮，以及前景压字景深与纸张肌理控制。
 
 ---
 
@@ -32,16 +34,18 @@
 ## 特性
 
 - **32 种去题材化视觉语法风格** —— 覆盖商业冲击、现代主义与编辑、科技与未来界面、东方留白与水彩、路径指南与手账、概念隐喻与手作 6 大风格家族。
-- **纯文本、生图模型无关** —— 不绑定单一模型，在 **GPT-Image**、**MiniMax H3**、**Seedream 5.0 Flash / 5.5** 等主流生图后端上均能稳定发挥高水准。
-- **原生高密度中英文排版** —— 由生图模型原生渲染全部标题、副标、列表与日期，无需后期代码贴字。
-- **全比例原生自适应** —— 原生支持 `9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`16:9`。
-- **完整可复盘链路** —— 自动保留 `source-*.md -> prompts/poster.md -> poster.png`，方便复盘与微调。
+- **默认纯文本驱动 + 双通道参考图扩展** —— 零内置模板图；当用户提供商品图、人物图、风格参考图时自动走图生图通道，提供二维码/严格 Logo 时自动走「预留贴位 + 内置 `scripts/composite_overlay.py` 像素级后贴合」通道。
+- **生图模型无关** —— 不绑定单一模型，在 **GPT-Image**、**MiniMax H3**、**Seedream 5.0 Flash / 5.5** 等主流生图后端上均能稳定发挥高水准。
+- **原生高密度中英文排版** —— 由生图模型原生渲染全部标题、副标、列表与日期（英文内置西文字体映射规则），无需后期代码贴字。
+- **全比例原生自适应** —— 原生支持 `9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`4:3`、`3:2`、`16:9`。
+- **完整可复盘链路** —— 自动保留 `source-*.md -> prompts/poster.md -> poster.png`（启用二维码/Logo 贴合时同时保留底图 `poster_raw.png`），方便复盘与微调。
 
 ---
 
 ## 环境要求
 
-**宿主 Agent 必须能调用至少一种图像生成能力**（如 GPT-Image、MiniMax H3、Seedream 或任意生图 Skill / MCP 工具）。
+- **宿主 Agent 必须能调用至少一种图像生成能力**（如 GPT-Image、MiniMax H3、Seedream 或任意生图 Skill / MCP 工具）。
+- **可选（仅在使用通道 B 二维码 / 严格 Logo 贴合时需要）**：Python 3 + `Pillow`（`pip install pillow`），供内置 `scripts/composite_overlay.py` 使用（安装 `opencv-python` 可自动开启二维码扫码校验）。
 
 ---
 
@@ -98,7 +102,7 @@ git clone https://github.com/howardz27/poster-generator-skill.git \
 ...
 ```
 
-- 可在自然语言中直接指定**风格 ID**（见下文 32 种）、**画幅比例**（`9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`16:9`）、**语言**与**生图后端**。
+- 可在自然语言中直接指定**风格 ID**（见下文 32 种）、**画幅比例**（`9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`4:3`、`3:2`、`16:9`）、**语言**、**生图后端**，或直接附上**参考图路径**（如商品实拍图、人物照、活动二维码、品牌 Logo，Skill 会自动识别用途并分流处理）。
 - 不指定风格时，Skill 会根据文案密度、主体题材与情绪基调自动推荐最匹配的风格方案。
 
 ---
@@ -135,11 +139,12 @@ git clone https://github.com/howardz27/poster-generator-skill.git \
 ```text
 poster/{topic-slug}/
 ├── source-{slug}.md         # 原始输入
-├── prompts/poster.md        # 最终组装的纯文本生图 Prompt
+├── prompts/poster.md        # 最终组装的纯净生图 Prompt
+├── poster_raw.png           # 贴合二维码/Logo 前的底图（仅通道 B 生成）
 └── poster.png               # 渲染出的最终海报
 ```
 
-完整工作流规范见 [`SKILL.md`](SKILL.md) 与 [`references/`](references/)（`style-index.md`、`art-direction.md`、`prompt-recipe.md` 与 32 张 `styles/*.md`）。
+完整工作流规范见 [`SKILL.md`](SKILL.md)、[`references/`](references/)（`style-index.md`、`art-direction.md`、`prompt-recipe.md`、`reference-assets.md` 与 32 张 `styles/*.md`）以及 [`scripts/composite_overlay.py`](scripts/composite_overlay.py)。
 
 ---
 

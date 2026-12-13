@@ -12,12 +12,14 @@ The input can be structured copy you've already organized or raw free-form text 
 
 ---
 
-## What's New (v2.0 Architecture Overhaul)
+## What's New (v2.1 Dual-Pipeline Reference Assets & EN Typography Upgrade)
 
-- **Pure Text-Only Paradigm (Zero Bundled Reference Images)**: Replaced legacy reference-image transfer with pure text visual grammar cards — eliminating third-party copyright rejections, template repetition, and aspect-ratio distortion.
-- **Gene-vs-Variable Separation**: Replaced the old 20 styles + 15 static layout templates with **32 curated, de-themed Visual Grammar Cards** (`references/styles/*.md`). Each card uses a clean 3-section structure (**Locked Genes + Theme Variables + Trigger Anchors**) that locks only enduring medium/typography craft while letting the agent redesign the subject, palette, and composition fresh for every brief.
-- **Cross-Model Generalization (4 Models, 256/256 E2E Verified)**: Verified end-to-end (`pi + DeepSeek v4.1 Flash`, 32 styles × bilingual 9:16, 64/64 each) across **MiniMax H3**, **GPT-Image**, **Seedream 5.0 Flash**, and **Seedream 5.5** — [explore the interactive 4-model gallery](https://howardz27.github.io/poster-generator-skill/en.html).
-- **Native Typography & Depth Discipline**: Enforces verbatim copy maps, zero invented QR codes/buttons/watermarks, clean surface-texture control (preventing unwanted creases/wrinkles), and unambiguous single-direction foreground-over-type layering.
+- **Smart Dual-Pipeline Reference Image Support (Optional, Zero Impact on Pure Text-Only)**: Pure text-only generation remains the default with zero bundled reference images. When you attach your own images, the skill visually classifies and routes each asset via `references/reference-assets.md`:
+  - **Channel A (Img2Img)**: Product photos, portraits, scenes, and style/layout references are routed to an image-to-image backend so the generated poster preserves subject identity while adopting the chosen visual grammar.
+  - **Channel B (Exact-Pixel Overlay for QR Codes & Strict Logos)**: QR codes (including mini-program codes) and strict brand logos are **never** passed to the image-generation model. Instead, the prompt reserves a clean, style-matched mounting slot, and the built-in `scripts/composite_overlay.py` (Python + Pillow) composites the pixel-exact asset onto `poster_raw.png` with quiet-zone protection, auto-snap slot detection, optional background removal, and scannability verification.
+- **Chinese Scene Engine + Western Typography Mapping (EN Posters)**: Uses a single source of truth of **32 de-themed Visual Grammar Cards** (`references/styles/*.md`) while mapping Eastern calligraphy/vertical-text genes onto idiomatic Western display letterforms (Trajan, Garamond, Didone, Druk, Helvetica Black, Poster Gothic) for `--lang en`, eliminating faux-brush Latin distortion and vertical-letter artifacts.
+- **Pure Text-Only Paradigm & Gene-vs-Variable Separation (v2.0)**: 32 curated de-themed cards (**Locked Genes + Theme Variables + Trigger Anchors**) verified end-to-end across **MiniMax H3**, **GPT-Image**, **Seedream 5.0 Flash**, and **Seedream 5.5** (256/256 E2E) — [explore the interactive 4-model gallery](https://howardz27.github.io/poster-generator-skill/en.html).
+- **Native Typography & Depth Discipline**: Enforces verbatim copy maps, raw prompt isolation (`prompts/poster.md`), zero invented QR codes/buttons/watermarks, exact pixel-aspect mapping, and clean foreground-over-type layering.
 
 ---
 
@@ -32,16 +34,18 @@ The input can be structured copy you've already organized or raw free-form text 
 ## Features
 
 - **32 De-Themed Visual Grammar Styles** — covers commercial impact, modernist/editorial, tech/UI, Eastern ink/watercolor, routes/guides, and conceptual/tactile illustration.
-- **Pure Text-Only & Model-Agnostic** — works seamlessly with **GPT-Image**, **MiniMax H3**, **Seedream 5.0 Flash / 5.5**, or any image-generation tool exposed to your host agent.
-- **Native Multi-Language Typography** — renders high-density Chinese, English, and bilingual copy accurately without post-hoc text overlay scripts.
-- **Multi-Aspect Native Composition** — adapts composition naturally to `9:16`, `3:4`, `2:3`, `4:5`, `1:1`, and `16:9`.
-- **Auditable Output Trail** — preserves `source-*.md -> prompts/poster.md -> poster.png` for easy review and iteration.
+- **Pure Text-Only by Default + Dual-Pipeline Reference Assets** — zero bundled reference images; seamlessly supports user-supplied product photos, portraits, style refs (via img2img), and pixel-exact QR codes / brand logos (via slot reservation + built-in `scripts/composite_overlay.py`).
+- **Model-Agnostic** — works with **GPT-Image**, **MiniMax H3**, **Seedream 5.0 Flash / 5.5**, or any image-generation tool exposed to your host agent.
+- **Native Multi-Language Typography** — renders high-density Chinese, English (with built-in Western typography mapping), and bilingual copy accurately without post-hoc text overlay scripts.
+- **Multi-Aspect Native Composition** — adapts composition naturally to `9:16`, `3:4`, `2:3`, `4:5`, `1:1`, `4:3`, `3:2`, and `16:9`.
+- **Auditable Output Trail** — preserves `source-*.md -> prompts/poster.md -> poster.png` (plus `poster_raw.png` when QR/logo overlay is applied) for easy review and iteration.
 
 ---
 
 ## Requirements
 
-**The host agent must be able to call at least one image-generation capability** (e.g., GPT-Image, MiniMax H3, Seedream, or an image-generation skill/MCP tool).
+- **The host agent must be able to call at least one image-generation capability** (e.g., GPT-Image, MiniMax H3, Seedream, or an image-generation skill/MCP tool).
+- **Optional (only for Channel B QR code / strict logo compositing)**: Python 3 with `Pillow` (`pip install pillow`) for `scripts/composite_overlay.py` (optional `opencv-python` for automatic QR decode verification).
 
 ---
 
@@ -98,7 +102,7 @@ Dates: June 26–28, 2026 · San Francisco
 ...
 ```
 
-- **Optional parameters**: specify any **style ID** (32 options below), **aspect ratio** (`9:16`, `3:4`, `2:3`, `4:5`, `1:1`, `16:9`), **language**, or **image backend**.
+- **Optional parameters**: specify any **style ID** (32 options below), **aspect ratio** (`9:16`, `3:4`, `2:3`, `4:5`, `1:1`, `4:3`, `3:2`, `16:9`), **language**, **image backend**, or attach **reference images** (`--ref` or file paths in natural language — e.g., product photo + event QR code + brand logo).
 - When unspecified, the skill automatically recommends the best-fitting styles based on your copy density, subject, and tone.
 
 ---
@@ -135,11 +139,12 @@ All previews below are **9:16 English end-to-end outputs rendered with GPT-Image
 ```text
 poster/{topic-slug}/
 ├── source-{slug}.md         # original input brief
-├── prompts/poster.md        # final assembled pure-text prompt
-└── poster.png               # rendered poster
+├── prompts/poster.md        # final assembled raw image-generation prompt
+├── poster_raw.png           # base render before QR/logo overlay (Channel B only)
+└── poster.png               # final rendered poster
 ```
 
-Full workflow rules live in [`SKILL.md`](SKILL.md) and [`references/`](references/) (`style-index.md`, `art-direction.md`, `prompt-recipe.md`, and 32 `styles/*.md` cards).
+Full workflow rules live in [`SKILL.md`](SKILL.md), [`references/`](references/) (`style-index.md`, `art-direction.md`, `prompt-recipe.md`, `reference-assets.md`, and 32 `styles/*.md` cards), and [`scripts/composite_overlay.py`](scripts/composite_overlay.py).
 
 ---
 
