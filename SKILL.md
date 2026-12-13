@@ -93,7 +93,7 @@ Inspect the host agent's available tools, skills, and MCP servers for image-gene
    - **Information & Decoration Plan** (what goes where, and what NOT to add)
 
 ### Step 4: Compile Text-Only Prompt → `poster/{topic-slug}/prompts/poster.md`
-Follow `references/prompt-recipe.md` strictly:
+Follow `references/prompt-recipe.md` strictly (write **only the raw image-generation prompt** into `prompts/poster.md`—never include `# Poster Prompt` titles or Markdown planning notes that would leak into the image backend):
 1. **Opening Line**: `一张【题材】海报，【风格名】——` (or English equivalent; anchors medium immediately).
 2. **Gene + Variable Scene Block**: Concrete positive description of medium, tactile cues, theme palette, composition skeleton, subject action/crop/bleed, lighting, and purposeful 2nd-layer details. Weave in the style card's de-themed trigger anchors naturally. Avoid percentage coordinates and avoid "leave giant empty blank boxes".
 3. **Verbatim Copy Block (Native Typography)**: List every visible text item inside `“双引号”` (or `"..."`) paired with explicit position + typography/color treatment (e.g., `顶部一整行顶天立地冷银白超粗大字：“午夜噪浪”`).

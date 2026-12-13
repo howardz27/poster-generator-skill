@@ -44,7 +44,7 @@ Pick the skeleton that best serves the brief's copy density and `--aspect`. Comm
 
 Respect the style card's **contrast rule** (e.g., "deep dark ground + 1 saturated primary + 1 sharp accent" or "warm aged paper + ink black + 2 print spot colors"), **not** a fixed color set:
 - Match colors to the subject's real-world emotion (e.g., electric cobalt + neon yellow for running shoes; charcoal + magenta + silver for rock livehouse; espresso brown + amber orange + cream for dark-roast coffee; matcha green + warm milk white for matcha latte).
-- Keep total dominant colors to **3 maximum** so the poster feels designer-controlled rather than chaotic.
+- Keep total dominant colors to **4 maximum** so the poster feels designer-controlled rather than chaotic.
 
 ---
 

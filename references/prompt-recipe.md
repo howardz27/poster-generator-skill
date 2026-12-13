@@ -6,7 +6,7 @@ This prompt structure is model-agnostic and empirically verified across modern n
 
 ## Standard 4-Part Prompt Blueprint
 
-Assemble `prompts/poster.md` in this exact order, writing in natural, concrete **Chinese** (for Chinese/bilingual posters) or **English** (for pure English posters):
+Assemble `prompts/poster.md` in this exact order using concise, concrete **Chinese** for all visual genes, craft, lighting, and layout instructions (directly reusing the style card's proven Chinese trigger anchors with zero translation loss), while locking all visible poster copy inside `“双引号”` strictly in the target `--lang` language:
 
 ### Part 1: Opening Genre + Style Anchor (1 sentence)
 Immediately lock the medium before describing any objects:
@@ -59,3 +59,33 @@ List every text element inside `“双引号”` with **exact position + typogra
 1. **Never write percentage layout boxes** (`左上 15%-40% 留白不画任何东西`): models obey "blank" over "style" and output sterile stock images. Use relative spatial verbs instead (`撑满全宽`、`从左下斜伸出画`、`压在暗部留白处`).
 2. **Never leave title font unspecified**: always describe the exact display letterform so the model designs the typography instead of stamping plain system sans-serif.
 3. **Keep copy density realistic**: ideal poster has 1 headline + 1 subhead + 1 compact detail group (or 3–6 short bullets). If the brief has >80 Chinese characters of dense prose, summarize non-verbatim prose (when permitted) or widen negative space cleanly.
+4. **Raw Prompt Only in `prompts/poster.md`**: Store **only** the pure 4-part prompt text in `prompts/poster.md`—never prepend `# Poster Prompt`, `**4 Dynamic Variables**`, or Markdown metadata headers that would pollute the image backend when passed via `$(cat prompts/poster.md)`.
+
+---
+
+## 英文 / 拉丁语海报：中文画面引擎 + 西文字体映射规范（When `--lang en`）
+
+制作纯英文（或拉丁字母）海报时，**不要整篇改写成松散英文长段落**——直接沿用上方**完全一致的中文四段式结构**描述媒介、光影、创意装置、构图张力与触发锚词（篇幅保持凝练，约 700–1,100 汉字），仅把双引号内的全部可见文案锁死为英文原文，并在描写字体与版式时严格应用以下**西文字体映射规则**（绝不把汉字专属字体基因生硬照搬给英文）：
+
+### 1. 西文字体与排版自动映射表
+- **东方书法 / 毛笔行草类**（如 `ink-wash-editorial`、`narrative-scroll-paint`、`japanese-ma-minimal`）：
+  - **严禁画毛笔英文、狂草英文或把单个英文字母竖排成一串**！
+  - 统一映射为：**雕塑感高对比现代西文衬线大字（Didone / Bodoni / Trajan 气质，粗竖细横、锐利优雅）**，按 2–3 行居中或偏心优雅横排在开阔留白区，副标与信息配 **宽字距疏排大写小字（wide-tracked small-caps）**。
+- **竖排楷书 / 竖排细宋类**（如 `botanical-stamp-pun`、`watercolor-field-notes`、`torn-horizon-travel`）：
+  - **严禁将英文字母硬竖排**！改为 **清雅经典西文编辑衬线体（Garamond / Didone 气质）**，以 2–3 行错落横排或安静的留白区块承载，保证西文自然阅读节奏。
+- **商业冲击 / 工业粗野 / 瑞士网格 / 动感巨字 / 透明充气类**（如 `dark-brush-impact`、`graphic-brutalism`、`swiss-editorial`、`kinetic-action-type`、`inflatable-transparent-pop`）：
+  - 显式指定地道西文大字骨架：**超粗压缩无衬线大写（Druk / Helvetica Black / Impact 气质，字距极紧、行距极密 ~0.85）**；
+  - **多词英文主标题强制拆成 2–3 行顶天立地撑满全宽**（绝不缩成扁小单行）。
+- **切纸翻层 / 镂空字窗类**（如 `cutout-layer-reveal`、`masked-letter-window`）：
+  - 锁死 **超厚实满幅几何粗黑英文方块大写（Poster Gothic / Druk Heavy 气质）**，两行紧排占满画幅 50%–70% 纵高，确保字内镂空摄影/壁画窗口宽大震撼。
+- **手绘涂鸦 / 波普漫画 / 黏土 / 水粉 / 物面画布类**（如 `doodle-sticker-board`、`pop-burst-commercial`、`tactile-clay-diorama`、`gouache-storybook`、`object-map-route`）：
+  - 多词英文主标题拆成 **2–3 行圆润粗胖手写/漫画大写** 贴近上沿撑满宽度，底部信息贴近下沿，9:16 竖版饱满铺满、不留上下大块死空带。
+- **科技界面 / 暗调流体 / 复古拼贴 / 高奢杂志 / 电影类**（如 `glassmorphism-ui`、`liquid-mineral-tech`、`retro-kraft-collage`、`luxury-editorial`、`cinematic-contrast`、`envelope-card-suite`）：
+  - 对应指定地道西文字体气质：`VisionOS / Inter 极净几何无衬线`、`Clarendon 活字粗衬线 + 打字机等宽体`、`极细高对比 Didone 衬线`、`A24 / Criterion 电影宽字距片名与极小演职表`、`古典 Trajan / Baskerville 居中雕刻衬线`。
+
+### 2. 英文海报专属 Guardrail 尾注（替换 Part 4）
+```text
+画面中所有可见文字必须严格使用双引号内的英文原文，逐字拼写准确、大小写与标点一致、清晰无乱码、每项只出现一次，不画引号，不把设计描述写成文字，绝不出现任何汉字或中文字符，不添加二维码、水印、伪造标志或额外按钮。
+```
+
+> *(Note: Only if the user explicitly targets an English-only image backend that cannot understand Chinese scene prompts, translate the compiled 4-part blueprint into concise visual English keeping the exact same 4-part paragraph structure and Western typography anchors above.)*
