@@ -34,9 +34,15 @@ Pick the skeleton that best serves the brief's copy density and `--aspect`. Comm
 | **编辑网格 / 留白偏心（Off-Center Editorial）** | Luxury, exhibitions, dense schedules, portraits | Hero sits off-center in natural light; quiet continuous wall/paper plane carries disciplined typographic hierarchy. |
 
 ### Aspect Ratio Adaptation
-- **Portrait (`3:4`, `2:3`, `9:16`)**: Vertical flow, stacked or top/bottom headline, generous bleed on left/right/bottom edges.
+- **Portrait (`3:4`, `2:3`, `9:16`)**: Vertical flow, stacked or top/bottom headline, generous edge bleed for backgrounds, dynamic accents, or texture close-ups (while respecting the Bleed Boundary below).
 - **Landscape (`4:3`, `3:2`, `16:9`)**: Switch immediately to left-right split (hero on one half, typographic hierarchy on the other); never squeeze a vertical stack into 16:9.
 - **Square (`1:1`)**: Tight centered hero or bold diagonal split with minimal copy groups.
+
+### Bleed & Subject Integrity Boundary（出血边界：主体完整 vs 氛围出血）
+Off-edge bleed creates scale and kinetic energy, but **distinguish what should bleed from what must stay whole**:
+- **Food, drinks & tactile macro subjects** (pastries, coffee crema, fabrics, botanical textures): bold off-edge subject bleed is encouraged—the visual hook is appetite and surface texture rather than full outline.
+- **Industrial products, footwear, apparel, 3C hardware & packaged goods** (sneakers, bottles, audio gear, cosmetics, new-product launches): keep the **core product silhouette 90–100% intact inside the frame** so its complete form and key selling features are unmistakable; achieve off-edge bleed and kinetic tension through **splashes, dry-brush strokes, light beams, shadows, background color blocks, or oversized display type** instead of cropping off the product body.
+- **User-supplied product/portrait reference images**: strictly preserve the full recognizable silhouette of the supplied subject—never crop away essential parts of the user's product.
 
 ---
 
@@ -59,6 +65,6 @@ Respect the style card's **contrast rule** (e.g., "deep dark ground + 1 saturate
 
 Inspect `poster.png` directly via image reading:
 1. **Exact Copy**: Check every single Chinese character, English word, number, and symbol against `source-{slug}.md`. Catch any duplicated word (e.g., `RUN WITH US US`) or dropped stroke.
-2. **Spatial Integrity**: Verify the main subject does not cut a headline word in half unreadably; verify small copy has clean contrast against its local background.
+2. **Spatial Integrity**: Verify the main subject does not cut a headline word in half unreadably; verify industrial/packaged product heroes remain 90–100% intact (not awkwardly sliced off at the frame edge); verify small copy has clean contrast against its local background.
 3. **Style Fidelity**: Verify tactile texture (paper grain, halftone dots, hard side light, brush drag) is actually visible—not degraded into smooth generic AI illustration or stock photography.
 4. **No Hallucinations**: Confirm zero unrequested QR codes, watermarks, fake logos, or leftover prompt instructions rendered as text.
