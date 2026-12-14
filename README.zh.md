@@ -107,6 +107,25 @@ git clone https://github.com/howardz27/poster-generator-skill.git \
 
 ---
 
+## 参考图支持（双通道分流）
+
+默认仍走纯文本、零内置参考图路径（对纯文本生成零影响）。当你在自然语言中附上自己的图片（或通过 `--ref` 传入）时，Skill 会结合文案意图自动分类并按 [`references/reference-assets.md`](references/reference-assets.md) 分流处理：
+
+- **通道 A — 图生图（`product` 商品图 / `portrait` 人物照 / `scene` 实景 / `style_layout` 风格构图参考）**：传给支持参考图的生图后端，在融入所选视觉语法风格的同时，保持商品完整轮廓（遵循出血边界规则，90%–100% 完整入画）或人物相貌一致性。
+- **通道 B — 留位 + 像素级精确贴合（`qr_code` 二维码 / `strict_logo` 严格品牌 Logo）**：**绝不传给生图模型**。生图阶段仅在提示词中预留与画面融合的干净贴位，渲染底图 `poster_raw.png` 后由内置脚本 [`scripts/composite_overlay.py`](scripts/composite_overlay.py) 像素级贴合，确保静默区完整、Logo 不变形、二维码可直接扫通。
+
+### 三组参考图端到端示例（`pi + DeepSeek v4.1 Flash + GPT-Image`）
+
+以下示例中的二维码均为像素级后贴合的真实二维码，扫码可直接跳转至 `https://www.summagraph.com`。
+
+| 场景与输入素材 | 中文成品（9:16） | English 成品（9:16） |
+|---|:-:|:-:|
+| **1. 商品实拍图（图生图）+ 真实二维码（精确贴合）**<br />风格：`editorial-hero-photo`<br /><br /><img src="examples/ref-cases/assets/coffee_tin.jpg" width="110" alt="商品实拍图" /> <img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com 二维码" /><br /><sub>通道 A 完整保留商品罐身造型与字样，通道 B 在底部深色栏预留贴位并像素级贴合可扫二维码。</sub> | <img src="examples/ref-cases/case1-product-qr-zh.jpg" width="200" alt="商品图+二维码 中文" /> | <img src="examples/ref-cases/case1-product-qr-en.jpg" width="200" alt="商品图+二维码 英文" /> |
+| **2. 纯文本底图 + 严格品牌 Logo + 真实二维码（双通道 B 贴合）**<br />风格：`swiss-editorial`<br /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="品牌 Logo" /><br /><img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com 二维码" /><br /><sub>无需图生图，纯文本渲染高质量瑞士网格底图，通道 B 分别在左上角与右下角像素级贴合原版 Logo 与二维码。</sub> | <img src="examples/ref-cases/case2-logo-qr-pure-zh.jpg" width="200" alt="Logo+二维码 中文" /> | <img src="examples/ref-cases/case2-logo-qr-pure-en.jpg" width="200" alt="Logo+二维码 英文" /> |
+| **3. 人物肖像照（图生图）+ 严格品牌 Logo（精确贴合）**<br />风格：`magazine-type-layer`<br /><br /><img src="examples/ref-cases/assets/speaker_portrait.jpg" width="110" alt="主讲人肖像" /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="品牌 Logo" /><br /><sub>通道 A 保留人物相貌并与杂志巨字自然穿插，通道 B 在底部高对比区域像素级贴合主办方原版 Logo。</sub> | <img src="examples/ref-cases/case3-portrait-logo-zh.jpg" width="200" alt="人物肖像+Logo 中文" /> | <img src="examples/ref-cases/case3-portrait-logo-en.jpg" width="200" alt="人物肖像+Logo 英文" /> |
+
+---
+
 ## 风格列表（共 32 种）
 
 以下全部示例均为 **GPT-Image 端到端生成的 9:16 中文成品**（`pi + DeepSeek v4.1 Flash + poster-generator skill`）。如需同屏对比 **MiniMax H3、GPT-Image、Seedream 5.0 Flash 与 Seedream 5.5** 的四模型成图效果并查看完整 Prompt，请访问 **[在线四模型对比画廊（中文版）](https://howardz27.github.io/poster-generator-skill/)** 或 **[English Gallery](https://howardz27.github.io/poster-generator-skill/en.html)**。

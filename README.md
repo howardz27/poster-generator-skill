@@ -107,6 +107,25 @@ Dates: June 26–28, 2026 · San Francisco
 
 ---
 
+## Reference Image Support (Dual-Pipeline)
+
+Pure text-only generation remains the default with zero bundled templates. When you attach your own images in natural language (or via `--ref`), the skill visually classifies each asset and routes it automatically (`references/reference-assets.md`):
+
+- **Channel A — Img2Img (`product`, `portrait`, `scene`, `style_layout`)**: Passed to an img2img-capable backend so the poster adopts the chosen visual grammar while keeping product form (90–100% intact per the Bleed Boundary rule) or portrait likeness faithful.
+- **Channel B — Slot Reservation + Pixel-Exact Overlay (`qr_code`, `strict_logo`)**: Never fed to the image-generation model. The prompt reserves a clean, style-matched slot, and the built-in [`scripts/composite_overlay.py`](scripts/composite_overlay.py) composites the pixel-exact QR code or brand logo onto `poster_raw.png` with quiet-zone protection and scannability verification.
+
+### 3 Reference-Image Showcase Examples (`pi + DeepSeek v4.1 Flash + GPT-Image`)
+
+All QR codes below are real, pixel-exact overlays that scan directly to `https://www.summagraph.com`.
+
+| Scenario & Input Assets | English Output (9:16) | Chinese Output (9:16) |
+|---|:-:|:-:|
+| **1. Product Photo (Img2Img) + Scannable QR Code (Overlay)**<br />Style: `editorial-hero-photo`<br /><br /><img src="examples/ref-cases/assets/coffee_tin.jpg" width="110" alt="Product photo" /> <img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com QR code" /><br /><sub>Channel A preserves the full tin silhouette & label; Channel B reserves a dark footer card and composites the pixel-exact QR code.</sub> | <img src="examples/ref-cases/case1-product-qr-en.jpg" width="200" alt="Product + QR EN" /> | <img src="examples/ref-cases/case1-product-qr-zh.jpg" width="200" alt="Product + QR ZH" /> |
+| **2. Pure Text Base + Strict Brand Logo + Scannable QR Code (Dual Overlay)**<br />Style: `swiss-editorial`<br /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="Brand logo" /><br /><img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com QR code" /><br /><sub>Pure text-only base render (no img2img needed); Channel B composites both the crisp brand logo (top-left) and QR code (bottom-right).</sub> | <img src="examples/ref-cases/case2-logo-qr-pure-en.jpg" width="200" alt="Logo + QR EN" /> | <img src="examples/ref-cases/case2-logo-qr-pure-zh.jpg" width="200" alt="Logo + QR ZH" /> |
+| **3. Portrait Photo (Img2Img) + Strict Brand Logo (Overlay)**<br />Style: `magazine-type-layer`<br /><br /><img src="examples/ref-cases/assets/speaker_portrait.jpg" width="110" alt="Speaker portrait" /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="Brand logo" /><br /><sub>Channel A preserves speaker likeness while interlocking with oversized magazine display type; Channel B composites the organizer logo pixel-exact.</sub> | <img src="examples/ref-cases/case3-portrait-logo-en.jpg" width="200" alt="Portrait + Logo EN" /> | <img src="examples/ref-cases/case3-portrait-logo-zh.jpg" width="200" alt="Portrait + Logo ZH" /> |
+
+---
+
 ## Styles (32)
 
 All previews below are **9:16 English end-to-end outputs rendered with GPT-Image** (`pi + DeepSeek v4.1 Flash + poster-generator skill`). Want to compare **MiniMax H3, GPT-Image, Seedream 5.0 Flash, and Seedream 5.5** side-by-side and inspect every generated prompt? Visit the **[Live 4-Model Gallery](https://howardz27.github.io/poster-generator-skill/en.html)**.
