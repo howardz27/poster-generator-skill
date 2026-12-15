@@ -4,7 +4,7 @@
 
 - **Use online**: [https://www.summagraph.com/poster](https://www.summagraph.com/poster)
 
-A portable **Agent Skill** that turns any text into production-ready, designer-grade posters using a **Pure Text-Only + Gene-vs-Variable Separation** visual grammar architecture.
+A portable **Agent Skill** that turns any text into production-ready, designer-grade posters using a **Gene-vs-Variable Separation** visual grammar architecture.
 
 ![32 poster styles rendered with GPT-Image arranged in a 4-row by 8-column grid](examples/poster-grid-en.jpg)
 
@@ -12,14 +12,13 @@ The input can be structured copy you've already organized or raw free-form text 
 
 ---
 
-## What's New (v2.1 Dual-Pipeline Reference Assets & EN Typography Upgrade)
+## Features
 
-- **Smart Dual-Pipeline Reference Image Support (Optional, Zero Impact on Pure Text-Only)**: Pure text-only generation remains the default with zero bundled reference images. When you attach your own images, the skill visually classifies and routes each asset via `references/reference-assets.md`:
-  - **Channel A (Img2Img)**: Product photos, portraits, scenes, and style/layout references are routed to an image-to-image backend so the generated poster preserves subject identity while adopting the chosen visual grammar.
-  - **Channel B (Exact-Pixel Overlay for QR Codes & Strict Logos)**: QR codes (including mini-program codes) and strict brand logos are **never** passed to the image-generation model. Instead, the prompt reserves a clean, style-matched mounting slot, and the built-in `scripts/composite_overlay.py` (Python + Pillow) composites the pixel-exact asset onto `poster_raw.png` with quiet-zone protection, auto-snap slot detection, optional background removal, and scannability verification.
-- **Chinese Scene Engine + Western Typography Mapping (EN Posters)**: Uses a single source of truth of **32 de-themed Visual Grammar Cards** (`references/styles/*.md`) while mapping Eastern calligraphy/vertical-text genes onto idiomatic Western display letterforms (Trajan, Garamond, Didone, Druk, Helvetica Black, Poster Gothic) for `--lang en`, eliminating faux-brush Latin distortion and vertical-letter artifacts.
-- **Pure Text-Only Paradigm & Gene-vs-Variable Separation (v2.0)**: 32 curated de-themed cards (**Locked Genes + Theme Variables + Trigger Anchors**) verified end-to-end across **MiniMax H3**, **GPT-Image**, **Seedream 5.0 Flash**, and **Seedream 5.5** (256/256 E2E) — [explore the interactive 4-model gallery](https://howardz27.github.io/poster-generator-skill/en.html).
-- **Native Typography & Depth Discipline**: Enforces verbatim copy maps, raw prompt isolation (`prompts/poster.md`), zero invented QR codes/buttons/watermarks, exact pixel-aspect mapping, and clean foreground-over-type layering.
+- **32 De-Themed Visual Grammar Styles** — every style is carefully hand-tuned.
+- **Reference Image Support (Style, Subject, QR Code & Logo Injection)** — automatically routes product photos, portraits, and style references through the img2img pipeline, while routing QR codes and strict brand logos through slot reservation + pixel-exact post-compositing via built-in `scripts/composite_overlay.py`.
+- **Model-Agnostic** — not tied to any single backend; delivers consistent quality across mainstream image-generation models, verified on **GPT-Image**, **MiniMax H3**, and **Seedream 5.0 Flash / 5.5** — [explore the 4-model comparison gallery](https://howardz27.github.io/poster-generator-skill/en.html).
+- **Aspect Ratio Support** — `9:16`, `3:4`, `2:3`, `4:5`, `1:1`, `4:3`, `3:2`, `16:9`.
+- **Auditable Output Trail** — preserves `source-*.md -> prompts/poster.md -> poster.png` (plus `poster_raw.png` when QR/logo overlay is enabled) for easy review and iteration.
 
 ---
 
@@ -27,25 +26,12 @@ The input can be structured copy you've already organized or raw free-form text 
 
 ![Poster Generator Skill Architecture & Workflow](examples/architecture-en.png)
 
-> Editable draw.io source: [examples/architecture-en.drawio](examples/architecture-en.drawio) (compatible with [next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) and draw.io)
-
----
-
-## Features
-
-- **32 De-Themed Visual Grammar Styles** — covers commercial impact, modernist/editorial, tech/UI, Eastern ink/watercolor, routes/guides, and conceptual/tactile illustration.
-- **Pure Text-Only by Default + Dual-Pipeline Reference Assets** — zero bundled reference images; seamlessly supports user-supplied product photos, portraits, style refs (via img2img), and pixel-exact QR codes / brand logos (via slot reservation + built-in `scripts/composite_overlay.py`).
-- **Model-Agnostic** — works with **GPT-Image**, **MiniMax H3**, **Seedream 5.0 Flash / 5.5**, or any image-generation tool exposed to your host agent.
-- **Native Multi-Language Typography** — renders high-density Chinese, English (with built-in Western typography mapping), and bilingual copy accurately without post-hoc text overlay scripts.
-- **Multi-Aspect Native Composition** — adapts composition naturally to `9:16`, `3:4`, `2:3`, `4:5`, `1:1`, `4:3`, `3:2`, and `16:9`.
-- **Auditable Output Trail** — preserves `source-*.md -> prompts/poster.md -> poster.png` (plus `poster_raw.png` when QR/logo overlay is applied) for easy review and iteration.
-
 ---
 
 ## Requirements
 
-- **The host agent must be able to call at least one image-generation capability** (e.g., GPT-Image, MiniMax H3, Seedream, or an image-generation skill/MCP tool).
-- **Optional (only for Channel B QR code / strict logo compositing)**: Python 3 with `Pillow` (`pip install pillow`) for `scripts/composite_overlay.py` (optional `opencv-python` for automatic QR decode verification).
+- **The host agent must be able to call at least one image-generation capability.**
+- **Optional (when using reference images — style, subject, QR code, or logo injection)**: Python 3 + `Pillow` (`pip install pillow`).
 
 ---
 
@@ -107,14 +93,14 @@ Dates: June 26–28, 2026 · San Francisco
 
 ---
 
-## Reference Image Support (Dual-Pipeline)
+## Reference Image Support
 
-Pure text-only generation remains the default with zero bundled templates. When you attach your own images in natural language (or via `--ref`), the skill visually classifies each asset and routes it automatically (`references/reference-assets.md`):
+When you attach your own images in natural language, the skill visually classifies each asset based on your brief and routes it automatically via [`references/reference-assets.md`](references/reference-assets.md):
 
 - **Channel A — Img2Img (`product`, `portrait`, `scene`, `style_layout`)**: Passed to an img2img-capable backend so the poster adopts the chosen visual grammar while keeping product form (90–100% intact per the Bleed Boundary rule) or portrait likeness faithful.
 - **Channel B — Slot Reservation + Pixel-Exact Overlay (`qr_code`, `strict_logo`)**: Never fed to the image-generation model. The prompt reserves a clean, style-matched slot, and the built-in [`scripts/composite_overlay.py`](scripts/composite_overlay.py) composites the pixel-exact QR code or brand logo onto `poster_raw.png` with quiet-zone protection and scannability verification.
 
-### 3 Reference-Image Showcase Examples (`pi + DeepSeek v4.1 Flash + GPT-Image`)
+### 3 Reference-Image Showcase Examples
 
 All QR codes below are real, pixel-exact overlays that scan directly to `https://www.summagraph.com`.
 

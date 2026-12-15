@@ -4,22 +4,21 @@
 
 - **在线使用**：[https://www.summagraph.com/poster](https://www.summagraph.com/poster)
 
-一个海报生成 **Agent Skill**，基于**「纯文本驱动 + 基因与变量分离」**视觉语法架构，把任意形式的文本转化为生产级、设计师水准的海报。
+一个海报生成 **Agent Skill**，基于「设计基因与变量分离」视觉语法架构，把任意形式的文本转化为生产级、设计师水准的海报。
 
-![32 种海报风格，使用 GPT-Image 生成，按 4 行 8 列网格排列](examples/poster-grid-zh.jpg)
+![32 种海报风格，](examples/poster-grid-zh.jpg)
 
 输入文本可以是整理好的结构化信息，也可以是随手写的一段活动通知或产品文案——Skill 会自动提炼信息层级、匹配 **32 张去题材化视觉语法卡**之一、为当前主题现场重新设计视觉变量（设计装置、主题色盘、构图骨架、装饰克制）、组装高精度生图 Prompt，并调用宿主 Agent 已具备的生图工具完成渲染与视觉自检。
 
 ---
 
-## 当前版本更新内容（v2.1 双通道参考图与英文排版升级）
+## 特性
 
-- **智能双通道参考图支持（按需启用，对纯文本路径零影响）**：默认仍走纯文本零内置参考图范式；当用户附带自定义图片时，Skill 会结合文案意图自动分类并通过 `references/reference-assets.md` 分流处理：
-  - **通道 A（图生图 Img2Img）**：商品实物图、人物肖像、实景照、风格/构图参考图直接交给支持参考图的生图后端，在保持主体一致性的同时融入所选视觉语法风格。
-  - **通道 B（二维码与严格 Logo 像素级后贴合）**：二维码（含小程序码）与严格品牌 Logo **绝不送入生图模型**——生图时仅在提示词中预留风格融合的干净贴位，渲染出 `poster_raw.png` 后由内置脚本 `scripts/composite_overlay.py`（Python + Pillow）精确贴合，自带静默区保护、空卡自动吸附、可选去底与扫码校验。
-- **英文海报「中文画面引擎 + 西文字体映射」**：始终只维护一套 **32 张中文视觉语法卡**（`references/styles/*.md`），生成英文海报（`--lang en`）时继续用凝练中文描述材质、光影与构图张力，同时通过 6 类西文字体映射规则将东方书法/竖排基因精准转译为地道拉丁展示体（Trajan、Garamond、Didone、Druk、Helvetica Black、Poster Gothic 等），彻底消除伪毛笔英文与别扭竖排字母。
-- **纯文本驱动范式 + 基因与变量分离（v2.0）**：32 张去题材化视觉语法卡（**锁定基因 + 开放变量 + 触发锚词**），已在 **MiniMax H3**、**GPT-Image**、**Seedream 5.0 Flash** 与 **Seedream 5.5** 完成全部 256/256 中英文端到端实测——[点击查看四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)。
-- **原生排版与工艺防跑偏升级**：强化逐字文案映射、`prompts/poster.md` 纯净生图提示词隔离、精确画幅像素映射、禁止凭空添加二维码/水印/按钮，以及前景压字景深与纸张肌理控制。
+- **32 种去题材化视觉语法风格** —— 每种风格都经过人工精调
+- **支持参考图风格注入、主体图/二维码/LOGO注入** —— 当用户提供商品图、人物图、风格参考图时自动走图生图通道，提供二维码/严格 Logo 时自动走「预留贴位 + 内置 `scripts/composite_overlay.py` 像素级后贴合」通道。
+- **生图模型无关** —— 不绑定单一模型，在等主流生图后端上均能稳定发挥高水准，当前已在 **GPT-Image**、**MiniMax H3**、**Seedream 5.0 Flash / 5.5**上完成测试——[点击查看四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)
+- **比例支持** —— `9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`4:3`、`3:2`、`16:9`。
+- **完整可复盘链路** —— 自动保留 `source-*.md -> prompts/poster.md -> poster.png`（启用二维码/Logo 贴合时同时保留底图 `poster_raw.png`），方便复盘与微调。
 
 ---
 
@@ -27,25 +26,16 @@
 
 ![Poster Generator Skill 架构与流程图](examples/architecture-zh.png)
 
-> 可编辑源文件：[examples/architecture-zh.drawio](examples/architecture-zh.drawio)（可直接导入 [next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) 或 draw.io 二次编辑）
 
----
 
-## 特性
 
-- **32 种去题材化视觉语法风格** —— 覆盖商业冲击、现代主义与编辑、科技与未来界面、东方留白与水彩、路径指南与手账、概念隐喻与手作 6 大风格家族。
-- **默认纯文本驱动 + 双通道参考图扩展** —— 零内置模板图；当用户提供商品图、人物图、风格参考图时自动走图生图通道，提供二维码/严格 Logo 时自动走「预留贴位 + 内置 `scripts/composite_overlay.py` 像素级后贴合」通道。
-- **生图模型无关** —— 不绑定单一模型，在 **GPT-Image**、**MiniMax H3**、**Seedream 5.0 Flash / 5.5** 等主流生图后端上均能稳定发挥高水准。
-- **原生高密度中英文排版** —— 由生图模型原生渲染全部标题、副标、列表与日期（英文内置西文字体映射规则），无需后期代码贴字。
-- **全比例原生自适应** —— 原生支持 `9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`4:3`、`3:2`、`16:9`。
-- **完整可复盘链路** —— 自动保留 `source-*.md -> prompts/poster.md -> poster.png`（启用二维码/Logo 贴合时同时保留底图 `poster_raw.png`），方便复盘与微调。
 
 ---
 
 ## 环境要求
 
-- **宿主 Agent 必须能调用至少一种图像生成能力**（如 GPT-Image、MiniMax H3、Seedream 或任意生图 Skill / MCP 工具）。
-- **可选（仅在使用通道 B 二维码 / 严格 Logo 贴合时需要）**：Python 3 + `Pillow`（`pip install pillow`），供内置 `scripts/composite_overlay.py` 使用（安装 `opencv-python` 可自动开启二维码扫码校验）。
+- **宿主 Agent 必须能调用至少一种图像生成能力**。
+- **可选（需要输入参考图（参考图风格注入、主体图/二维码/LOGO注入）时需要）**：Python 3 + `Pillow`（`pip install pillow`）
 
 ---
 
@@ -107,16 +97,14 @@ git clone https://github.com/howardz27/poster-generator-skill.git \
 
 ---
 
-## 参考图支持（双通道分流）
+## 参考图支持
 
-默认仍走纯文本、零内置参考图路径（对纯文本生成零影响）。当你在自然语言中附上自己的图片（或通过 `--ref` 传入）时，Skill 会结合文案意图自动分类并按 [`references/reference-assets.md`](references/reference-assets.md) 分流处理：
+当你在自然语言中附上自己的图片时，Skill 会结合文案意图自动分类并按 [`references/reference-assets.md`](references/reference-assets.md) 分流处理：
 
 - **通道 A — 图生图（`product` 商品图 / `portrait` 人物照 / `scene` 实景 / `style_layout` 风格构图参考）**：传给支持参考图的生图后端，在融入所选视觉语法风格的同时，保持商品完整轮廓（遵循出血边界规则，90%–100% 完整入画）或人物相貌一致性。
 - **通道 B — 留位 + 像素级精确贴合（`qr_code` 二维码 / `strict_logo` 严格品牌 Logo）**：**绝不传给生图模型**。生图阶段仅在提示词中预留与画面融合的干净贴位，渲染底图 `poster_raw.png` 后由内置脚本 [`scripts/composite_overlay.py`](scripts/composite_overlay.py) 像素级贴合，确保静默区完整、Logo 不变形、二维码可直接扫通。
 
-### 三组参考图端到端示例（`pi + DeepSeek v4.1 Flash + GPT-Image`）
-
-以下示例中的二维码均为像素级后贴合的真实二维码，扫码可直接跳转至 `https://www.summagraph.com`。
+### 三组参考图端到端示例
 
 | 场景与输入素材 | 中文成品（9:16） | English 成品（9:16） |
 |---|:-:|:-:|
@@ -127,8 +115,6 @@ git clone https://github.com/howardz27/poster-generator-skill.git \
 ---
 
 ## 风格列表（共 32 种）
-
-以下全部示例均为 **GPT-Image 端到端生成的 9:16 中文成品**（`pi + DeepSeek v4.1 Flash + poster-generator skill`）。如需同屏对比 **MiniMax H3、GPT-Image、Seedream 5.0 Flash 与 Seedream 5.5** 的四模型成图效果并查看完整 Prompt，请访问 **[在线四模型对比画廊（中文版）](https://howardz27.github.io/poster-generator-skill/)** 或 **[English Gallery](https://howardz27.github.io/poster-generator-skill/en.html)**。
 
 |  |  |  |  |
 |:-:|:-:|:-:|:-:|
