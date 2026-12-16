@@ -9,7 +9,7 @@
         <mxCell id="hdr_title" value="Poster Generator Skill · Gene × Variable + Dual-Pipeline Reference Architecture" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif;fontSize=22;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="32" y="16" width="1120" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="hdr_sub" value="Pure Text-Only Default · 32 De-Themed Visual Grammar Cards · Optional Dual-Pipeline Ref Routing · Backend-Agnostic" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif;fontSize=13;fontColor=#64748B;" vertex="1" parent="1">
+        <mxCell id="hdr_sub" value="Pure Text-Only Default · 30 De-Themed Visual Grammar Cards · Optional Dual-Pipeline Ref Routing · Backend-Agnostic" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif;fontSize=13;fontColor=#64748B;" vertex="1" parent="1">
           <mxGeometry x="32" y="50" width="1220" height="22" as="geometry" />
         </mxCell>
 
@@ -19,7 +19,7 @@
         </mxCell>
 
         <!-- Step 2 -->
-        <mxCell id="s2" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#3730A3;margin-bottom:8px;'&gt;Step 2 · Style &amp; Backend&lt;/div&gt;&lt;div style='font-size:12px;line-height:1.64;color:#312E81;'&gt;1. Match 32 cards (4 axes)&lt;br/&gt;(Density · Subject · Tone · Fit)&lt;br/&gt;2. Discover host image tools&lt;br/&gt;(Prefer img2img for Channel A)&lt;br/&gt;• Single combined confirmation&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#818CF8;strokeWidth=1.5;shadow=1;fontFamily=-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+        <mxCell id="s2" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#3730A3;margin-bottom:8px;'&gt;Step 2 · Style &amp; Backend&lt;/div&gt;&lt;div style='font-size:12px;line-height:1.64;color:#312E81;'&gt;1. Match 30 cards (4 axes)&lt;br/&gt;(Density · Subject · Tone · Fit)&lt;br/&gt;2. Discover host image tools&lt;br/&gt;(Prefer img2img for Channel A)&lt;br/&gt;• Single combined confirmation&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#818CF8;strokeWidth=1.5;shadow=1;fontFamily=-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
           <mxGeometry x="286" y="138" width="222" height="196" as="geometry" />
         </mxCell>
 

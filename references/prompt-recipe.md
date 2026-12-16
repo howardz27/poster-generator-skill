@@ -73,7 +73,7 @@ List every text element inside `“双引号”` with **exact position + typogra
   - 统一映射为：**雕塑感高对比现代西文衬线大字（Didone / Bodoni / Trajan 气质，粗竖细横、锐利优雅）**，按 2–3 行居中或偏心优雅横排在开阔留白区，副标与信息配 **宽字距疏排大写小字（wide-tracked small-caps）**。
 - **竖排楷书 / 竖排细宋类**（如 `botanical-stamp-pun`、`watercolor-field-notes`、`torn-horizon-travel`）：
   - **严禁将英文字母硬竖排**！改为 **清雅经典西文编辑衬线体（Garamond / Didone 气质）**，以 2–3 行错落横排或安静的留白区块承载，保证西文自然阅读节奏。
-- **商业冲击 / 工业粗野 / 瑞士网格 / 动感巨字 / 透明充气类**（如 `dark-brush-impact`、`graphic-brutalism`、`swiss-editorial`、`kinetic-action-type`、`inflatable-transparent-pop`）：
+- **商业冲击 / 工业粗野 / 动感巨字 / 透明充气类**（如 `dark-brush-impact`、`graphic-brutalism`、`kinetic-action-type`、`inflatable-transparent-pop`）：
   - 显式指定地道西文大字骨架：**超粗压缩无衬线大写（Druk / Helvetica Black / Impact 气质，字距极紧、行距极密 ~0.85）**；
   - **多词英文主标题强制拆成 2–3 行顶天立地撑满全宽**（绝不缩成扁小单行）。
 - **切纸翻层 / 镂空字窗类**（如 `cutout-layer-reveal`、`masked-letter-window`）：

@@ -6,15 +6,15 @@
 
 一个海报生成 **Agent Skill**，基于「设计基因与变量分离」视觉语法架构，把任意形式的文本转化为生产级、设计师水准的海报。
 
-![32 种海报风格，](examples/poster-grid-zh.jpg)
+![30 种海报风格](examples/poster-grid-zh.jpg)
 
-输入文本可以是整理好的结构化信息，也可以是随手写的一段活动通知或产品文案——Skill 会自动提炼信息层级、匹配 **32 张去题材化视觉语法卡**之一、为当前主题现场重新设计视觉变量（设计装置、主题色盘、构图骨架、装饰克制）、组装高精度生图 Prompt，并调用宿主 Agent 已具备的生图工具完成渲染与视觉自检。
+输入文本可以是整理好的结构化信息，也可以是随手写的一段活动通知或产品文案——Skill 会自动提炼信息层级、匹配 **30 张去题材化视觉语法卡**之一、为当前主题现场重新设计视觉变量（设计装置、主题色盘、构图骨架、装饰克制）、组装高精度生图 Prompt，并调用宿主 Agent 已具备的生图工具完成渲染与视觉自检。
 
 ---
 
 ## 特性
 
-- **32 种去题材化视觉语法风格** —— 每种风格都经过人工精调
+- **30 种去题材化视觉语法风格** —— 每种风格都经过人工精调
 - **支持参考图风格注入、主体图/二维码/LOGO注入** —— 当用户提供商品图、人物图、风格参考图时自动走图生图通道，提供二维码/严格 Logo 时自动走「预留贴位 + 内置 `scripts/composite_overlay.py` 像素级后贴合」通道。
 - **生图模型无关** —— 不绑定单一模型，在等主流生图后端上均能稳定发挥高水准，当前已在 **GPT-Image**、**MiniMax H3**、**Seedream 5.0 Flash / 5.5**上完成测试——[点击查看四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)
 - **比例支持** —— `9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`4:3`、`3:2`、`16:9`。
@@ -32,26 +32,22 @@
 
 ---
 
-## 风格列表（共 32 种）
+## 风格列表（共 30 种）
 
-|  |  |  |  |
-|:-:|:-:|:-:|:-:|
-| <img src="examples/zh/kinetic-action-type.jpg" width="180" alt="kinetic-action-type" /> | <img src="examples/zh/inflatable-transparent-pop.jpg" width="180" alt="inflatable-transparent-pop" /> | <img src="examples/zh/watercolor-field-notes.jpg" width="180" alt="watercolor-field-notes" /> | <img src="examples/zh/japanese-ma-minimal.jpg" width="180" alt="japanese-ma-minimal" /> |
-| 动感巨字景深摄影风<br />`kinetic-action-type` | 透明充气波普展风<br />`inflatable-transparent-pop` | 水彩博物手记风<br />`watercolor-field-notes` | 日式留白禅意风<br />`japanese-ma-minimal` |
-| <img src="examples/zh/luxury-editorial.jpg" width="180" alt="luxury-editorial" /> | <img src="examples/zh/swiss-editorial.jpg" width="180" alt="swiss-editorial" /> | <img src="examples/zh/glassmorphism-ui.jpg" width="180" alt="glassmorphism-ui" /> | <img src="examples/zh/retro-futurism.jpg" width="180" alt="retro-futurism" /> |
-| 高奢思辨杂志风<br />`luxury-editorial` | 瑞士国际主义网格风<br />`swiss-editorial` | 柔光毛玻璃界面风<br />`glassmorphism-ui` | 复古未来主义风<br />`retro-futurism` |
-| <img src="examples/zh/risograph-zine.jpg" width="180" alt="risograph-zine" /> | <img src="examples/zh/graphic-brutalism.jpg" width="180" alt="graphic-brutalism" /> | <img src="examples/zh/torn-horizon-travel.jpg" width="180" alt="torn-horizon-travel" /> | <img src="examples/zh/masked-letter-window.jpg" width="180" alt="masked-letter-window" /> |
-| 孔版油墨志风<br />`risograph-zine` | 粗野平面拼贴风<br />`graphic-brutalism` | 撕纸地平线画报风<br />`torn-horizon-travel` | 镂空字窗叙事风<br />`masked-letter-window` |
-| <img src="examples/zh/envelope-card-suite.jpg" width="180" alt="envelope-card-suite" /> | <img src="examples/zh/cutout-layer-reveal.jpg" width="180" alt="cutout-layer-reveal" /> | <img src="examples/zh/polaroid-scrapbook.jpg" width="180" alt="polaroid-scrapbook" /> | <img src="examples/zh/botanical-stamp-pun.jpg" width="180" alt="botanical-stamp-pun" /> |
-| 信封框景邀请函风<br />`envelope-card-suite` | 切纸翻层揭秘风<br />`cutout-layer-reveal` | 多层影像档案手账风<br />`polaroid-scrapbook` | 印章拼形极简风<br />`botanical-stamp-pun` |
-| <img src="examples/zh/object-map-route.jpg" width="180" alt="object-map-route" /> | <img src="examples/zh/liquid-mineral-tech.jpg" width="180" alt="liquid-mineral-tech" /> | <img src="examples/zh/surreal-macro-scale.jpg" width="180" alt="surreal-macro-scale" /> | <img src="examples/zh/cinematic-contrast.jpg" width="180" alt="cinematic-contrast" /> |
-| 物面画布叙事风<br />`object-map-route` | 暗调光影流体科技风<br />`liquid-mineral-tech` | 超现实微距尺度隐喻风<br />`surreal-macro-scale` | 电影双情绪叙事风<br />`cinematic-contrast` |
-| <img src="examples/zh/gouache-storybook.jpg" width="180" alt="gouache-storybook" /> | <img src="examples/zh/tactile-clay-diorama.jpg" width="180" alt="tactile-clay-diorama" /> | <img src="examples/zh/narrative-scroll-paint.jpg" width="180" alt="narrative-scroll-paint" /> | <img src="examples/zh/ink-wash-editorial.jpg" width="180" alt="ink-wash-editorial" /> |
-| 明亮水粉绘本风<br />`gouache-storybook` | 黏土微缩立体书风<br />`tactile-clay-diorama` | 留白描金长卷画报风<br />`narrative-scroll-paint` | 东方水墨留白风<br />`ink-wash-editorial` |
-| <img src="examples/zh/magazine-type-layer.jpg" width="180" alt="magazine-type-layer" /> | <img src="examples/zh/quiet-window-luxury.jpg" width="180" alt="quiet-window-luxury" /> | <img src="examples/zh/editorial-hero-photo.jpg" width="180" alt="editorial-hero-photo" /> | <img src="examples/zh/retro-kraft-collage.jpg" width="180" alt="retro-kraft-collage" /> |
-| 杂志巨字穿插摄影风<br />`magazine-type-layer` | 自然光留白高级风<br />`quiet-window-luxury` | 编辑型大主体商业摄影风<br />`editorial-hero-photo` | 复古纸张拼贴风<br />`retro-kraft-collage` |
-| <img src="examples/zh/pop-burst-commercial.jpg" width="180" alt="pop-burst-commercial" /> | <img src="examples/zh/screenprint-silhouette.jpg" width="180" alt="screenprint-silhouette" /> | <img src="examples/zh/doodle-sticker-board.jpg" width="180" alt="doodle-sticker-board" /> | <img src="examples/zh/dark-brush-impact.jpg" width="180" alt="dark-brush-impact" /> |
-| 高饱和波普爆炸风<br />`pop-burst-commercial` | 丝网版画剪影隐喻风<br />`screenprint-silhouette` | 手绘涂鸦贴纸风<br />`doodle-sticker-board` | 暗调笔刷冲击风<br />`dark-brush-impact` |
+|  |  |  |  |  |
+|:-:|:-:|:-:|:-:|:-:|
+| <img src="examples/zh/kinetic-action-type.jpg" width="160" alt="kinetic-action-type" /> | <img src="examples/zh/inflatable-transparent-pop.jpg" width="160" alt="inflatable-transparent-pop" /> | <img src="examples/zh/watercolor-field-notes.jpg" width="160" alt="watercolor-field-notes" /> | <img src="examples/zh/japanese-ma-minimal.jpg" width="160" alt="japanese-ma-minimal" /> | <img src="examples/zh/luxury-editorial.jpg" width="160" alt="luxury-editorial" /> |
+| 动感巨字景深摄影风<br />`kinetic-action-type` | 透明充气波普展风<br />`inflatable-transparent-pop` | 水彩博物手记风<br />`watercolor-field-notes` | 日式留白禅意风<br />`japanese-ma-minimal` | 高奢思辨杂志风<br />`luxury-editorial` |
+| <img src="examples/zh/glassmorphism-ui.jpg" width="160" alt="glassmorphism-ui" /> | <img src="examples/zh/retro-futurism.jpg" width="160" alt="retro-futurism" /> | <img src="examples/zh/risograph-zine.jpg" width="160" alt="risograph-zine" /> | <img src="examples/zh/graphic-brutalism.jpg" width="160" alt="graphic-brutalism" /> | <img src="examples/zh/torn-horizon-travel.jpg" width="160" alt="torn-horizon-travel" /> |
+| 柔光毛玻璃界面风<br />`glassmorphism-ui` | 复古未来主义风<br />`retro-futurism` | 孔版油墨志风<br />`risograph-zine` | 粗野平面拼贴风<br />`graphic-brutalism` | 撕纸地平线画报风<br />`torn-horizon-travel` |
+| <img src="examples/zh/masked-letter-window.jpg" width="160" alt="masked-letter-window" /> | <img src="examples/zh/envelope-card-suite.jpg" width="160" alt="envelope-card-suite" /> | <img src="examples/zh/cutout-layer-reveal.jpg" width="160" alt="cutout-layer-reveal" /> | <img src="examples/zh/botanical-stamp-pun.jpg" width="160" alt="botanical-stamp-pun" /> | <img src="examples/zh/object-map-route.jpg" width="160" alt="object-map-route" /> |
+| 镂空字窗叙事风<br />`masked-letter-window` | 信封框景邀请函风<br />`envelope-card-suite` | 切纸翻层揭秘风<br />`cutout-layer-reveal` | 印章拼形极简风<br />`botanical-stamp-pun` | 物面画布叙事风<br />`object-map-route` |
+| <img src="examples/zh/liquid-mineral-tech.jpg" width="160" alt="liquid-mineral-tech" /> | <img src="examples/zh/surreal-macro-scale.jpg" width="160" alt="surreal-macro-scale" /> | <img src="examples/zh/cinematic-contrast.jpg" width="160" alt="cinematic-contrast" /> | <img src="examples/zh/gouache-storybook.jpg" width="160" alt="gouache-storybook" /> | <img src="examples/zh/tactile-clay-diorama.jpg" width="160" alt="tactile-clay-diorama" /> |
+| 暗调光影流体科技风<br />`liquid-mineral-tech` | 超现实微距尺度隐喻风<br />`surreal-macro-scale` | 电影双情绪叙事风<br />`cinematic-contrast` | 明亮水粉绘本风<br />`gouache-storybook` | 黏土微缩立体书风<br />`tactile-clay-diorama` |
+| <img src="examples/zh/narrative-scroll-paint.jpg" width="160" alt="narrative-scroll-paint" /> | <img src="examples/zh/ink-wash-editorial.jpg" width="160" alt="ink-wash-editorial" /> | <img src="examples/zh/magazine-type-layer.jpg" width="160" alt="magazine-type-layer" /> | <img src="examples/zh/quiet-window-luxury.jpg" width="160" alt="quiet-window-luxury" /> | <img src="examples/zh/editorial-hero-photo.jpg" width="160" alt="editorial-hero-photo" /> |
+| 留白描金长卷画报风<br />`narrative-scroll-paint` | 东方水墨留白风<br />`ink-wash-editorial` | 杂志巨字穿插摄影风<br />`magazine-type-layer` | 自然光留白高级风<br />`quiet-window-luxury` | 编辑型大主体商业摄影风<br />`editorial-hero-photo` |
+| <img src="examples/zh/retro-kraft-collage.jpg" width="160" alt="retro-kraft-collage" /> | <img src="examples/zh/pop-burst-commercial.jpg" width="160" alt="pop-burst-commercial" /> | <img src="examples/zh/screenprint-silhouette.jpg" width="160" alt="screenprint-silhouette" /> | <img src="examples/zh/doodle-sticker-board.jpg" width="160" alt="doodle-sticker-board" /> | <img src="examples/zh/dark-brush-impact.jpg" width="160" alt="dark-brush-impact" /> |
+| 复古纸张拼贴风<br />`retro-kraft-collage` | 高饱和波普爆炸风<br />`pop-burst-commercial` | 丝网版画剪影隐喻风<br />`screenprint-silhouette` | 手绘涂鸦贴纸风<br />`doodle-sticker-board` | 暗调笔刷冲击风<br />`dark-brush-impact` |
 
 > 示例中的品牌、活动与展览名称均为虚构，仅作为 Skill 输出示意。
 
@@ -69,7 +65,7 @@
 | 场景与输入素材 | 中文成品（9:16） | English 成品（9:16） |
 |---|:-:|:-:|
 | **1. 商品实拍图（图生图）+ 真实二维码（精确贴合）**<br />风格：`editorial-hero-photo`<br /><br /><img src="examples/ref-cases/assets/coffee_tin.jpg" width="110" alt="商品实拍图" /> <img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com 二维码" /><br /><sub>通道 A 完整保留商品罐身造型与字样，通道 B 在底部深色栏预留贴位并像素级贴合可扫二维码。</sub> | <img src="examples/ref-cases/case1-product-qr-zh.jpg" width="200" alt="商品图+二维码 中文" /> | <img src="examples/ref-cases/case1-product-qr-en.jpg" width="200" alt="商品图+二维码 英文" /> |
-| **2. 纯文本底图 + 严格品牌 Logo + 真实二维码（双通道 B 贴合）**<br />风格：`swiss-editorial`<br /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="品牌 Logo" /><br /><img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com 二维码" /><br /><sub>无需图生图，纯文本渲染高质量瑞士网格底图，通道 B 分别在左上角与右下角像素级贴合原版 Logo 与二维码。</sub> | <img src="examples/ref-cases/case2-logo-qr-pure-zh.jpg" width="200" alt="Logo+二维码 中文" /> | <img src="examples/ref-cases/case2-logo-qr-pure-en.jpg" width="200" alt="Logo+二维码 英文" /> |
+| **2. 纯文本底图 + 严格品牌 Logo + 真实二维码（双通道 B 贴合）**<br />风格：`luxury-editorial`<br /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="品牌 Logo" /><br /><img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com 二维码" /><br /><sub>无需图生图，纯文本渲染高奢思辨杂志底图，通道 B 分别在左上角与右下角像素级贴合原版 Logo 与二维码。</sub> | <img src="examples/ref-cases/case2-logo-qr-pure-zh.jpg" width="200" alt="Logo+二维码 中文" /> | <img src="examples/ref-cases/case2-logo-qr-pure-en.jpg" width="200" alt="Logo+二维码 英文" /> |
 | **3. 人物肖像照（图生图）+ 严格品牌 Logo（精确贴合）**<br />风格：`magazine-type-layer`<br /><br /><img src="examples/ref-cases/assets/speaker_portrait.jpg" width="110" alt="主讲人肖像" /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="品牌 Logo" /><br /><sub>通道 A 保留人物相貌并与杂志巨字自然穿插，通道 B 在底部高对比区域像素级贴合主办方原版 Logo。</sub> | <img src="examples/ref-cases/case3-portrait-logo-zh.jpg" width="200" alt="人物肖像+Logo 中文" /> | <img src="examples/ref-cases/case3-portrait-logo-en.jpg" width="200" alt="人物肖像+Logo 英文" /> |
 
 ---
@@ -128,13 +124,13 @@ git clone https://github.com/howardz27/poster-generator-skill.git \
 直接用自然语言描述海报需求即可（在 Claude Code 中可用 `/poster-generator`，在 Codex 中可用 `$poster-generator` 显式触发）：
 
 ```text
-帮我做一张这个活动的 9:16 竖版中文海报（风格可选，例如 swiss-editorial）
+帮我做一张这个活动的 9:16 竖版中文海报（风格可选，例如 luxury-editorial）
 主题：2026 设计系统大会
 时间：2026年6月26日–6月28日 · 上海
 ...
 ```
 
-- 可在自然语言中直接指定**风格 ID**（见上文 32 种）、**画幅比例**（`9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`4:3`、`3:2`、`16:9`）、**语言**、**生图后端**，或直接附上**参考图路径**（如商品实拍图、人物照、活动二维码、品牌 Logo，Skill 会自动识别用途并分流处理）。
+- 可在自然语言中直接指定**风格 ID**（见上文 30 种）、**画幅比例**（`9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`4:3`、`3:2`、`16:9`）、**语言**、**生图后端**，或直接附上**参考图路径**（如商品实拍图、人物照、活动二维码、品牌 Logo，Skill 会自动识别用途并分流处理）。
 - 不指定风格时，Skill 会根据文案密度、主体题材与情绪基调自动推荐最匹配的风格方案。
 
 ---
@@ -149,7 +145,7 @@ poster/{topic-slug}/
 └── poster.png               # 渲染出的最终海报
 ```
 
-完整工作流规范见 [`SKILL.md`](SKILL.md)、[`references/`](references/)（`style-index.md`、`art-direction.md`、`prompt-recipe.md`、`reference-assets.md` 与 32 张 `styles/*.md`）以及 [`scripts/composite_overlay.py`](scripts/composite_overlay.py)。
+完整工作流规范见 [`SKILL.md`](SKILL.md)、[`references/`](references/)（`style-index.md`、`art-direction.md`、`prompt-recipe.md`、`reference-assets.md` 与 30 张 `styles/*.md`）以及 [`scripts/composite_overlay.py`](scripts/composite_overlay.py)。
 
 ---
 
@@ -157,7 +153,7 @@ poster/{topic-slug}/
 
 本开源 Skill 同样驱动 **[SummaGraph](https://www.summagraph.com/)** 线上海报引擎——一个专注海报与结构化信息图的双引擎视觉工作台：
 
-- **[在线 AI 海报生成器](https://www.summagraph.com/poster)** — 无需配置命令行，直接在浏览器使用全部 32 种视觉语法风格。
+- **[在线 AI 海报生成器](https://www.summagraph.com/poster)** — 无需配置命令行，直接在浏览器使用全部 30 种视觉语法风格。
 - **[可编辑 AI 信息图工作室](https://www.summagraph.com/zh/editable-ai-infographic-generator)** — 把文章和报告转为可逐层改字、支持原生 PNG / PDF / SVG 导出的信息图（[免登录在线 SVG 试改沙盒](https://www.summagraph.com/zh/editable-ai-infographic-generator#try-editor)）。
 - **[8 款 AI 信息图工具同文案实测报告](https://www.summagraph.com/best-ai-infographic-generators)** — 用同一篇 940 词财经长文盲测 8 款主流工具的零修图原始产出。
 - **[SummaGraph Agent Skills 与 API 文档](https://www.summagraph.com/zh/agents)** — 将 Claude Code、Codex 与 Antigravity 接入 SummaGraph 视觉生成能力。

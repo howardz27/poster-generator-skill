@@ -9,7 +9,7 @@
         <mxCell id="hdr_title" value="Poster Generator Skill · 「基因 × 变量」分离 + 双通道参考图架构" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=22;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="32" y="16" width="1040" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="hdr_sub" value="默认纯文本驱动 · 32 张去题材化视觉语法卡 · 可选双通道参考图（图生图 + 像素级贴合）· 跨生图模型原生排版" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=13;fontColor=#64748B;" vertex="1" parent="1">
+        <mxCell id="hdr_sub" value="默认纯文本驱动 · 30 张去题材化视觉语法卡 · 可选双通道参考图（图生图 + 像素级贴合）· 跨生图模型原生排版" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=13;fontColor=#64748B;" vertex="1" parent="1">
           <mxGeometry x="32" y="50" width="1220" height="22" as="geometry" />
         </mxCell>
 
@@ -19,7 +19,7 @@
         </mxCell>
 
         <!-- Step 2 -->
-        <mxCell id="s2" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#3730A3;margin-bottom:8px;'&gt;Step 2 · 风格与后端发现&lt;/div&gt;&lt;div style='font-size:12px;line-height:1.68;color:#312E81;'&gt;① 四维匹配 32 张语法卡&lt;br/&gt;（密度 · 主体 · 情绪 · 渠道）&lt;br/&gt;② 自动发现宿主生图能力&lt;br/&gt;（含通道 A 时优先图生图）&lt;br/&gt;• 未指定时单次合并确认&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#818CF8;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+        <mxCell id="s2" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#3730A3;margin-bottom:8px;'&gt;Step 2 · 风格与后端发现&lt;/div&gt;&lt;div style='font-size:12px;line-height:1.68;color:#312E81;'&gt;① 四维匹配 30 张语法卡&lt;br/&gt;（密度 · 主体 · 情绪 · 渠道）&lt;br/&gt;② 自动发现宿主生图能力&lt;br/&gt;（含通道 A 时优先图生图）&lt;br/&gt;• 未指定时单次合并确认&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#818CF8;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
           <mxGeometry x="286" y="138" width="222" height="196" as="geometry" />
         </mxCell>
 

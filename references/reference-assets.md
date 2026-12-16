@@ -35,12 +35,12 @@ A single brief frequently combines both channels (e.g., `product.png` + `brand_l
 ### 2B. Style Card Selection with Channel A Images
 1. **With `product` / `portrait` / `scene`**:
    - Unless the user explicitly requests heavy stylization (e.g., "画成水彩/黏土/版画"), strongly prioritize **photography- & real-object-friendly style cards** so the supplied subject integrates naturally without losing realism:
-     - *Product / Food / Hardware*: `editorial-hero-photo`, `dark-brush-impact`, `quiet-window-luxury`, `liquid-mineral-tech`, `inflatable-transparent-pop`, `swiss-editorial`, `glassmorphism-ui`, `kinetic-action-type`
-     - *Portrait / Stage / Speaker*: `magazine-type-layer`, `kinetic-action-type`, `cinematic-contrast`, `polaroid-scrapbook`, `luxury-editorial`, `swiss-editorial`
+     - *Product / Food / Hardware*: `editorial-hero-photo`, `dark-brush-impact`, `quiet-window-luxury`, `liquid-mineral-tech`, `inflatable-transparent-pop`, `glassmorphism-ui`, `kinetic-action-type`
+     - *Portrait / Stage / Speaker*: `magazine-type-layer`, `kinetic-action-type`, `cinematic-contrast`, `luxury-editorial`
    - If the supplied image is already an illustration/3D mascot, match compatible illustration/graphic cards (`doodle-sticker-board`, `pop-burst-commercial`, `tactile-clay-diorama`, `gouache-storybook`, `risograph-zine`, `retro-kraft-collage`).
 2. **With `style_layout`**:
    - **User also specified `--style <id>`**: Borrow only composition rhythm / mood cues from the reference image while keeping the style card's Locked Genes (medium + typography).
-   - **User omitted `--style` and asked to follow the reference image's style**: Adopt the reference image's visual grammar directly (skip the 32 style cards), while still locking verbatim copy, dynamic theme variables, and Visual QA.
+   - **User omitted `--style` and asked to follow the reference image's style**: Adopt the reference image's visual grammar directly (skip the 30 style cards), while still locking verbatim copy, dynamic theme variables, and Visual QA.
 
 ### 2C. Prompt Fidelity Directives (Insert in Part 2 of `prompts/poster.md`)
 Explicitly map each Channel A image by its exact input order (`参考图1` / `Image 1`, `参考图2` / `Image 2`) and clearly separate **what stays locked** from **what adapts**:
@@ -67,7 +67,7 @@ Respect `references/prompt-recipe.md`'s Anti-Failure Rules—never write raw per
    - Choose a balanced low-conflict position (default: **bottom-right**; or **bottom-center** / **bottom-left** inside a footer strip/ticket stub to match the composition skeleton).
    - Describe a **flat, upright, high-contrast square card** whose material fits the style card:
      - *Dark / Commercial / Tech styles* (`dark-brush-impact`, `liquid-mineral-tech`, `cinematic-contrast`, `kinetic-action-type`): inside the bottom footer bar or bottom-right corner, a crisp flat pure-white rounded square card (`右下角底部信息栏右侧预留一块端正平整的纯白圆角正方形小卡片区域`).
-     - *Editorial / Paper / Print styles* (`swiss-editorial`, `luxury-editorial`, `retro-kraft-collage`, `doodle-sticker-board`, `risograph-zine`, `envelope-card-suite`): a neat flat pure-white or crisp thin-bordered square ticket/card area (`底部票根栏右侧预留一块端正平整的纯白正方形卡片空位，边缘利落干净`).
+     - *Editorial / Paper / Print styles* (`luxury-editorial`, `retro-kraft-collage`, `doodle-sticker-board`, `risograph-zine`, `envelope-card-suite`): a neat flat pure-white or crisp thin-bordered square ticket/card area (`底部票根栏右侧预留一块端正平整的纯白正方形卡片空位，边缘利落干净`).
      - *Glass / UI styles* (`glassmorphism-ui`): a clean solid white rounded square tile nested inside the bottom frosted-glass info bar.
    - **Mandatory Purity Command** (prevents AI from painting fake QR noise inside the box):
      > `该正方形卡片内部保持完全纯净、平整的纯白色留空，绝不在卡面内部绘制任何假二维码、点阵、网格、线条、图标或文字。`

@@ -51,22 +51,22 @@ Check `.baoyu-skills/poster-generator/EXTEND.md` or `~/.baoyu-skills/poster-gene
 ### Step 2: Style Selection & Image Backend Discovery
 
 #### 2A. Decide the Visual Style (4-Dimension Matching Rubric)
-Read `references/style-index.md` (32 de-themed styles) and evaluate the user's brief along **4 dimensions**:
+Read `references/style-index.md` (30 de-themed styles) and evaluate the user's brief along **4 dimensions**:
 1. **Copy Density & Structure**:
    - *Sparse / Hero-first* (title + 1–2 lines) → `dark-brush-impact`, `kinetic-action-type`, `quiet-window-luxury`, `japanese-ma-minimal`, `cinematic-contrast`, `surreal-macro-scale`, `botanical-stamp-pun`
-   - *Medium / Editorial* (title + subhead + 2–3 blocks) → `swiss-editorial`, `luxury-editorial`, `magazine-type-layer`, `editorial-hero-photo`, `glassmorphism-ui`, `liquid-mineral-tech`, `retro-futurism`, `risograph-zine`, `graphic-brutalism`
-   - *Dense / Structured* (lists, schedules, rules, multi-stop routes, formal agenda) → `doodle-sticker-board`, `pop-burst-commercial`, `retro-kraft-collage`, `object-map-route`, `torn-horizon-travel`, `envelope-card-suite`, `polaroid-scrapbook`
+   - *Medium / Editorial* (title + subhead + 2–3 blocks) → `luxury-editorial`, `magazine-type-layer`, `editorial-hero-photo`, `glassmorphism-ui`, `liquid-mineral-tech`, `retro-futurism`, `risograph-zine`, `graphic-brutalism`
+   - *Dense / Structured* (lists, schedules, rules, multi-stop routes, formal agenda) → `doodle-sticker-board`, `pop-burst-commercial`, `retro-kraft-collage`, `object-map-route`, `torn-horizon-travel`, `envelope-card-suite`
 2. **Primary Visual Subject**:
    - *Product / Food / Physical Object* → `editorial-hero-photo`, `dark-brush-impact`, `quiet-window-luxury`, `object-map-route`, `inflatable-transparent-pop`
-   - *Human Portrait / Action / Stage* → `magazine-type-layer`, `kinetic-action-type`, `cinematic-contrast`, `polaroid-scrapbook`
-   - *Tech / UI / Software / Hardware* → `glassmorphism-ui`, `liquid-mineral-tech`, `retro-futurism`, `swiss-editorial`
+   - *Human Portrait / Action / Stage* → `magazine-type-layer`, `kinetic-action-type`, `cinematic-contrast`
+   - *Tech / UI / Software / Hardware* → `glassmorphism-ui`, `liquid-mineral-tech`, `retro-futurism`, `graphic-brutalism`
    - *Culture / Travel / Seasonal / Eastern* → `ink-wash-editorial`, `narrative-scroll-paint`, `japanese-ma-minimal`, `watercolor-field-notes`, `torn-horizon-travel`, `cutout-layer-reveal`, `envelope-card-suite`
    - *Conceptual / Advocacy / Community / Playful* → `screenprint-silhouette`, `surreal-macro-scale`, `botanical-stamp-pun`, `masked-letter-window`, `tactile-clay-diorama`, `gouache-storybook`, `doodle-sticker-board`
 3. **Emotional Energy & Tone**:
    - *Loud / Energetic / Promotional* → `pop-burst-commercial`, `dark-brush-impact`, `kinetic-action-type`, `inflatable-transparent-pop`, `graphic-brutalism`
-   - *Rational / Avant-garde / Exhibition* → `swiss-editorial`, `risograph-zine`, `luxury-editorial`, `magazine-type-layer`
+   - *Rational / Avant-garde / Exhibition* → `risograph-zine`, `luxury-editorial`, `magazine-type-layer`, `graphic-brutalism`
    - *Quiet / Poetic / Refined* → `quiet-window-luxury`, `japanese-ma-minimal`, `ink-wash-editorial`, `watercolor-field-notes`, `envelope-card-suite`
-   - *Warm / Handmade / Friendly* → `gouache-storybook`, `tactile-clay-diorama`, `retro-kraft-collage`, `doodle-sticker-board`, `polaroid-scrapbook`
+   - *Warm / Handmade / Friendly* → `gouache-storybook`, `tactile-clay-diorama`, `retro-kraft-collage`, `doodle-sticker-board`
 4. **Channel & Aspect Fit**: Match the brief's target channel (e.g., mobile/Moments/stories → `9:16`, social/print → `3:4`, banner/keynote → `16:9`).
 
 #### 2B. Discover Available Image-Generation Backends
