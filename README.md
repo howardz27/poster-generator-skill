@@ -40,8 +40,8 @@ Try bold type and action photography for a race, soft daylight and open space fo
 
 |  |  |
 |:--:|:--:|
-| <a href="examples/festivals/christmas.jpg"><img src="examples/festivals/christmas.jpg" width="400" alt="10 Christmas poster styles" /></a><br />**Christmas** (10) | <a href="examples/festivals/new-year.jpg"><img src="examples/festivals/new-year.jpg" width="400" alt="10 New Year poster styles" /></a><br />**New Year** (10) |
-| <a href="examples/festivals/spring-festival.jpg"><img src="examples/festivals/spring-festival.jpg" width="400" alt="14 Spring Festival poster styles" /></a><br />**Spring Festival** (14) | <a href="examples/festivals/valentine.jpg"><img src="examples/festivals/valentine.jpg" width="400" alt="10 Valentine’s Day poster styles" /></a><br />**Valentine’s Day** (10) |
+| <a href="examples/festivals/christmas-en.jpg"><img src="examples/festivals/christmas-en.jpg" width="400" alt="10 Christmas poster styles" /></a><br />**Christmas** (10) | <a href="examples/festivals/new-year-en.jpg"><img src="examples/festivals/new-year-en.jpg" width="400" alt="10 New Year poster styles" /></a><br />**New Year** (10) |
+| <a href="examples/festivals/spring-festival-en.jpg"><img src="examples/festivals/spring-festival-en.jpg" width="400" alt="14 Spring Festival poster styles" /></a><br />**Spring Festival** (14) | <a href="examples/festivals/valentine-en.jpg"><img src="examples/festivals/valentine-en.jpg" width="400" alt="10 Valentine’s Day poster styles" /></a><br />**Valentine’s Day** (10) |
 
 ### Automatic year and zodiac selection
 
