@@ -2,7 +2,7 @@
 
 **English** · [中文](README.zh.md) · [Try it online](https://www.summagraph.com/poster) · [Install](#installation)
 
-Turn an event notice, product brief or rough notes into a poster. The `poster-generator` skill works with your agent’s image tools and includes **30 general styles** and **40 holiday styles**. It saves the brief, the image prompt and the finished poster so you can revise any of them.
+Turn an event notice, product brief or rough notes into a poster. The `poster-generator` skill works with your agent’s image tools and includes **30 general styles** and **44 holiday styles**. It saves the brief, the image prompt and the finished poster so you can revise any of them.
 
 ![30 English poster designs rendered with GPT-Image, arranged in three rows](examples/poster-grid-en.jpg)
 
@@ -53,18 +53,18 @@ Pi Agent and DeepSeek V4.1 Flash prepared the prompts for the 30 English example
 
 These examples use illustrative briefs. Check names, dates, prices and small print before publishing. For earlier tests with H3 Image, GPT-Image, Seedream 5.0 Flash and Seedream 5.5, see the [four-model comparison archive](https://howardz27.github.io/poster-generator-skill/en.html).
 
-## Holiday posters (40)
+## Holiday posters (44)
 
 ![GPT-Image examples of a Christmas market, New Year concert, Lunar New Year lantern walk and Valentine’s screening](examples/festival-sampler-en.jpg)
 
-Each holiday has ten styles. The four English examples above use GPT-Image. The full contact sheets below show Chinese examples rendered with H3 Image.
+Spring Festival has 14 styles. Each of the other holidays has ten. The English examples use **GPT-Image** and the Chinese examples use **MiniMax H3 Image**.
 
-| Holiday | Style guide | Ten Chinese samples |
+| Holiday | Style guide | Sample sheets |
 |---|---|---|
-| Christmas | [`christmas`](references/festivals/christmas.md) | [View sheet](examples/festivals/christmas.jpg) |
-| New Year | [`new-year`](references/festivals/new-year.md) | [View sheet](examples/festivals/new-year.jpg) |
-| Spring Festival | [`spring-festival`](references/festivals/spring-festival.md) | [View sheet](examples/festivals/spring-festival.jpg) |
-| Valentine’s Day | [`valentine`](references/festivals/valentine.md) | [View sheet](examples/festivals/valentine.jpg) |
+| Christmas | [`christmas`](references/festivals/christmas.md) | [10 Chinese examples](examples/festivals/christmas.jpg) |
+| New Year | [`new-year`](references/festivals/new-year.md) | [10 Chinese examples](examples/festivals/new-year.jpg) |
+| Spring Festival | [`spring-festival`](references/festivals/spring-festival.md) | [10 Chinese examples](examples/festivals/spring-festival.jpg) · [4 English zodiac designs](examples/festivals/spring-zodiac-en.jpg) |
+| Valentine’s Day | [`valentine`](references/festivals/valentine.md) | [10 Chinese examples](examples/festivals/valentine.jpg) |
 
 ```text
 Make a Christmas market poster. Pick the style automatically. Print "WINTER MARKET".
@@ -74,6 +74,35 @@ Make a Christmas market poster. Pick the style automatically. Print "WINTER MARK
 ```
 
 An explicit style ID takes precedence. Otherwise the holiday theme selects a pack. Lunar New Year and reunion dinners use Spring Festival. A December 31 countdown uses New Year. A date alone, a music festival or another holiday stays in the general library. You can also ask for the [holiday catalog](references/festivals/index.md) without generating an image.
+
+### New Year dates and Chinese zodiac artwork
+
+When you leave out the year, the agent checks the local date. For New Year greetings, it uses the current year on January 1–3 and the upcoming year thereafter. A December 31 event keeps its date even when the headline welcomes the next year.
+
+Spring Festival greetings use the zodiac animal of the upcoming Lunar New Year and keep it through the Lantern Festival. On the 16th day of the first lunar month, the default switches to the next celebration.
+
+Greetings normally show the year once. If you specify only an animal, the agent uses it without adding a year. You can also request exact copy or omit the printed year while keeping the artwork. The [offline helper](scripts/festival_year.py) uses Python 3.8+ and includes Spring Festival dates for 2020–2050. The [timing rules](references/festivals/timing.md) explain how to handle other dates and conflicting instructions.
+
+```text
+Create a Spring Festival greeting with the headline "Happy Lunar New Year". Pick the style.
+--style cny-zodiac-lantern Show the zodiac lantern. Print only "NIGHT OF LIGHTS".
+--style ny-flip-type Make the incoming year the focus of a New Year poster.
+```
+
+### Four new zodiac styles
+
+![Four English Year of the Goat posters rendered with GPT-Image in paper cutting, lantern craft, painted clay and gold foil](examples/festivals/spring-zodiac-en.jpg)
+
+Pi Agent and DeepSeek V4.1 Flash selected **2027, the Year of the Goat** from the local date for these GPT-Image examples. The briefs specified neither the year nor the animal. Open a style ID to see the full-size poster.
+
+| Style | Poster | Best for |
+|---|---|---|
+| Paper cutting | [`cny-zodiac-cutpaper`](examples/festivals/zodiac/en/cny-zodiac-cutpaper.jpg) | Greeting cards and folk art |
+| Lantern craft | [`cny-zodiac-lantern`](examples/festivals/zodiac/en/cny-zodiac-lantern.jpg) | Lantern fairs and night walks |
+| Painted clay | [`cny-zodiac-clay`](examples/festivals/zodiac/en/cny-zodiac-clay.jpg) | Family greetings and gifts |
+| Gold foil | [`cny-zodiac-foil`](examples/festivals/zodiac/en/cny-zodiac-foil.jpg) | Brand greetings and premium packaging |
+
+The existing ink wash style (`cny-ink-zodiac`) also selects the animal automatically. [Compare the Chinese H3 Image examples](examples/festivals/spring-zodiac.jpg).
 
 ## Reference images
 

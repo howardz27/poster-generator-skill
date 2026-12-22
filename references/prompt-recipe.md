@@ -19,7 +19,7 @@ Immediately lock the medium before describing any objects:
 
 **通用风格文案**。只在第 3 部分逐项引用实际文案一次，主题说明、元素名称、排版指令不入引号。保留标点、数字、空格、大小写和指定分组。换行描述用位置和语义，避免再抄标题。描述主标的笔形、字距和落点，给长信息指定换行位置和对齐边，确保中小字与底色有足够明暗差。仅使用用户提供的编号、标签与落款。中英混排时指定主次。
 
-**Festival Mode** — Keep the opening and scene in Chinese even for English copy. Aim for 200–350 Chinese characters of visual direction, including one concrete interaction, the type placement and a local material detail. Skip planning labels, lists of alternatives, references to other posters and repeated anchor blocks. Quote copy only in Part 3, once per item. For a title containing a year, refer to the year by role outside the quote, e.g. `左上两行象牙白宋体大字，年份放大：“迎接 2027 第一缕光”`. Do the same for line breaks. Never quote both the fragments and the full headline.
+**Festival Mode** — Keep the opening and scene in Chinese even for English copy. Aim for 200–350 Chinese characters of visual direction, including one concrete interaction, the type placement and a local material detail. Skip planning labels, lists of alternatives, references to other posters and repeated anchor blocks. Quote copy only in Part 3, once per item. For New Year or Spring Festival, apply [the timing rules](festivals/timing.md). Name the selected animal only in the scene unless its name is supplied as copy. When permitted, quote the resolved year once in Part 3. If already in the title, quote the complete title once and refer to the year by role elsewhere. Do the same for line breaks. Never quote both the fragments and the full headline.
 
 ### Part 3: Verbatim Copy Map (One line per text group)
 List every text element inside `“双引号”` with **exact position + typography + color + scale**:
@@ -92,6 +92,7 @@ List every text element inside `“双引号”` with **exact position + typogra
   - `xmas-alpine-ski` / `xmas-advent-house` / `ny-first-train` / `cny-homebound` / `val-photo-booth` 用紧凑交通招贴体或人文无衬线，时间信息用等宽数字。
   - `xmas-diner-flash` / `ny-balloon-parade` / `cny-red-packet` / `val-pop-comic` / `val-chocolate-world` 用圆胖广告字或斜体漫画字。仅主标题使用立体或描边效果。
   - `ny-wish-journal` / `val-date-map` 用马克笔手写体，细节用清楚的印刷体。
+  - `cny-zodiac-cutpaper` 用有刀刻感的粗衬线，`cny-zodiac-lantern` 用细长人文衬线，`cny-zodiac-clay` 用圆体，`cny-zodiac-foil` 用疏排高对比衬线。
   - 其余节日卡用高对比展示衬线配清晰小字，保留卡片的字图关系，竖排改为错落横排。
 
 ### 2. 英文海报专属 Guardrail 尾注（替换 Part 4）

@@ -2,7 +2,7 @@
 
 [English](README.md) · **中文** · [在线使用](https://www.summagraph.com/poster) · [安装](#安装)
 
-把活动通知、产品文案或几句想法交给 Agent，就能制作海报。`poster-generator` 提供 **30 种通用风格**和 **40 种节日风格**，调用 Agent 已接入的生图工具，并保存原始需求、提示词和成图，方便后续修改。
+把活动通知、产品文案或几句想法交给 Agent，就能制作海报。`poster-generator` 提供 **30 种通用风格**和 **44 种节日风格**，调用 Agent 已接入的生图工具，并保存原始需求、提示词和成图，方便后续修改。
 
 ![MiniMax H3 Image 生成的 30 张中文通用风格海报](examples/poster-grid-zh.jpg)
 
@@ -53,17 +53,17 @@
 
 示例文案仅用于展示效果。正式发布前请核对名称、日期、价格和小字。早期 H3 Image、GPT-Image、Seedream 5.0 Flash 和 Seedream 5.5 的测试结果见[历史四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)。
 
-## 节日海报（40 种）
+## 节日海报（44 种）
 
 ![圣诞市集、跨年音乐会、春节灯会和情人节露天放映的四张中文海报](examples/festival-sampler.jpg)
 
-每个节日各有 10 种风格。上图及下表中的中文样张均由 MiniMax H3 Image 生成。
+春节有 14 种风格，其他三个节日各有 10 种。上图及下表中的中文样张均由 MiniMax H3 Image 生成。
 
-| 节日 | 风格说明 | 含风格 ID 的 10 张中文样例 |
+| 节日 | 风格说明 | 含风格 ID 的中文样例 |
 |---|---|---|
 | 圣诞 | [`christmas`](references/festivals/christmas.md) | [查看样张](examples/festivals/christmas.jpg) |
 | 元旦与跨年 | [`new-year`](references/festivals/new-year.md) | [查看样张](examples/festivals/new-year.jpg) |
-| 春节 | [`spring-festival`](references/festivals/spring-festival.md) | [查看样张](examples/festivals/spring-festival.jpg) |
+| 春节 | [`spring-festival`](references/festivals/spring-festival.md) | [原有 10 款](examples/festivals/spring-festival.jpg) · [新增 4 款生肖](examples/festivals/spring-zodiac.jpg) |
 | 情人节 | [`valentine`](references/festivals/valentine.md) | [查看样张](examples/festivals/valentine.jpg) |
 
 ```text
@@ -74,6 +74,33 @@
 ```
 
 指定风格 ID 时优先采用该风格。未指定时，年夜饭、除夕归入春节，元旦、跨年倒计时归入公历新年。仅出现日期、音乐节或其他节日时使用通用库。也可以只让 Agent 列出[节日风格目录](references/festivals/index.md)，无需生图。
+
+### 自动确定迎新年份和春节生肖
+
+没给年份时，Agent 会读取当地日期。普通元旦贺图在 1 月 1–3 日默认用当年，之后面向下次元旦。春节贺图从节前到正月十五使用该次春节的生肖，正月十六起面向下一次春节。跨年夜的活动日期和要迎接的年份分开处理。
+
+拜年贺图默认印一次年份。只指定生肖时不猜年份。要求「只印原文」或「不要年份」时，仍可按目标春节画生肖。商品、菜单和场次通知优先展示原有信息。[离线计算脚本](scripts/festival_year.py)使用 Python 3.8 及以上版本，内置 2020–2050 年的春节日期。其他日期及年份与生肖冲突时的处理方式见[时效规则](references/festivals/timing.md)。
+
+```text
+帮我做一张春节拜年海报，主标题「新春大吉」，副标题「万事顺意」，自动选择风格。
+--style cny-zodiac-lantern 春节灯会，画当年生肖灯，不印年份，只写「灯火迎春」。
+--style ny-flip-type 跨年贺图，以即将到来的年份为主视觉。
+```
+
+### 新增四种生肖风格
+
+![MiniMax H3 Image 生成的四张 2027 羊年海报，依次为剪纸、灯彩、泥塑和金箔](examples/festivals/spring-zodiac.jpg)
+
+这四组需求均未指定具体年份和生肖。Pi Agent 与 DeepSeek V4.1 Flash 根据生成时的当地日期确定了 **2027 羊年**，再由 MiniMax H3 Image 生成。点击风格 ID 查看单张大图。
+
+| 风格 | 海报 | 适合场景 |
+|---|---|---|
+| 一剪迎春 | [`cny-zodiac-cutpaper`](examples/festivals/zodiac/zh/cny-zodiac-cutpaper.jpg) | 民俗贺卡、剪纸窗花 |
+| 生肖灯彩 | [`cny-zodiac-lantern`](examples/festivals/zodiac/zh/cny-zodiac-lantern.jpg) | 灯会、城市夜游 |
+| 泥塑报喜 | [`cny-zodiac-clay`](examples/festivals/zodiac/zh/cny-zodiac-clay.jpg) | 亲子拜年、新春礼物 |
+| 金箔藏形 | [`cny-zodiac-foil`](examples/festivals/zodiac/zh/cny-zodiac-foil.jpg) | 品牌贺岁、商务礼盒 |
+
+原有的墨跃新岁（`cny-ink-zodiac`）也支持自动选择生肖。[对比 GPT-Image 英文样张](examples/festivals/spring-zodiac-en.jpg)。
 
 ## 参考图支持
 
