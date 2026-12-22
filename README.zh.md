@@ -1,6 +1,8 @@
 # 设计师级海报 Skill
 
-[English](README.md) · **中文** · [在线使用](https://www.summagraph.com/poster) · [安装和使用](#安装和使用)
+[English](README.md) · **中文**
+
+**[在线使用 →](https://www.summagraph.com/poster)**
 
 ![MiniMax H3 Image 生成的 30 张中文通用风格海报](examples/poster-grid-zh.jpg)
 

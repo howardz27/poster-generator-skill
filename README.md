@@ -1,6 +1,8 @@
 # Designer-Grade Poster Skill
 
-**English** · [中文](README.zh.md) · [Try it online](https://www.summagraph.com/poster) · [Get started](#installation-and-usage)
+**English** · [中文](README.zh.md)
+
+**[Try it online →](https://www.summagraph.com/poster)**
 
 ![30 English poster designs rendered with GPT-Image, arranged in three rows](examples/poster-grid-en.jpg)
 
