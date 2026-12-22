@@ -51,20 +51,20 @@
 | <img src="examples/zh/retro-kraft-collage.jpg" width="160" alt="retro-kraft-collage" /> | <img src="examples/zh/pop-burst-commercial.jpg" width="160" alt="pop-burst-commercial" /> | <img src="examples/zh/screenprint-silhouette.jpg" width="160" alt="screenprint-silhouette" /> | <img src="examples/zh/doodle-sticker-board.jpg" width="160" alt="doodle-sticker-board" /> | <img src="examples/zh/dark-brush-impact.jpg" width="160" alt="dark-brush-impact" /> |
 | 复古纸张拼贴风<br />[`retro-kraft-collage`](references/styles/retro-kraft-collage.md) | 高饱和波普爆炸风<br />[`pop-burst-commercial`](references/styles/pop-burst-commercial.md) | 丝网版画剪影隐喻风<br />[`screenprint-silhouette`](references/styles/screenprint-silhouette.md) | 手绘涂鸦贴纸风<br />[`doodle-sticker-board`](references/styles/doodle-sticker-board.md) | 暗调笔刷冲击风<br />[`dark-brush-impact`](references/styles/dark-brush-impact.md) |
 
-示例文案仅用于展示效果。正式发布前请核对名称、日期、价格和小字。早期 H3 Image、GPT-Image、Seedream 5.0 Flash 和 Seedream 5.5 的测试结果见[历史四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)。
+示例文案仅用于展示效果。正式发布前请核对名称、日期、价格和小字。可在[四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)中比较 H3 Image、GPT-Image、Seedream 5.0 Flash 和 Seedream 5.5 的出图效果。
 
 ## 节日海报（44 种）
 
 ![圣诞市集、跨年音乐会、春节灯会和情人节露天放映的四张中文海报](examples/festival-sampler.jpg)
 
-春节有 14 种风格，其他三个节日各有 10 种。上图及下表中的中文样张均由 MiniMax H3 Image 生成。
+选择节日查看风格说明和带风格 ID 的样张。中文示例由 MiniMax H3 Image 生成。
 
-| 节日 | 风格说明 | 含风格 ID 的中文样例 |
+| 节日 | 风格说明 | 中文样张 |
 |---|---|---|
-| 圣诞 | [`christmas`](references/festivals/christmas.md) | [查看样张](examples/festivals/christmas.jpg) |
-| 元旦与跨年 | [`new-year`](references/festivals/new-year.md) | [查看样张](examples/festivals/new-year.jpg) |
-| 春节 | [`spring-festival`](references/festivals/spring-festival.md) | [原有 10 款](examples/festivals/spring-festival.jpg) · [新增 4 款生肖](examples/festivals/spring-zodiac.jpg) |
-| 情人节 | [`valentine`](references/festivals/valentine.md) | [查看样张](examples/festivals/valentine.jpg) |
+| 圣诞 | [`christmas`](references/festivals/christmas.md) | [查看 10 种风格](examples/festivals/christmas.jpg) |
+| 元旦与跨年 | [`new-year`](references/festivals/new-year.md) | [查看 10 种风格](examples/festivals/new-year.jpg) |
+| 春节 | [`spring-festival`](references/festivals/spring-festival.md) | [查看 14 种风格](examples/festivals/spring-festival.jpg) |
+| 情人节 | [`valentine`](references/festivals/valentine.md) | [查看 10 种风格](examples/festivals/valentine.jpg) |
 
 ```text
 做一张圣诞市集海报，自动选风格。文案为「松林冬日圣诞市集」「手作礼物、肉桂卷与热红酒」「免费入场」。
@@ -79,7 +79,7 @@
 
 没给年份时，Agent 会读取当地日期。普通元旦贺图在 1 月 1–3 日默认用当年，之后面向下次元旦。春节贺图从节前到正月十五使用该次春节的生肖，正月十六起面向下一次春节。跨年夜的活动日期和要迎接的年份分开处理。
 
-拜年贺图默认印一次年份。只指定生肖时不猜年份。要求「只印原文」或「不要年份」时，仍可按目标春节画生肖。商品、菜单和场次通知优先展示原有信息。[离线计算脚本](scripts/festival_year.py)使用 Python 3.8 及以上版本，内置 2020–2050 年的春节日期。其他日期及年份与生肖冲突时的处理方式见[时效规则](references/festivals/timing.md)。
+拜年贺图默认印一次年份。只指定生肖时不猜年份。要求「只印原文」或「不要年份」时，仍可按目标春节画生肖。商品海报、菜单和场次通知优先展示你提供的信息。[离线计算脚本](scripts/festival_year.py)使用 Python 3.8 及以上版本，内置 2020–2050 年的春节日期。其他日期及年份与生肖冲突时的处理方式见[时效规则](references/festivals/timing.md)。
 
 ```text
 帮我做一张春节拜年海报，主标题「新春大吉」，副标题「万事顺意」，自动选择风格。
@@ -87,11 +87,13 @@
 --style ny-flip-type 跨年贺图，以即将到来的年份为主视觉。
 ```
 
-### 新增四种生肖风格
+### 春节生肖海报
+
+书法拜年可以选水墨风格「墨跃新岁」（`cny-ink-zodiac`）。制作民俗贺卡、灯会海报、亲子礼物或品牌贺图时，可参考下方的剪纸、灯彩、泥塑和金箔示例。
 
 ![MiniMax H3 Image 生成的四张 2027 羊年海报，依次为剪纸、灯彩、泥塑和金箔](examples/festivals/spring-zodiac.jpg)
 
-这四组需求均未指定具体年份和生肖。Pi Agent 与 DeepSeek V4.1 Flash 根据生成时的当地日期确定了 **2027 羊年**，再由 MiniMax H3 Image 生成。点击风格 ID 查看单张大图。
+这些样张未指定年份和生肖，Skill 根据生成时的当地日期选用了 **2027 羊年**。点击风格 ID 查看单张大图。
 
 | 风格 | 海报 | 适合场景 |
 |---|---|---|
@@ -100,7 +102,7 @@
 | 泥塑报喜 | [`cny-zodiac-clay`](examples/festivals/zodiac/zh/cny-zodiac-clay.jpg) | 亲子拜年、新春礼物 |
 | 金箔藏形 | [`cny-zodiac-foil`](examples/festivals/zodiac/zh/cny-zodiac-foil.jpg) | 品牌贺岁、商务礼盒 |
 
-原有的墨跃新岁（`cny-ink-zodiac`）也支持自动选择生肖。[对比 GPT-Image 英文样张](examples/festivals/spring-zodiac-en.jpg)。
+[对比 GPT-Image 英文样张](examples/festivals/spring-zodiac-en.jpg)。
 
 ## 参考图支持
 
@@ -184,7 +186,7 @@ poster/{topic-slug}/
 
 ## 贡献
 
-欢迎向 `main` 提交 PR。新增通用风格时，在 `references/styles/<id>.md` 中写明锁定基因、开放变量和触发锚词，并登记到[风格索引](references/style-index.md)。新增节日风格时，同步更新对应节日文件和[节日索引](references/festivals/index.md)。请使用 Markdown 编写规则，保持对不同生图模型的兼容性，附上测试文案，并按需更新中英文示例。
+欢迎向 `main` 提交 PR。提交通用风格时，在 `references/styles/<id>.md` 中写明锁定基因、开放变量和触发锚词，并登记到[风格索引](references/style-index.md)。提交节日风格时，请同时维护对应节日文件和[节日索引](references/festivals/index.md)。请使用 Markdown 编写规则，保持对不同生图模型的兼容性，附上测试文案，并按需更新中英文示例。
 
 ## 许可证
 

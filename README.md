@@ -51,20 +51,20 @@ Pi Agent and DeepSeek V4.1 Flash prepared the prompts for the 30 English example
 | <img src="examples/en/retro-kraft-collage.jpg" width="160" alt="retro-kraft-collage" /> | <img src="examples/en/pop-burst-commercial.jpg" width="160" alt="pop-burst-commercial" /> | <img src="examples/en/screenprint-silhouette.jpg" width="160" alt="screenprint-silhouette" /> | <img src="examples/en/doodle-sticker-board.jpg" width="160" alt="doodle-sticker-board" /> | <img src="examples/en/dark-brush-impact.jpg" width="160" alt="dark-brush-impact" /> |
 | [`retro-kraft-collage`](references/styles/retro-kraft-collage.md) | [`pop-burst-commercial`](references/styles/pop-burst-commercial.md) | [`screenprint-silhouette`](references/styles/screenprint-silhouette.md) | [`doodle-sticker-board`](references/styles/doodle-sticker-board.md) | [`dark-brush-impact`](references/styles/dark-brush-impact.md) |
 
-These examples use illustrative briefs. Check names, dates, prices and small print before publishing. For earlier tests with H3 Image, GPT-Image, Seedream 5.0 Flash and Seedream 5.5, see the [four-model comparison archive](https://howardz27.github.io/poster-generator-skill/en.html).
+These examples use illustrative briefs. Check names, dates, prices and small print before publishing. The [four-model gallery](https://howardz27.github.io/poster-generator-skill/en.html) compares outputs from H3 Image, GPT-Image, Seedream 5.0 Flash and Seedream 5.5.
 
 ## Holiday posters (44)
 
 ![GPT-Image examples of a Christmas market, New Year concert, Lunar New Year lantern walk and Valentine’s screening](examples/festival-sampler-en.jpg)
 
-Spring Festival has 14 styles. Each of the other holidays has ten. The English examples use **GPT-Image** and the Chinese examples use **MiniMax H3 Image**.
+Each sample sheet pairs posters with their style IDs. English examples use **GPT-Image** and Chinese examples use **MiniMax H3 Image**.
 
-| Holiday | Style guide | Sample sheets |
+| Holiday | Style guide | Chinese sample sheets |
 |---|---|---|
-| Christmas | [`christmas`](references/festivals/christmas.md) | [10 Chinese examples](examples/festivals/christmas.jpg) |
-| New Year | [`new-year`](references/festivals/new-year.md) | [10 Chinese examples](examples/festivals/new-year.jpg) |
-| Spring Festival | [`spring-festival`](references/festivals/spring-festival.md) | [10 Chinese examples](examples/festivals/spring-festival.jpg) · [4 English zodiac designs](examples/festivals/spring-zodiac-en.jpg) |
-| Valentine’s Day | [`valentine`](references/festivals/valentine.md) | [10 Chinese examples](examples/festivals/valentine.jpg) |
+| Christmas | [`christmas`](references/festivals/christmas.md) | [View 10 styles](examples/festivals/christmas.jpg) |
+| New Year | [`new-year`](references/festivals/new-year.md) | [View 10 styles](examples/festivals/new-year.jpg) |
+| Spring Festival | [`spring-festival`](references/festivals/spring-festival.md) | [View 14 styles](examples/festivals/spring-festival.jpg) |
+| Valentine’s Day | [`valentine`](references/festivals/valentine.md) | [View 10 styles](examples/festivals/valentine.jpg) |
 
 ```text
 Make a Christmas market poster. Pick the style automatically. Print "WINTER MARKET".
@@ -89,11 +89,13 @@ Create a Spring Festival greeting with the headline "Happy Lunar New Year". Pick
 --style ny-flip-type Make the incoming year the focus of a New Year poster.
 ```
 
-### Four new zodiac styles
+### Spring Festival zodiac posters
+
+For a calligraphic greeting, choose ink wash (`cny-ink-zodiac`). The examples below show how paper cutting, lantern craft, painted clay and gold foil suit different occasions.
 
 ![Four English Year of the Goat posters rendered with GPT-Image in paper cutting, lantern craft, painted clay and gold foil](examples/festivals/spring-zodiac-en.jpg)
 
-Pi Agent and DeepSeek V4.1 Flash selected **2027, the Year of the Goat** from the local date for these GPT-Image examples. The briefs specified neither the year nor the animal. Open a style ID to see the full-size poster.
+The briefs left the year and animal open, so the skill used the local date to select **2027, the Year of the Goat**. Select a style ID to view the full-size poster.
 
 | Style | Poster | Best for |
 |---|---|---|
@@ -102,7 +104,7 @@ Pi Agent and DeepSeek V4.1 Flash selected **2027, the Year of the Goat** from th
 | Painted clay | [`cny-zodiac-clay`](examples/festivals/zodiac/en/cny-zodiac-clay.jpg) | Family greetings and gifts |
 | Gold foil | [`cny-zodiac-foil`](examples/festivals/zodiac/en/cny-zodiac-foil.jpg) | Brand greetings and premium packaging |
 
-The existing ink wash style (`cny-ink-zodiac`) also selects the animal automatically. [Compare the Chinese H3 Image examples](examples/festivals/spring-zodiac.jpg).
+[Compare the Chinese H3 Image examples](examples/festivals/spring-zodiac.jpg).
 
 ## Reference images
 
