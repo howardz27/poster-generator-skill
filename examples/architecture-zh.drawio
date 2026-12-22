@@ -1,136 +1,140 @@
-<mxfile host="next-ai-draw-io" modified="2026-12-15T09:00:00.000Z" agent="poster-generator-skill" version="24.0.0">
-  <diagram id="arch-zh" name="Architecture">
-    <mxGraphModel dx="1420" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="590" background="#FFFFFF" math="0" shadow="0">
+<mxfile host="app.diagrams.net">
+  <diagram id="arch-zh" name="Workflow">
+    <mxGraphModel pageWidth="1216" pageHeight="502" grid="0" background="#ffffff">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-
-        <!-- Header -->
-        <mxCell id="hdr_title" value="Poster Generator Skill · 「基因 × 变量」分离 + 双通道参考图架构" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=22;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
-          <mxGeometry x="32" y="16" width="1040" height="34" as="geometry" />
+        <mxCell id="step1" parent="1" value="" vertex="1" style="rounded=1;arcSize=10;fillColor=#F0F4F9;strokeColor=#CDD9E5;fontSize=16;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="12" y="10" width="356" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="hdr_sub" value="默认纯文本驱动 · 30 张去题材化视觉语法卡 · 可选双通道参考图（图生图 + 像素级贴合）· 跨生图模型原生排版" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=13;fontColor=#64748B;" vertex="1" parent="1">
-          <mxGeometry x="32" y="50" width="1220" height="22" as="geometry" />
+        <mxCell id="step1t" parent="1" value="01   提取文案" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=22;fontColor=#26425B;align=left;verticalAlign=middle;spacing=0;fontStyle=1;fontFamily=Helvetica;">
+          <mxGeometry x="32" y="23" width="321" height="36" as="geometry" />
         </mxCell>
-
-        <!-- Step 1 -->
-        <mxCell id="s1" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#1E293B;margin-bottom:8px;'&gt;Step 1 · 内容与素材解析&lt;/div&gt;&lt;div style='font-size:12px;line-height:1.68;color:#475569;'&gt;原始文本 + 可选参考图&lt;br/&gt;• 提炼主副标题与必显事实&lt;br/&gt;• 锁定语言与画幅比例&lt;br/&gt;• 严禁编造日期/价格/二维码&lt;br/&gt;• 含参考图 → 触发双通道分流&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="32" y="138" width="214" height="196" as="geometry" />
+        <mxCell id="step10" parent="1" value="区分上图文字和设计要求" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="32" y="67" width="320" height="27" as="geometry" />
         </mxCell>
-
-        <!-- Step 2 -->
-        <mxCell id="s2" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#3730A3;margin-bottom:8px;'&gt;Step 2 · 风格与后端发现&lt;/div&gt;&lt;div style='font-size:12px;line-height:1.68;color:#312E81;'&gt;① 四维匹配 30 张语法卡&lt;br/&gt;（密度 · 主体 · 情绪 · 渠道）&lt;br/&gt;② 自动发现宿主生图能力&lt;br/&gt;（含通道 A 时优先图生图）&lt;br/&gt;• 未指定时单次合并确认&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#818CF8;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="286" y="138" width="222" height="196" as="geometry" />
+        <mxCell id="step11" parent="1" value="保存原稿和参考图用途" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="32" y="95" width="320" height="27" as="geometry" />
         </mxCell>
-
-        <!-- Step 3 Container -->
-        <mxCell id="s3_box" value="&lt;b&gt;核心创新：基因 × 变量分离&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=12.5;fontColor=#334155;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
-          <mxGeometry x="548" y="96" width="272" height="278" as="geometry" />
+        <mxCell id="step2" parent="1" value="" vertex="1" style="rounded=1;arcSize=10;fillColor=#EFF4FF;strokeColor=#CDD9E5;fontSize=16;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="430" y="10" width="356" height="130" as="geometry" />
         </mxCell>
-
-        <!-- Step 3A: Locked Genes -->
-        <mxCell id="s3a" value="&lt;div style='text-align:left;padding:3px 6px;'&gt;&lt;div style='font-size:13.5px;font-weight:700;color:#065F46;margin-bottom:5px;'&gt;锁定基因（Style Genes）&lt;/div&gt;&lt;div style='font-size:11.6px;line-height:1.58;color:#064E3B;'&gt;references/styles/&amp;lt;id&amp;gt;.md&lt;br/&gt;• 媒介材质与印刷/光影工艺&lt;br/&gt;• 字体骨架与对比法则&lt;br/&gt;• 去题材化触发锚词&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#34D399;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=6;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
-          <mxGeometry x="566" y="132" width="236" height="108" as="geometry" />
+        <mxCell id="step2t" parent="1" value="02   选风格和工具" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=22;fontColor=#1A4DB0;align=left;verticalAlign=middle;spacing=0;fontStyle=1;fontFamily=Helvetica;">
+          <mxGeometry x="450" y="23" width="321" height="36" as="geometry" />
         </mxCell>
-
-        <!-- Step 3B: Open Variables -->
-        <mxCell id="s3b" value="&lt;div style='text-align:left;padding:3px 6px;'&gt;&lt;div style='font-size:13.5px;font-weight:700;color:#92400E;margin-bottom:5px;'&gt;开放变量（按主题重新设计）&lt;/div&gt;&lt;div style='font-size:11.6px;line-height:1.58;color:#78350F;'&gt;references/art-direction.md&lt;br/&gt;• ① 设计装置  ② 主题色盘&lt;br/&gt;• ③ 构图骨架与出血边界&lt;br/&gt;• ④ 装饰克制（绝不套壳）&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#FBBF24;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=6;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
-          <mxGeometry x="566" y="252" width="236" height="108" as="geometry" />
+        <mxCell id="step20" parent="1" value="30 种通用或 40 种节日风格" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="450" y="67" width="320" height="27" as="geometry" />
         </mxCell>
-
-        <!-- Step 4 -->
-        <mxCell id="s4" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#1D4ED8;margin-bottom:8px;'&gt;Step 3–4 · Prompt 与生图&lt;/div&gt;&lt;div style='font-size:11.8px;line-height:1.62;color:#1E3A8A;'&gt;references/prompt-recipe.md&lt;br/&gt;• 风格定调 + 场景工艺描述&lt;br/&gt;• 英文内置西文字体映射规则&lt;br/&gt;• 逐字双引号文案 + 贴位预留&lt;br/&gt;• 调用宿主后端直出 / 图生图&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#60A5FA;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="862" y="138" width="232" height="196" as="geometry" />
+        <mxCell id="step21" parent="1" value="按需确认画幅、语言和模型" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="450" y="95" width="320" height="27" as="geometry" />
         </mxCell>
-
-        <!-- Step 5 -->
-        <mxCell id="s5" value="&lt;div style='text-align:left;padding:4px 6px;'&gt;&lt;div style='font-size:14px;font-weight:700;color:#9D174D;margin-bottom:8px;'&gt;Step 5 · 视觉 QA 自检&lt;/div&gt;&lt;div style='font-size:11.8px;line-height:1.64;color:#831843;'&gt;自动读图核验成品：&lt;br/&gt;• 中英文逐字准确零乱码&lt;br/&gt;• 主体完整与前景压字景深&lt;br/&gt;• 参考图保真 / 零多余伪造元素&lt;br/&gt;• 二维码可扫 / Logo 清晰无遮挡&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FDF2F8;strokeColor=#F472B6;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=8;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="1136" y="138" width="212" height="196" as="geometry" />
+        <mxCell id="step3" parent="1" value="" vertex="1" style="rounded=1;arcSize=10;fillColor=#EAF8F4;strokeColor=#CDD9E5;fontSize=16;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="848" y="10" width="356" height="130" as="geometry" />
         </mxCell>
-
-        <!-- Optional Dual-Pipeline Reference Container -->
-        <mxCell id="ref_box" value="&lt;b&gt;可选 · 双通道参考图路由（references/reference-assets.md）&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#C084FC;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=12;fontColor=#6B21A8;verticalAlign=top;spacingTop=8;align=left;spacingLeft=14;" vertex="1" parent="1">
-          <mxGeometry x="32" y="406" width="1062" height="156" as="geometry" />
+        <mxCell id="step3t" parent="1" value="03   设计画面" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=22;fontColor=#00654D;align=left;verticalAlign=middle;spacing=0;fontStyle=1;fontFamily=Helvetica;">
+          <mxGeometry x="868" y="23" width="321" height="36" as="geometry" />
         </mxCell>
-
-        <!-- Channel A -->
-        <mxCell id="ch_a" value="&lt;div style='text-align:left;padding:3px 6px;'&gt;&lt;div style='font-size:13px;font-weight:700;color:#0F766E;margin-bottom:5px;'&gt;通道 A · 图生图 Img2Img（商品图 / 人物肖像 / 实景 / 风格参考）&lt;/div&gt;&lt;div style='font-size:11.6px;line-height:1.58;color:#115E59;'&gt;• 直接传给支持参考图的生图后端，融入所选视觉语法风格&lt;br/&gt;• 遵循出血边界规则：商品/人物保持 90%–100% 完整轮廓与相貌一致性&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#2DD4BF;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=6;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="52" y="444" width="484" height="100" as="geometry" />
+        <mxCell id="step30" parent="1" value="确定材质、字体和对比" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="868" y="67" width="320" height="27" as="geometry" />
         </mxCell>
-
-        <!-- Channel B -->
-        <mxCell id="ch_b" value="&lt;div style='text-align:left;padding:3px 6px;'&gt;&lt;div style='font-size:13px;font-weight:700;color:#6D28D9;margin-bottom:5px;'&gt;通道 B · 预留贴位 + 像素级贴合（二维码 / 小程序码 / 严格品牌 Logo）&lt;/div&gt;&lt;div style='font-size:11.6px;line-height:1.58;color:#4C1D95;'&gt;• 绝不送入生图模型：Prompt 预留干净贴位 → 生成底图 poster_raw.png&lt;br/&gt;• 内置 scripts/composite_overlay.py（Pillow）像素级贴合 + 静默区与扫码校验&lt;/div&gt;&lt;/div&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#A78BFA;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=top;spacingTop=6;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="564" y="444" width="510" height="100" as="geometry" />
+        <mxCell id="step31" parent="1" value="按主题设计构图和配色" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="868" y="95" width="320" height="27" as="geometry" />
         </mxCell>
-
-        <!-- Final Output -->
-        <mxCell id="out" value="&lt;div style='font-size:13.5px;font-weight:700;color:#FFFFFF;line-height:1.45;'&gt;交付最终海报&lt;br/&gt;poster.png&lt;/div&gt;" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;strokeWidth=1.5;shadow=1;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="1202" y="460" width="152" height="66" as="geometry" />
+        <mxCell id="step4" parent="1" value="" vertex="1" style="rounded=1;arcSize=10;fillColor=#EAF8F4;strokeColor=#CDD9E5;fontSize=16;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="848" y="174" width="356" height="130" as="geometry" />
         </mxCell>
-
-        <!-- Main Backbone Edges -->
-        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;" edge="1" source="s1" target="s2" parent="1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="step4t" parent="1" value="04   编写提示词" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=22;fontColor=#00654D;align=left;verticalAlign=middle;spacing=0;fontStyle=1;fontFamily=Helvetica;">
+          <mxGeometry x="868" y="187" width="321" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="e2a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10B981;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.32;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="s2" target="s3a" parent="1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="step40" parent="1" value="安排主体和标题的关系" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="868" y="231" width="320" height="27" as="geometry" />
         </mxCell>
-        <mxCell id="e2b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F59E0B;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.68;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="s2" target="s3b" parent="1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="step41" parent="1" value="逐行写明文案与位置" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="868" y="259" width="320" height="27" as="geometry" />
         </mxCell>
-        <mxCell id="e3a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10B981;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.30;entryDx=0;entryDy=0;" edge="1" source="s3a" target="s4" parent="1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="step5" parent="1" value="" vertex="1" style="rounded=1;arcSize=10;fillColor=#EFF4FF;strokeColor=#CDD9E5;fontSize=16;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="430" y="174" width="356" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="e3b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F59E0B;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.70;entryDx=0;entryDy=0;" edge="1" source="s3b" target="s4" parent="1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="step5t" parent="1" value="05   生图与贴合" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=22;fontColor=#1A4DB0;align=left;verticalAlign=middle;spacing=0;fontStyle=1;fontFamily=Helvetica;">
+          <mxGeometry x="450" y="187" width="321" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" edge="1" source="s4" target="s5" parent="1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="step50" parent="1" value="调用已接入的生图工具" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="450" y="231" width="320" height="27" as="geometry" />
         </mxCell>
-
-        <!-- Step 1 -> Reference Box -->
-        <mxCell id="e_ref_in" value="参考图分类" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.8;dashed=1;dashPattern=5 3;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.1;entryY=0;entryDx=0;entryDy=0;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=11.5;fontColor=#7E22CE;labelBackgroundColor=#FFFFFF;" edge="1" source="s1" target="ref_box" parent="1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="step51" parent="1" value="需要时再贴二维码和 Logo" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="450" y="259" width="320" height="27" as="geometry" />
         </mxCell>
-
-        <!-- Channel A -> Step 4 (Img2Img injection) -->
-        <mxCell id="e_cha_s4" value="图生图注入" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.95;exitY=0;exitDx=0;exitDy=0;entryX=0.28;entryY=1;entryDx=0;entryDy=0;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=11;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;" edge="1" source="ch_a" target="s4" parent="1">
+        <mxCell id="step6" parent="1" value="" vertex="1" style="rounded=1;arcSize=10;fillColor=#F0F4F9;strokeColor=#CDD9E5;fontSize=16;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="12" y="174" width="356" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="step6t" parent="1" value="06   检查与交付" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=22;fontColor=#26425B;align=left;verticalAlign=middle;spacing=0;fontStyle=1;fontFamily=Helvetica;">
+          <mxGeometry x="32" y="187" width="321" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="step60" parent="1" value="缩小看主体与标题" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="32" y="231" width="320" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="step61" parent="1" value="放大核对文字和素材" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=17;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="32" y="259" width="320" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="flow0" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#627592;">
           <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="512" y="388" />
-              <mxPoint x="927" y="388" />
-            </Array>
+            <mxPoint x="375" y="75" as="sourcePoint" />
+            <mxPoint x="422" y="75" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-
-        <!-- Step 4 -> Channel B (poster_raw.png) -->
-        <mxCell id="e_s4_chb" value="poster_raw.png" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.72;exitY=1;exitDx=0;exitDy=0;entryX=0.91;entryY=0;entryDx=0;entryDy=0;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=11;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;" edge="1" source="s4" target="ch_b" parent="1">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <!-- Channel B -> Step 5 (post-composite QA) -->
-        <mxCell id="e_chb_s5" value="贴合后送检" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.8;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.14;entryY=1;entryDx=0;entryDy=0;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=11;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;" edge="1" source="ch_b" target="s5" parent="1">
-          <mxGeometry x="0.22" relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1166" y="494" />
-            </Array>
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-
-        <!-- Pass -> Output -->
-        <mxCell id="e5_pass" value="通过" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=block;endFill=1;exitX=0.67;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=12;fontStyle=1;fontColor=#15803D;labelBackgroundColor=#FFFFFF;" edge="1" source="s5" target="out" parent="1">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <!-- Retry loop cleanly along top of Step 4-5 -->
-        <mxCell id="e5_retry" value="瑕疵修正重绘（≤1次）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E11D48;strokeWidth=1.8;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif;fontSize=11.5;fontColor=#BE123C;labelBackgroundColor=#FFFFFF;" edge="1" source="s5" target="s4" parent="1">
+        <mxCell id="flow1" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#627592;">
           <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1242" y="96" />
-              <mxPoint x="978" y="96" />
-            </Array>
+            <mxPoint x="793" y="75" as="sourcePoint" />
+            <mxPoint x="840" y="75" as="targetPoint" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="flow2" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#627592;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="239" as="sourcePoint" />
+            <mxPoint x="793" y="239" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow3" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#627592;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="422" y="239" as="sourcePoint" />
+            <mxPoint x="375" y="239" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="down" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#627592;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1026" y="144" as="sourcePoint" />
+            <mxPoint x="1026" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="notes" parent="1" value="" vertex="1" style="rounded=1;arcSize=10;fillColor=#142A42;strokeColor=none;fontSize=16;fontColor=#13243A;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="12" y="330" width="1192" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="note0" parent="1" value="检查同一张图" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=18;fontColor=#98E4DB;align=left;verticalAlign=middle;spacing=0;fontStyle=1;fontFamily=Helvetica;">
+          <mxGeometry x="32" y="348" width="317" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="line00" parent="1" value="通过后交付 poster.png。位置有误只需重贴。" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=15;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="32" y="389" width="428" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="line01" parent="1" value="画面或文字有误时，默认修改提示词后重绘一次。" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=15;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="32" y="414" width="428" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" parent="1" value="没有生图工具时" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=18;fontColor=#98E4DB;align=left;verticalAlign=middle;spacing=0;fontStyle=1;fontFamily=Helvetica;">
+          <mxGeometry x="475" y="348" width="317" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="line10" parent="1" value="保存 prompts/poster.md，" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=15;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="475" y="389" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="line11" parent="1" value="供外部生图使用。" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=15;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="475" y="414" width="332" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" parent="1" value="参考图的两条路径" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=18;fontColor=#98E4DB;align=left;verticalAlign=middle;spacing=0;fontStyle=1;fontFamily=Helvetica;">
+          <mxGeometry x="819" y="348" width="317" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="line20" parent="1" value="商品、人物、实景、构图参考 → 图生图" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=15;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="819" y="389" width="376" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="line21" parent="1" value="二维码、原版 Logo → 预留位置，出图后贴合" vertex="1" style="rounded=1;arcSize=10;fillColor=none;strokeColor=none;fontSize=15;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacing=0;fontStyle=0;fontFamily=Helvetica;">
+          <mxGeometry x="819" y="414" width="376" height="24" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

@@ -1,174 +1,163 @@
 # Designer-Grade Poster Skill
 
-**English** · [中文](README.zh.md)
+**English** · [中文](README.zh.md) · [Try it online](https://www.summagraph.com/poster) · [Install](#installation)
 
-- **Use online**: [https://www.summagraph.com/poster](https://www.summagraph.com/poster)
+Turn an event notice, product brief or rough notes into a poster. The `poster-generator` skill works with your agent’s image tools and includes **30 general styles** and **40 holiday styles**. It saves the brief, the image prompt and the finished poster so you can revise any of them.
 
-A portable **Agent Skill** that turns any text into production-ready, designer-grade posters using a **Gene-vs-Variable Separation** visual grammar architecture.
+![30 English poster designs rendered with GPT-Image, arranged in three rows](examples/poster-grid-en.jpg)
 
-![30 poster styles rendered with GPT-Image arranged in a 3-row by 10-column grid](examples/poster-grid-en.jpg)
+## Quick start
 
-The input can be structured copy you've already organized or raw free-form text — the skill extracts the exact message hierarchy, selects one of **30 de-themed visual grammar cards**, designs fresh theme-specific visual variables (concept device, color palette, composition skeleton, decorative restraint), writes a precision prompt, renders the poster via any image-generation backend available to your agent, and performs visual QA.
+After installation, describe the poster in a message to your agent. Give it the exact words you want printed.
 
----
+```text
+Make a 9:16 product launch poster in English. Use glassmorphism-ui.
+Headline "LUMEN 2.0"
+Subhead "INTERFACES LIGHT AS AIR"
+Features "LIVE OPTICAL REFRACTION / CROSS-DEVICE SYNC / TIMELINE MOTION"
+Footer "PUBLIC BETA JUNE 10 · LUMENOFFICIAL.DEV"
+```
 
-## Features
+Leave the style open for a shortlist of 3–4 options, or ask the agent to pick one. It considers the subject, amount of copy, mood and format. If it needs a choice of style or image tool, it asks about both together.
 
-- **30 De-Themed Visual Grammar Styles** — every style is carefully hand-tuned.
-- **Reference Image Support (Style, Subject, QR Code & Logo Injection)** — automatically routes product photos, portraits, and style references through the img2img pipeline, while routing QR codes and strict brand logos through slot reservation + pixel-exact post-compositing via built-in `scripts/composite_overlay.py`.
-- **Model-Agnostic** — not tied to any single backend; delivers consistent quality across mainstream image-generation models, verified on **GPT-Image**, **MiniMax H3**, and **Seedream 5.0 Flash / 5.5** — [explore the 4-model comparison gallery](https://howardz27.github.io/poster-generator-skill/en.html).
-- **Aspect Ratio Support** — `9:16`, `3:4`, `2:3`, `4:5`, `1:1`, `4:3`, `3:2`, `16:9`.
-- **Auditable Output Trail** — preserves `source-*.md -> prompts/poster.md -> poster.png` (plus `poster_raw.png` when QR/logo overlay is enabled) for easy review and iteration.
+## How it works
 
----
+![Six steps from the original brief through style selection, art direction, prompt writing, rendering and visual review](examples/architecture-en.png)
 
-## Architecture & Workflow
+- **Style and layout.** Each [style card](references/style-index.md) defines the medium, lettering and contrast. The agent chooses a visual idea, palette, composition and level of detail for each brief. For example, in `glassmorphism-ui` the panels face forward while light bends behind the frosted glass.
+- **Copy.** The agent separates instructions from visible text, preserves the supplied wording and assigns each line a place on the poster. The prompt can describe the scene in Chinese while keeping the printed copy in English.
+- **Review.** The agent checks the headline and subject at thumbnail size, then inspects text, materials and any supplied assets at full size. These are two views of the same image. If a problem needs a new render, the agent revises the prompt and retries once by default. Placement fixes for logos and QR codes only require another overlay pass.
 
-![Poster Generator Skill Architecture & Workflow](examples/architecture-en.png)
+[Workflow instructions](SKILL.md) · [Art direction](references/art-direction.md) · [Prompt format](references/prompt-recipe.md) · [Editable diagram](examples/architecture-en.drawio)
 
----
+<a id="general-styles"></a>
 
-## Styles (30)
+## General styles (30)
 
-All previews below are **9:16 English end-to-end outputs rendered with GPT-Image** (`pi + DeepSeek v4.1 Flash + poster-generator skill`). Want to compare **MiniMax H3, GPT-Image, Seedream 5.0 Flash, and Seedream 5.5** side-by-side and inspect every generated prompt? Visit the **[Live 4-Model Gallery](https://howardz27.github.io/poster-generator-skill/en.html)**.
+Pi Agent and DeepSeek V4.1 Flash prepared the prompts for the 30 English examples below. **GPT-Image** rendered them with a 9:16 target. The [Chinese gallery](README.zh.md#general-styles) shows the same styles rendered with **MiniMax H3 Image**. Click a style ID to read its design rules.
 
 |  |  |  |  |  |
 |:-:|:-:|:-:|:-:|:-:|
 | <img src="examples/en/kinetic-action-type.jpg" width="160" alt="kinetic-action-type" /> | <img src="examples/en/inflatable-transparent-pop.jpg" width="160" alt="inflatable-transparent-pop" /> | <img src="examples/en/watercolor-field-notes.jpg" width="160" alt="watercolor-field-notes" /> | <img src="examples/en/japanese-ma-minimal.jpg" width="160" alt="japanese-ma-minimal" /> | <img src="examples/en/luxury-editorial.jpg" width="160" alt="luxury-editorial" /> |
-| `kinetic-action-type` | `inflatable-transparent-pop` | `watercolor-field-notes` | `japanese-ma-minimal` | `luxury-editorial` |
+| [`kinetic-action-type`](references/styles/kinetic-action-type.md) | [`inflatable-transparent-pop`](references/styles/inflatable-transparent-pop.md) | [`watercolor-field-notes`](references/styles/watercolor-field-notes.md) | [`japanese-ma-minimal`](references/styles/japanese-ma-minimal.md) | [`luxury-editorial`](references/styles/luxury-editorial.md) |
 | <img src="examples/en/glassmorphism-ui.jpg" width="160" alt="glassmorphism-ui" /> | <img src="examples/en/retro-futurism.jpg" width="160" alt="retro-futurism" /> | <img src="examples/en/risograph-zine.jpg" width="160" alt="risograph-zine" /> | <img src="examples/en/graphic-brutalism.jpg" width="160" alt="graphic-brutalism" /> | <img src="examples/en/torn-horizon-travel.jpg" width="160" alt="torn-horizon-travel" /> |
-| `glassmorphism-ui` | `retro-futurism` | `risograph-zine` | `graphic-brutalism` | `torn-horizon-travel` |
+| [`glassmorphism-ui`](references/styles/glassmorphism-ui.md) | [`retro-futurism`](references/styles/retro-futurism.md) | [`risograph-zine`](references/styles/risograph-zine.md) | [`graphic-brutalism`](references/styles/graphic-brutalism.md) | [`torn-horizon-travel`](references/styles/torn-horizon-travel.md) |
 | <img src="examples/en/masked-letter-window.jpg" width="160" alt="masked-letter-window" /> | <img src="examples/en/envelope-card-suite.jpg" width="160" alt="envelope-card-suite" /> | <img src="examples/en/cutout-layer-reveal.jpg" width="160" alt="cutout-layer-reveal" /> | <img src="examples/en/botanical-stamp-pun.jpg" width="160" alt="botanical-stamp-pun" /> | <img src="examples/en/object-map-route.jpg" width="160" alt="object-map-route" /> |
-| `masked-letter-window` | `envelope-card-suite` | `cutout-layer-reveal` | `botanical-stamp-pun` | `object-map-route` |
+| [`masked-letter-window`](references/styles/masked-letter-window.md) | [`envelope-card-suite`](references/styles/envelope-card-suite.md) | [`cutout-layer-reveal`](references/styles/cutout-layer-reveal.md) | [`botanical-stamp-pun`](references/styles/botanical-stamp-pun.md) | [`object-map-route`](references/styles/object-map-route.md) |
 | <img src="examples/en/liquid-mineral-tech.jpg" width="160" alt="liquid-mineral-tech" /> | <img src="examples/en/surreal-macro-scale.jpg" width="160" alt="surreal-macro-scale" /> | <img src="examples/en/cinematic-contrast.jpg" width="160" alt="cinematic-contrast" /> | <img src="examples/en/gouache-storybook.jpg" width="160" alt="gouache-storybook" /> | <img src="examples/en/tactile-clay-diorama.jpg" width="160" alt="tactile-clay-diorama" /> |
-| `liquid-mineral-tech` | `surreal-macro-scale` | `cinematic-contrast` | `gouache-storybook` | `tactile-clay-diorama` |
+| [`liquid-mineral-tech`](references/styles/liquid-mineral-tech.md) | [`surreal-macro-scale`](references/styles/surreal-macro-scale.md) | [`cinematic-contrast`](references/styles/cinematic-contrast.md) | [`gouache-storybook`](references/styles/gouache-storybook.md) | [`tactile-clay-diorama`](references/styles/tactile-clay-diorama.md) |
 | <img src="examples/en/narrative-scroll-paint.jpg" width="160" alt="narrative-scroll-paint" /> | <img src="examples/en/ink-wash-editorial.jpg" width="160" alt="ink-wash-editorial" /> | <img src="examples/en/magazine-type-layer.jpg" width="160" alt="magazine-type-layer" /> | <img src="examples/en/quiet-window-luxury.jpg" width="160" alt="quiet-window-luxury" /> | <img src="examples/en/editorial-hero-photo.jpg" width="160" alt="editorial-hero-photo" /> |
-| `narrative-scroll-paint` | `ink-wash-editorial` | `magazine-type-layer` | `quiet-window-luxury` | `editorial-hero-photo` |
+| [`narrative-scroll-paint`](references/styles/narrative-scroll-paint.md) | [`ink-wash-editorial`](references/styles/ink-wash-editorial.md) | [`magazine-type-layer`](references/styles/magazine-type-layer.md) | [`quiet-window-luxury`](references/styles/quiet-window-luxury.md) | [`editorial-hero-photo`](references/styles/editorial-hero-photo.md) |
 | <img src="examples/en/retro-kraft-collage.jpg" width="160" alt="retro-kraft-collage" /> | <img src="examples/en/pop-burst-commercial.jpg" width="160" alt="pop-burst-commercial" /> | <img src="examples/en/screenprint-silhouette.jpg" width="160" alt="screenprint-silhouette" /> | <img src="examples/en/doodle-sticker-board.jpg" width="160" alt="doodle-sticker-board" /> | <img src="examples/en/dark-brush-impact.jpg" width="160" alt="dark-brush-impact" /> |
-| `retro-kraft-collage` | `pop-burst-commercial` | `screenprint-silhouette` | `doodle-sticker-board` | `dark-brush-impact` |
+| [`retro-kraft-collage`](references/styles/retro-kraft-collage.md) | [`pop-burst-commercial`](references/styles/pop-burst-commercial.md) | [`screenprint-silhouette`](references/styles/screenprint-silhouette.md) | [`doodle-sticker-board`](references/styles/doodle-sticker-board.md) | [`dark-brush-impact`](references/styles/dark-brush-impact.md) |
 
-> Scenario names and brand/event names in these examples are fictional illustrative skill outputs.
+These examples use illustrative briefs. Check names, dates, prices and small print before publishing. For earlier tests with H3 Image, GPT-Image, Seedream 5.0 Flash and Seedream 5.5, see the [four-model comparison archive](https://howardz27.github.io/poster-generator-skill/en.html).
 
----
+## Holiday posters (40)
 
-## Reference Image Support
+![GPT-Image examples of a Christmas market, New Year concert, Lunar New Year lantern walk and Valentine’s screening](examples/festival-sampler-en.jpg)
 
-When you attach your own images in natural language, the skill visually classifies each asset based on your brief and routes it automatically via [`references/reference-assets.md`](references/reference-assets.md):
+Each holiday has ten styles. The four English examples above use GPT-Image. The full contact sheets below show Chinese examples rendered with H3 Image.
 
-- **Channel A — Img2Img (`product`, `portrait`, `scene`, `style_layout`)**: Passed to an img2img-capable backend so the poster adopts the chosen visual grammar while keeping product form (90–100% intact per the Bleed Boundary rule) or portrait likeness faithful.
-- **Channel B — Slot Reservation + Pixel-Exact Overlay (`qr_code`, `strict_logo`)**: Never fed to the image-generation model. The prompt reserves a clean, style-matched slot, and the built-in [`scripts/composite_overlay.py`](scripts/composite_overlay.py) composites the pixel-exact QR code or brand logo onto `poster_raw.png` with quiet-zone protection and scannability verification.
+| Holiday | Style guide | Ten Chinese samples |
+|---|---|---|
+| Christmas | [`christmas`](references/festivals/christmas.md) | [View sheet](examples/festivals/christmas.jpg) |
+| New Year | [`new-year`](references/festivals/new-year.md) | [View sheet](examples/festivals/new-year.jpg) |
+| Spring Festival | [`spring-festival`](references/festivals/spring-festival.md) | [View sheet](examples/festivals/spring-festival.jpg) |
+| Valentine’s Day | [`valentine`](references/festivals/valentine.md) | [View sheet](examples/festivals/valentine.jpg) |
 
-### 3 Reference-Image Showcase Examples
+```text
+Make a Christmas market poster. Pick the style automatically. Print "WINTER MARKET".
+--festival new-year --style ny-firework-city --aspect 9:16 "NEW YEAR CONCERT"
+--festival spring-festival --style cny-scroll-lantern "LANTERN RIVER"
+--style val-cinema-still "Valentine’s Rooftop Cinema"
+```
 
-All QR codes below are real, pixel-exact overlays that scan directly to `https://www.summagraph.com`.
+An explicit style ID takes precedence. Otherwise the holiday theme selects a pack. Lunar New Year and reunion dinners use Spring Festival. A December 31 countdown uses New Year. A date alone, a music festival or another holiday stays in the general library. You can also ask for the [holiday catalog](references/festivals/index.md) without generating an image.
 
-| Scenario & Input Assets | English Output (9:16) | Chinese Output (9:16) |
+## Reference images
+
+Attach the files and tell the agent what each one is for. The [reference guide](references/reference-assets.md) covers two routes that can be combined in one poster.
+
+- **Products, portraits, scenes and layout references** go to an image tool that accepts reference images. Check the result against the original for likeness, shape and label details.
+- **QR codes and logos that must stay exact** stay out of the generation request. The prompt reserves space and [the overlay script](scripts/composite_overlay.py) places the supplied assets on the rendered image.
+
+The QR codes in the first two examples link to [SummaGraph](https://www.summagraph.com/). Open the full image to scan them.
+
+| Brief and input assets | English · GPT-Image | Chinese · H3 Image |
 |---|:-:|:-:|
-| **1. Product Photo (Img2Img) + Scannable QR Code (Overlay)**<br />Style: `editorial-hero-photo`<br /><br /><img src="examples/ref-cases/assets/coffee_tin.jpg" width="110" alt="Product photo" /> <img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com QR code" /><br /><sub>Channel A preserves the full tin silhouette & label; Channel B reserves a dark footer card and composites the pixel-exact QR code.</sub> | <img src="examples/ref-cases/case1-product-qr-en.jpg" width="200" alt="Product + QR EN" /> | <img src="examples/ref-cases/case1-product-qr-zh.jpg" width="200" alt="Product + QR ZH" /> |
-| **2. Pure Text Base + Strict Brand Logo + Scannable QR Code (Dual Overlay)**<br />Style: `luxury-editorial`<br /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="Brand logo" /><br /><img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com QR code" /><br /><sub>Pure text-only base render (no img2img needed); Channel B composites both the crisp brand logo (top-left) and QR code (bottom-right).</sub> | <img src="examples/ref-cases/case2-logo-qr-pure-en.jpg" width="200" alt="Logo + QR EN" /> | <img src="examples/ref-cases/case2-logo-qr-pure-zh.jpg" width="200" alt="Logo + QR ZH" /> |
-| **3. Portrait Photo (Img2Img) + Strict Brand Logo (Overlay)**<br />Style: `magazine-type-layer`<br /><br /><img src="examples/ref-cases/assets/speaker_portrait.jpg" width="110" alt="Speaker portrait" /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="Brand logo" /><br /><sub>Channel A preserves speaker likeness while interlocking with oversized magazine display type; Channel B composites the organizer logo pixel-exact.</sub> | <img src="examples/ref-cases/case3-portrait-logo-en.jpg" width="200" alt="Portrait + Logo EN" /> | <img src="examples/ref-cases/case3-portrait-logo-zh.jpg" width="200" alt="Portrait + Logo ZH" /> |
-
----
+| **1. Product Photo + Scannable QR Code**<br />`editorial-hero-photo`<br /><br /><img src="examples/ref-cases/assets/coffee_tin.jpg" width="110" alt="Product photo" /> <img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com QR code" /><br /><sub>The product photo guides the render. The script places the QR code in the lower right.</sub> | <img src="examples/ref-cases/case1-product-qr-en.jpg" width="200" alt="Product + QR EN" /> | <img src="examples/ref-cases/case1-product-qr-zh.jpg" width="200" alt="Product + QR ZH" /> |
+| **2. Pure Text Base + Strict Brand Logo + Scannable QR Code**<br />`luxury-editorial`<br /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="Brand logo" /><br /><img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com QR code" /><br /><sub>The model creates the background from text. The script adds the logo at the top left and the QR code at the bottom right.</sub> | <img src="examples/ref-cases/case2-logo-qr-pure-en.jpg" width="200" alt="Logo + QR EN" /> | <img src="examples/ref-cases/case2-logo-qr-pure-zh.jpg" width="200" alt="Logo + QR ZH" /> |
+| **3. Portrait Photo + Strict Brand Logo**<br />`magazine-type-layer`<br /><br /><img src="examples/ref-cases/assets/speaker_portrait.jpg" width="110" alt="Speaker portrait" /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="Brand logo" /><br /><sub>The portrait guides the cover image. The script adds the original logo at the bottom left.</sub> | <img src="examples/ref-cases/case3-portrait-logo-en.jpg" width="200" alt="Portrait + Logo EN" /> | <img src="examples/ref-cases/case3-portrait-logo-zh.jpg" width="200" alt="Portrait + Logo ZH" /> |
 
 ## Requirements
 
-- **The host agent must be able to call at least one image-generation capability.**
-- **Optional (when using reference images — style, subject, QR code, or logo injection)**: Python 3 + `Pillow` (`pip install pillow`).
+- Use an agent that can read skills and inspect images. A connected image tool is required to render a poster. With no renderer, the agent can still save the prompt for use elsewhere.
+- For product, portrait, scene or layout references, choose an image tool that accepts image inputs.
+- For QR codes and original logos, install Python 3.8+ and Pillow with `python3 -m pip install "Pillow>=9.1"`. Optional `opencv-python` enables automatic QR decoding. Verify the destination on the final exported image.
 
----
+## Installation
 
-## Installation & Usage
-
-### Option 1: One-Command Install (Recommended)
-
-Works across **Antigravity**, **Claude Code**, **Codex**, **Cursor**, **OpenCode**, and other Agent Skills-compatible clients:
+Using Node.js and the Skills CLI, run
 
 ```bash
 npx skills add howardz27/poster-generator-skill
 ```
 
-### Option 2: Manual `git clone` by Agent
-
-| Agent | Global Install Path | Project-Scoped Path |
-|---|---|---|
-| **Antigravity** | `~/.gemini/config/skills/poster-generator` (or `~/.agents/skills/poster-generator`) | `.agents/skills/poster-generator` |
-| **Claude Code** | `~/.claude/skills/poster-generator` | `.claude/skills/poster-generator` |
-| **Codex** | `~/.agents/skills/poster-generator` | `.agents/skills/poster-generator` |
-| **Pi / Others** | `~/.agents/skills/poster-generator` (or pass `--skill <path>`) | `.agents/skills/poster-generator` |
-
 <details>
-<summary>Show manual clone commands</summary>
+<summary>Manual installation for Codex, Claude Code, Pi and other agents</summary>
 
-**Antigravity** (built-in image generation works out of the box):
+Clone into a skill directory your agent reads. Choose one destination.
+
+| Client | User directory | Project directory |
+|---|---|---|
+| Codex and compatible clients | `~/.agents/skills/poster-generator` | `.agents/skills/poster-generator` |
+| Claude Code | `~/.claude/skills/poster-generator` | `.claude/skills/poster-generator` |
+| Pi | `~/.pi/agent/skills/poster-generator` | `.pi/skills/poster-generator` |
+| [Antigravity](https://antigravity.google/docs/skills/) | `~/.gemini/config/skills/poster-generator` | `.agents/skills/poster-generator` |
+
 ```bash
-git clone https://github.com/howardz27/poster-generator-skill.git \
-  ~/.gemini/config/skills/poster-generator
+git clone https://github.com/howardz27/poster-generator-skill.git ~/.agents/skills/poster-generator
 ```
 
-**Claude Code** (requires an image-generation skill/MCP tool; restart after install):
-```bash
-git clone https://github.com/howardz27/poster-generator-skill.git \
-  ~/.claude/skills/poster-generator
-```
-
-**Codex / Universal `.agents` directory**:
-```bash
-git clone https://github.com/howardz27/poster-generator-skill.git \
-  ~/.agents/skills/poster-generator
-```
+With Pi you can also load a local checkout explicitly using `pi --skill ./poster-generator-skill`. Start a new session if your agent has not picked up the skill.
 
 </details>
 
-### How to Invoke
+## Usage and options
 
-Just describe your poster in natural language (or trigger explicitly with `/poster-generator` in Claude Code / `$poster-generator` in Codex):
+Describe the job in natural language or invoke `$poster-generator` in Codex or `/poster-generator` in Claude Code. Include any of the following options in your message.
 
-```text
-Make me a 9:16 vertical poster for this event in English (style: luxury-editorial).
-Title: Design Systems Summit 2026
-Dates: June 26–28, 2026 · San Francisco
-...
-```
+| Option | Behavior |
+|---|---|
+| `--style` | Choose a [general](references/style-index.md) or [holiday](references/festivals/index.md) style ID. |
+| `--festival` | Select `christmas`, `new-year`, `spring-festival` or `valentine`. |
+| `--aspect` | Defaults to `3:4`. Also accepts `9:16`, `2:3`, `4:5`, `1:1` and `16:9`. The tool may use its closest available size. |
+| `--lang` | Defaults to the language of your brief. Use `en`, `zh` or another target language. |
+| `--backend` | Name an image tool or model available to your agent. The sample models are optional. |
+| `--ref` | Supply image paths or attach the files directly. |
 
-- **Optional parameters**: specify any **style ID** (30 options above), **aspect ratio** (`9:16`, `3:4`, `2:3`, `4:5`, `1:1`, `4:3`, `3:2`, `16:9`), **language**, **image backend**, or attach **reference images** (`--ref` or file paths in natural language — e.g., product photo + event QR code + brand logo).
-- When unspecified, the skill automatically recommends the best-fitting styles based on your copy density, subject, and tone.
+To save preferences, put an `EXTEND.md` file in `.baoyu-skills/poster-generator/` in the project or your home directory. Project preferences take priority.
 
----
-
-## Output Structure
+## Output
 
 ```text
 poster/{topic-slug}/
-├── source-{slug}.md         # original input brief
-├── prompts/poster.md        # final assembled raw image-generation prompt
-├── poster_raw.png           # base render before QR/logo overlay (Channel B only)
-└── poster.png               # final rendered poster
+├── source-{slug}.md       # Original brief
+├── prompts/poster.md      # Image prompt
+├── poster_raw.png         # Base image for QR or logo overlays only
+└── poster.png             # Finished poster
 ```
 
-Full workflow rules live in [`SKILL.md`](SKILL.md), [`references/`](references/) (`style-index.md`, `art-direction.md`, `prompt-recipe.md`, `reference-assets.md`, and 30 `styles/*.md` cards), and [`scripts/composite_overlay.py`](scripts/composite_overlay.py).
+When a render is retried, keep both versions and their prompts for comparison.
 
----
+## More from SummaGraph
 
-## Built by SummaGraph · Related Visual AI Tools
-
-This open-source skill powers the online Poster Generator inside **[SummaGraph](https://www.summagraph.com/)** — an AI visual workspace for posters and structured infographics:
-
-- **[Online AI Poster Generator](https://www.summagraph.com/poster)** — Run all 30 visual grammar styles directly in the browser with no CLI setup.
-- **[Editable AI Infographic Studio](https://www.summagraph.com/editable-ai-infographic-generator)** — Turn articles and reports into layered HTML/CSS infographics with native PNG, PDF & SVG export ([try the no-login live SVG sandbox](https://www.summagraph.com/editable-ai-infographic-generator#try-editor)).
-- **[8 Best AI Infographic Generators (Same-Article Benchmark)](https://www.summagraph.com/best-ai-infographic-generators)** — Side-by-side raw outputs testing 8 leading tools on the exact same 940-word article.
-- **[SummaGraph Agent Skills & API](https://www.summagraph.com/agents)** — Connect Claude Code, Codex, and Antigravity to SummaGraph's visual generation endpoints.
-
----
+[Online poster generator](https://www.summagraph.com/poster) · [Editable infographic studio](https://www.summagraph.com/editable-ai-infographic-generator) · [Infographic tool comparison](https://www.summagraph.com/best-ai-infographic-generators) · [Agent skills and API](https://www.summagraph.com/agents)
 
 ## Contributing
 
-Contributions are welcome: new de-themed visual grammar cards, prompt refinements, or benchmark cases.
-
-1. Fork the repository, create a feature branch, and open a PR against `main`.
-2. New styles must follow the 3-section grammar card structure under `references/styles/<id>.md` (**Locked Genes + Theme Variables + Trigger Anchors**) and be registered in `references/style-index.md`.
-3. Keep reference files pure markdown and rendering-backend-agnostic.
-
----
+Open a pull request against `main`. For a general style, add `references/styles/<id>.md` with locked genes, theme variables and trigger anchors. Register the ID in the [style index](references/style-index.md). For a holiday style, update its pack and the [holiday index](references/festivals/index.md). Keep the rules in Markdown, independent of any specific image model. Include a test brief and update the two galleries if their contents change.
 
 ## License
 

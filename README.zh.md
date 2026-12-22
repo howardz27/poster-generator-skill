@@ -1,175 +1,164 @@
 # 设计师级海报 Skill
 
-[English](README.md) · **中文**
+[English](README.md) · **中文** · [在线使用](https://www.summagraph.com/poster) · [安装](#安装)
 
-- **在线使用**：[https://www.summagraph.com/poster](https://www.summagraph.com/poster)
+把活动通知、产品文案或几句想法交给 Agent，就能制作海报。`poster-generator` 提供 **30 种通用风格**和 **40 种节日风格**，调用 Agent 已接入的生图工具，并保存原始需求、提示词和成图，方便后续修改。
 
-一个海报生成 **Agent Skill**，基于「设计基因与变量分离」视觉语法架构，把任意形式的文本转化为生产级、设计师水准的海报。
+![MiniMax H3 Image 生成的 30 张中文通用风格海报](examples/poster-grid-zh.jpg)
 
-![30 种海报风格](examples/poster-grid-zh.jpg)
+## 快速上手
 
-输入文本可以是整理好的结构化信息，也可以是随手写的一段活动通知或产品文案——Skill 会自动提炼信息层级、匹配 **30 张去题材化视觉语法卡**之一、为当前主题现场重新设计视觉变量（设计装置、主题色盘、构图骨架、装饰克制）、组装高精度生图 Prompt，并调用宿主 Agent 已具备的生图工具完成渲染与视觉自检。
+安装后，直接向 Agent 描述需求，把需要印在海报上的文字写清楚。
 
----
+```text
+做一张 9:16 的中文新品发布海报，使用 glassmorphism-ui 风格。
+主标题「LUMEN 2.0」
+副标题「让界面如光般轻盈」
+功能「实时光学折射 / 跨端组件同步 / 零代码动效时间轴」
+底部「6月10日全球开放公测 · lumenofficial.dev」
+```
 
-## 特性
+不指定风格时，Agent 会根据主体、文案量、情绪和画幅推荐 3–4 种方案。也可以直接说「帮我自动选择」。如果风格和生图工具都需要选择，Agent 会合并询问一次。
 
-- **30 种去题材化视觉语法风格** —— 每种风格都经过人工精调
-- **支持参考图风格注入、主体图/二维码/LOGO注入** —— 当用户提供商品图、人物图、风格参考图时自动走图生图通道，提供二维码/严格 Logo 时自动走「预留贴位 + 内置 `scripts/composite_overlay.py` 像素级后贴合」通道。
-- **生图模型无关** —— 不绑定单一模型，在等主流生图后端上均能稳定发挥高水准，当前已在 **GPT-Image**、**MiniMax H3**、**Seedream 5.0 Flash / 5.5**上完成测试——[点击查看四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)
-- **比例支持** —— `9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`4:3`、`3:2`、`16:9`。
-- **完整可复盘链路** —— 自动保留 `source-*.md -> prompts/poster.md -> poster.png`（启用二维码/Logo 贴合时同时保留底图 `poster_raw.png`），方便复盘与微调。
+## 设计思路与工作流程
 
----
+![从提取文案、选择风格、设计画面、编写提示词到生图和视觉检查的六步流程](examples/architecture-zh.png)
 
-## 方案思路与流程图
+- **风格与构图**。[风格卡](references/style-index.md)规定材质、字形和明暗关系。每次根据主题决定画面创意、配色、构图和装饰。例如，柔光毛玻璃风要求面板保持正视，让光带在玻璃背后弯曲和折射。
+- **文案与排版**。Agent 把设计要求和需要上图的文字分开，为每段文案安排位置和字号。制作英文海报时，提示词可以用中文描述画面，上图文字保留英文原文。
+- **缩略图和原图检查**。把同一张成图缩小看主体和标题，放大核对文案、材质和参考图。缩略图检查不会额外生图。发现需要重新生成的问题时，默认修改提示词后再生成一次。若只是二维码或 Logo 的位置有误，重新贴合即可。
 
-![Poster Generator Skill 架构与流程图](examples/architecture-zh.png)
+[工作流规范](SKILL.md) · [设计规则](references/art-direction.md) · [提示词结构](references/prompt-recipe.md) · [可编辑流程图](examples/architecture-zh.drawio)
 
+<a id="general-styles"></a>
 
+## 通用风格（30 种）
 
-
-
----
-
-## 风格列表（共 30 种）
+以下 30 张中文示例由 Pi Agent 和 DeepSeek V4.1 Flash 编写提示词，使用 **MiniMax H3 Image** 按 9:16 竖幅生成。[英文示例](README.md#general-styles)使用 **GPT-Image**。点击风格 ID 可查看对应设计规则。
 
 |  |  |  |  |  |
 |:-:|:-:|:-:|:-:|:-:|
 | <img src="examples/zh/kinetic-action-type.jpg" width="160" alt="kinetic-action-type" /> | <img src="examples/zh/inflatable-transparent-pop.jpg" width="160" alt="inflatable-transparent-pop" /> | <img src="examples/zh/watercolor-field-notes.jpg" width="160" alt="watercolor-field-notes" /> | <img src="examples/zh/japanese-ma-minimal.jpg" width="160" alt="japanese-ma-minimal" /> | <img src="examples/zh/luxury-editorial.jpg" width="160" alt="luxury-editorial" /> |
-| 动感巨字景深摄影风<br />`kinetic-action-type` | 透明充气波普展风<br />`inflatable-transparent-pop` | 水彩博物手记风<br />`watercolor-field-notes` | 日式留白禅意风<br />`japanese-ma-minimal` | 高奢思辨杂志风<br />`luxury-editorial` |
+| 动感巨字景深摄影风<br />[`kinetic-action-type`](references/styles/kinetic-action-type.md) | 透明充气波普展风<br />[`inflatable-transparent-pop`](references/styles/inflatable-transparent-pop.md) | 水彩博物手记风<br />[`watercolor-field-notes`](references/styles/watercolor-field-notes.md) | 日式留白禅意风<br />[`japanese-ma-minimal`](references/styles/japanese-ma-minimal.md) | 高奢思辨杂志风<br />[`luxury-editorial`](references/styles/luxury-editorial.md) |
 | <img src="examples/zh/glassmorphism-ui.jpg" width="160" alt="glassmorphism-ui" /> | <img src="examples/zh/retro-futurism.jpg" width="160" alt="retro-futurism" /> | <img src="examples/zh/risograph-zine.jpg" width="160" alt="risograph-zine" /> | <img src="examples/zh/graphic-brutalism.jpg" width="160" alt="graphic-brutalism" /> | <img src="examples/zh/torn-horizon-travel.jpg" width="160" alt="torn-horizon-travel" /> |
-| 柔光毛玻璃界面风<br />`glassmorphism-ui` | 复古未来主义风<br />`retro-futurism` | 孔版油墨志风<br />`risograph-zine` | 粗野平面拼贴风<br />`graphic-brutalism` | 撕纸地平线画报风<br />`torn-horizon-travel` |
+| 柔光毛玻璃界面风<br />[`glassmorphism-ui`](references/styles/glassmorphism-ui.md) | 复古未来主义风<br />[`retro-futurism`](references/styles/retro-futurism.md) | 孔版油墨志风<br />[`risograph-zine`](references/styles/risograph-zine.md) | 粗野平面拼贴风<br />[`graphic-brutalism`](references/styles/graphic-brutalism.md) | 撕纸地平线画报风<br />[`torn-horizon-travel`](references/styles/torn-horizon-travel.md) |
 | <img src="examples/zh/masked-letter-window.jpg" width="160" alt="masked-letter-window" /> | <img src="examples/zh/envelope-card-suite.jpg" width="160" alt="envelope-card-suite" /> | <img src="examples/zh/cutout-layer-reveal.jpg" width="160" alt="cutout-layer-reveal" /> | <img src="examples/zh/botanical-stamp-pun.jpg" width="160" alt="botanical-stamp-pun" /> | <img src="examples/zh/object-map-route.jpg" width="160" alt="object-map-route" /> |
-| 镂空字窗叙事风<br />`masked-letter-window` | 信封框景邀请函风<br />`envelope-card-suite` | 切纸翻层揭秘风<br />`cutout-layer-reveal` | 印章拼形极简风<br />`botanical-stamp-pun` | 物面画布叙事风<br />`object-map-route` |
+| 镂空字窗叙事风<br />[`masked-letter-window`](references/styles/masked-letter-window.md) | 信封框景邀请函风<br />[`envelope-card-suite`](references/styles/envelope-card-suite.md) | 切纸翻层揭秘风<br />[`cutout-layer-reveal`](references/styles/cutout-layer-reveal.md) | 印章拼形极简风<br />[`botanical-stamp-pun`](references/styles/botanical-stamp-pun.md) | 物面画布叙事风<br />[`object-map-route`](references/styles/object-map-route.md) |
 | <img src="examples/zh/liquid-mineral-tech.jpg" width="160" alt="liquid-mineral-tech" /> | <img src="examples/zh/surreal-macro-scale.jpg" width="160" alt="surreal-macro-scale" /> | <img src="examples/zh/cinematic-contrast.jpg" width="160" alt="cinematic-contrast" /> | <img src="examples/zh/gouache-storybook.jpg" width="160" alt="gouache-storybook" /> | <img src="examples/zh/tactile-clay-diorama.jpg" width="160" alt="tactile-clay-diorama" /> |
-| 暗调光影流体科技风<br />`liquid-mineral-tech` | 超现实微距尺度隐喻风<br />`surreal-macro-scale` | 电影双情绪叙事风<br />`cinematic-contrast` | 明亮水粉绘本风<br />`gouache-storybook` | 黏土微缩立体书风<br />`tactile-clay-diorama` |
+| 暗调光影流体科技风<br />[`liquid-mineral-tech`](references/styles/liquid-mineral-tech.md) | 超现实微距尺度隐喻风<br />[`surreal-macro-scale`](references/styles/surreal-macro-scale.md) | 电影双情绪叙事风<br />[`cinematic-contrast`](references/styles/cinematic-contrast.md) | 明亮水粉绘本风<br />[`gouache-storybook`](references/styles/gouache-storybook.md) | 黏土微缩立体书风<br />[`tactile-clay-diorama`](references/styles/tactile-clay-diorama.md) |
 | <img src="examples/zh/narrative-scroll-paint.jpg" width="160" alt="narrative-scroll-paint" /> | <img src="examples/zh/ink-wash-editorial.jpg" width="160" alt="ink-wash-editorial" /> | <img src="examples/zh/magazine-type-layer.jpg" width="160" alt="magazine-type-layer" /> | <img src="examples/zh/quiet-window-luxury.jpg" width="160" alt="quiet-window-luxury" /> | <img src="examples/zh/editorial-hero-photo.jpg" width="160" alt="editorial-hero-photo" /> |
-| 留白描金长卷画报风<br />`narrative-scroll-paint` | 东方水墨留白风<br />`ink-wash-editorial` | 杂志巨字穿插摄影风<br />`magazine-type-layer` | 自然光留白高级风<br />`quiet-window-luxury` | 编辑型大主体商业摄影风<br />`editorial-hero-photo` |
+| 留白描金长卷画报风<br />[`narrative-scroll-paint`](references/styles/narrative-scroll-paint.md) | 东方水墨留白风<br />[`ink-wash-editorial`](references/styles/ink-wash-editorial.md) | 杂志巨字穿插摄影风<br />[`magazine-type-layer`](references/styles/magazine-type-layer.md) | 自然光留白高级风<br />[`quiet-window-luxury`](references/styles/quiet-window-luxury.md) | 编辑型大主体商业摄影风<br />[`editorial-hero-photo`](references/styles/editorial-hero-photo.md) |
 | <img src="examples/zh/retro-kraft-collage.jpg" width="160" alt="retro-kraft-collage" /> | <img src="examples/zh/pop-burst-commercial.jpg" width="160" alt="pop-burst-commercial" /> | <img src="examples/zh/screenprint-silhouette.jpg" width="160" alt="screenprint-silhouette" /> | <img src="examples/zh/doodle-sticker-board.jpg" width="160" alt="doodle-sticker-board" /> | <img src="examples/zh/dark-brush-impact.jpg" width="160" alt="dark-brush-impact" /> |
-| 复古纸张拼贴风<br />`retro-kraft-collage` | 高饱和波普爆炸风<br />`pop-burst-commercial` | 丝网版画剪影隐喻风<br />`screenprint-silhouette` | 手绘涂鸦贴纸风<br />`doodle-sticker-board` | 暗调笔刷冲击风<br />`dark-brush-impact` |
+| 复古纸张拼贴风<br />[`retro-kraft-collage`](references/styles/retro-kraft-collage.md) | 高饱和波普爆炸风<br />[`pop-burst-commercial`](references/styles/pop-burst-commercial.md) | 丝网版画剪影隐喻风<br />[`screenprint-silhouette`](references/styles/screenprint-silhouette.md) | 手绘涂鸦贴纸风<br />[`doodle-sticker-board`](references/styles/doodle-sticker-board.md) | 暗调笔刷冲击风<br />[`dark-brush-impact`](references/styles/dark-brush-impact.md) |
 
-> 示例中的品牌、活动与展览名称均为虚构，仅作为 Skill 输出示意。
+示例文案仅用于展示效果。正式发布前请核对名称、日期、价格和小字。早期 H3 Image、GPT-Image、Seedream 5.0 Flash 和 Seedream 5.5 的测试结果见[历史四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)。
 
----
+## 节日海报（40 种）
+
+![圣诞市集、跨年音乐会、春节灯会和情人节露天放映的四张中文海报](examples/festival-sampler.jpg)
+
+每个节日各有 10 种风格。上图及下表中的中文样张均由 MiniMax H3 Image 生成。
+
+| 节日 | 风格说明 | 含风格 ID 的 10 张中文样例 |
+|---|---|---|
+| 圣诞 | [`christmas`](references/festivals/christmas.md) | [查看样张](examples/festivals/christmas.jpg) |
+| 元旦与跨年 | [`new-year`](references/festivals/new-year.md) | [查看样张](examples/festivals/new-year.jpg) |
+| 春节 | [`spring-festival`](references/festivals/spring-festival.md) | [查看样张](examples/festivals/spring-festival.jpg) |
+| 情人节 | [`valentine`](references/festivals/valentine.md) | [查看样张](examples/festivals/valentine.jpg) |
+
+```text
+做一张圣诞市集海报，自动选风格。文案为「松林冬日圣诞市集」「手作礼物、肉桂卷与热红酒」「免费入场」。
+--festival new-year --style ny-firework-city --aspect 9:16 新年交响音乐会
+--festival spring-festival --style cny-scroll-lantern 岁朝千灯夜
+--style val-cinema-still 今夜别急着告别 · 情人节露天放映
+```
+
+指定风格 ID 时优先采用该风格。未指定时，年夜饭、除夕归入春节，元旦、跨年倒计时归入公历新年。仅出现日期、音乐节或其他节日时使用通用库。也可以只让 Agent 列出[节日风格目录](references/festivals/index.md)，无需生图。
 
 ## 参考图支持
 
-当你在自然语言中附上自己的图片时，Skill 会结合文案意图自动分类并按 [`references/reference-assets.md`](references/reference-assets.md) 分流处理：
+附上图片并说明各自的用途。Agent 根据[参考图处理规则](references/reference-assets.md)分两种方式处理，同一张海报可以同时使用两种方式。
 
-- **通道 A — 图生图（`product` 商品图 / `portrait` 人物照 / `scene` 实景 / `style_layout` 风格构图参考）**：传给支持参考图的生图后端，在融入所选视觉语法风格的同时，保持商品完整轮廓（遵循出血边界规则，90%–100% 完整入画）或人物相貌一致性。
-- **通道 B — 留位 + 像素级精确贴合（`qr_code` 二维码 / `strict_logo` 严格品牌 Logo）**：**绝不传给生图模型**。生图阶段仅在提示词中预留与画面融合的干净贴位，渲染底图 `poster_raw.png` 后由内置脚本 [`scripts/composite_overlay.py`](scripts/composite_overlay.py) 像素级贴合，确保静默区完整、Logo 不变形、二维码可直接扫通。
+- **商品图、人物照、实景图和构图参考**交给支持参考图的生图工具。出图后需对照原图检查人物相貌、商品轮廓和标签细节。
+- **二维码和需要原样保留的 Logo** 不传给生图模型。生图时预留位置，再用[内置脚本](scripts/composite_overlay.py)把原始素材贴到底图上。
 
-### 三组参考图端到端示例
+前两组示例中的二维码指向 [SummaGraph](https://www.summagraph.com/)，可打开大图扫码。
 
-| 场景与输入素材 | 中文成品（9:16） | English 成品（9:16） |
+| 场景与输入素材 | 中文 · H3 Image | 英文 · GPT-Image |
 |---|:-:|:-:|
-| **1. 商品实拍图（图生图）+ 真实二维码（精确贴合）**<br />风格：`editorial-hero-photo`<br /><br /><img src="examples/ref-cases/assets/coffee_tin.jpg" width="110" alt="商品实拍图" /> <img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com 二维码" /><br /><sub>通道 A 完整保留商品罐身造型与字样，通道 B 在底部深色栏预留贴位并像素级贴合可扫二维码。</sub> | <img src="examples/ref-cases/case1-product-qr-zh.jpg" width="200" alt="商品图+二维码 中文" /> | <img src="examples/ref-cases/case1-product-qr-en.jpg" width="200" alt="商品图+二维码 英文" /> |
-| **2. 纯文本底图 + 严格品牌 Logo + 真实二维码（双通道 B 贴合）**<br />风格：`luxury-editorial`<br /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="品牌 Logo" /><br /><img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com 二维码" /><br /><sub>无需图生图，纯文本渲染高奢思辨杂志底图，通道 B 分别在左上角与右下角像素级贴合原版 Logo 与二维码。</sub> | <img src="examples/ref-cases/case2-logo-qr-pure-zh.jpg" width="200" alt="Logo+二维码 中文" /> | <img src="examples/ref-cases/case2-logo-qr-pure-en.jpg" width="200" alt="Logo+二维码 英文" /> |
-| **3. 人物肖像照（图生图）+ 严格品牌 Logo（精确贴合）**<br />风格：`magazine-type-layer`<br /><br /><img src="examples/ref-cases/assets/speaker_portrait.jpg" width="110" alt="主讲人肖像" /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="品牌 Logo" /><br /><sub>通道 A 保留人物相貌并与杂志巨字自然穿插，通道 B 在底部高对比区域像素级贴合主办方原版 Logo。</sub> | <img src="examples/ref-cases/case3-portrait-logo-zh.jpg" width="200" alt="人物肖像+Logo 中文" /> | <img src="examples/ref-cases/case3-portrait-logo-en.jpg" width="200" alt="人物肖像+Logo 英文" /> |
-
----
+| **1. 商品图（图生图）+ 真实二维码**<br />`editorial-hero-photo`<br /><br /><img src="examples/ref-cases/assets/coffee_tin.jpg" width="110" alt="商品图" /> <img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com 二维码" /><br /><sub>商品图用于生成罐身，二维码在出图后贴入右下角。</sub> | <img src="examples/ref-cases/case1-product-qr-zh.jpg" width="200" alt="商品图+二维码 中文" /> | <img src="examples/ref-cases/case1-product-qr-en.jpg" width="200" alt="商品图+二维码 英文" /> |
+| **2. 纯文本底图 + 严格品牌 Logo + 真实二维码**<br />`luxury-editorial`<br /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="品牌 Logo" /><br /><img src="examples/ref-cases/assets/qr-summagraph.png" width="110" alt="summagraph.com 二维码" /><br /><sub>底图由文字生成，左上角贴入原版 Logo，右下角贴入二维码。</sub> | <img src="examples/ref-cases/case2-logo-qr-pure-zh.jpg" width="200" alt="Logo+二维码 中文" /> | <img src="examples/ref-cases/case2-logo-qr-pure-en.jpg" width="200" alt="Logo+二维码 英文" /> |
+| **3. 人物肖像照（图生图）+ 严格品牌 Logo**<br />`magazine-type-layer`<br /><br /><img src="examples/ref-cases/assets/speaker_portrait.jpg" width="110" alt="主讲人肖像" /><br /><img src="examples/ref-cases/assets/logo_atelier_dark.png" width="140" alt="品牌 Logo" /><br /><sub>用讲者照片生成主视觉，再将原版 Logo 贴到左下角。</sub> | <img src="examples/ref-cases/case3-portrait-logo-zh.jpg" width="200" alt="人物肖像+Logo 中文" /> | <img src="examples/ref-cases/case3-portrait-logo-en.jpg" width="200" alt="人物肖像+Logo 英文" /> |
 
 ## 环境要求
 
-- **宿主 Agent 必须能调用至少一种图像生成能力**。
-- **可选（需要输入参考图（参考图风格注入、主体图/二维码/LOGO注入）时需要）**：Python 3 + `Pillow`（`pip install pillow`）
+- Agent 需能读取 Skill 和查看图片。生成海报需接入至少一种生图工具。没有生图工具时，仍可保存提示词供外部使用。
+- 使用商品、人物、实景或构图参考时，需选择支持图片输入的生图工具。
+- 贴合二维码或原版 Logo 需要 Python 3.8 及以上版本和 Pillow，可运行 `python3 -m pip install "Pillow>=9.1"`。可选装 `opencv-python` 自动识别二维码。发布前请用最终导出图核验扫码结果。
 
----
+## 安装
 
-## 安装与使用
-
-### 方式一：一行命令安装（推荐）
-
-自动适配 **Antigravity**、**Claude Code**、**Codex**、**Cursor**、**OpenCode** 等主流 Agent 客户端：
+已安装 Node.js 时，可通过 Skills CLI 安装。
 
 ```bash
 npx skills add howardz27/poster-generator-skill
 ```
 
-### 方式二：按客户端手动 `git clone`
+<details>
+<summary>展开查看 Codex、Claude Code、Pi 等客户端的手动安装方法</summary>
+
+将仓库克隆到客户端读取的技能目录。全局或项目级安装任选一种即可。
 
 | 客户端 | 全局安装路径 | 项目级路径 |
 |---|---|---|
-| **Antigravity** | `~/.gemini/config/skills/poster-generator`（或 `~/.agents/skills/poster-generator`） | `.agents/skills/poster-generator` |
-| **Claude Code** | `~/.claude/skills/poster-generator` | `.claude/skills/poster-generator` |
-| **Codex** | `~/.agents/skills/poster-generator` | `.agents/skills/poster-generator` |
-| **Pi / 其他 Agent** | `~/.agents/skills/poster-generator`（或传 `--skill <路径>`） | `.agents/skills/poster-generator` |
+| Codex 及兼容客户端 | `~/.agents/skills/poster-generator` | `.agents/skills/poster-generator` |
+| Claude Code | `~/.claude/skills/poster-generator` | `.claude/skills/poster-generator` |
+| Pi | `~/.pi/agent/skills/poster-generator` | `.pi/skills/poster-generator` |
+| [Antigravity](https://antigravity.google/docs/skills/) | `~/.gemini/config/skills/poster-generator` | `.agents/skills/poster-generator` |
 
-<details>
-<summary>展开手动安装命令</summary>
-
-**Antigravity**（内置生图能力，安装即用）：
 ```bash
-git clone https://github.com/howardz27/poster-generator-skill.git \
-  ~/.gemini/config/skills/poster-generator
+git clone https://github.com/howardz27/poster-generator-skill.git ~/.agents/skills/poster-generator
 ```
 
-**Claude Code**（需已接入生图 Skill 或 MCP 工具，安装后重启发现）：
-```bash
-git clone https://github.com/howardz27/poster-generator-skill.git \
-  ~/.claude/skills/poster-generator
-```
-
-**Codex / 通用 `.agents` 目录**：
-```bash
-git clone https://github.com/howardz27/poster-generator-skill.git \
-  ~/.agents/skills/poster-generator
-```
+Pi 也可以用 `pi --skill ./poster-generator-skill` 指定本地仓库目录。如果客户端没有发现新技能，可重新开启会话。
 
 </details>
 
-### 调用示例
+## 调用与参数
 
-直接用自然语言描述海报需求即可（在 Claude Code 中可用 `/poster-generator`，在 Codex 中可用 `$poster-generator` 显式触发）：
+直接描述需求即可。也可在 Codex 中使用 `$poster-generator`，在 Claude Code 中使用 `/poster-generator`。下列可选参数写在发给 Agent 的消息里。
 
-```text
-帮我做一张这个活动的 9:16 竖版中文海报（风格可选，例如 luxury-editorial）
-主题：2026 设计系统大会
-时间：2026年6月26日–6月28日 · 上海
-...
-```
+| 参数 | 用法 |
+|---|---|
+| `--style` | 指定[通用风格](references/style-index.md)或[节日风格](references/festivals/index.md)的 ID。 |
+| `--festival` | 可选 `christmas`、`new-year`、`spring-festival`、`valentine`。 |
+| `--aspect` | 默认 `3:4`，也可用 `9:16`、`2:3`、`4:5`、`1:1`、`16:9`。实际输出取生图工具支持的相近尺寸。 |
+| `--lang` | 默认跟随输入语言，可指定 `zh`、`en` 等目标语言。 |
+| `--backend` | 指定 Agent 已接入的生图工具或模型。示例所用模型均为可选项。 |
+| `--ref` | 传入图片路径，也可直接附图。 |
 
-- 可在自然语言中直接指定**风格 ID**（见上文 30 种）、**画幅比例**（`9:16`、`3:4`、`2:3`、`4:5`、`1:1`、`4:3`、`3:2`、`16:9`）、**语言**、**生图后端**，或直接附上**参考图路径**（如商品实拍图、人物照、活动二维码、品牌 Logo，Skill 会自动识别用途并分流处理）。
-- 不指定风格时，Skill 会根据文案密度、主体题材与情绪基调自动推荐最匹配的风格方案。
+可在项目目录或用户主目录下的 `.baoyu-skills/poster-generator/EXTEND.md` 中保存偏好，项目设置优先。
 
----
-
-## 产物结构
+## 输出文件
 
 ```text
 poster/{topic-slug}/
-├── source-{slug}.md         # 原始输入
-├── prompts/poster.md        # 最终组装的纯净生图 Prompt
-├── poster_raw.png           # 贴合二维码/Logo 前的底图（仅通道 B 生成）
-└── poster.png               # 渲染出的最终海报
+├── source-{slug}.md       # 原始需求
+├── prompts/poster.md      # 生图提示词
+├── poster_raw.png         # 仅在贴合二维码或原版 Logo 时保留底图
+└── poster.png             # 最终海报
 ```
 
-完整工作流规范见 [`SKILL.md`](SKILL.md)、[`references/`](references/)（`style-index.md`、`art-direction.md`、`prompt-recipe.md`、`reference-assets.md` 与 30 张 `styles/*.md`）以及 [`scripts/composite_overlay.py`](scripts/composite_overlay.py)。
+若触发重新生成，保留两版图片及对应提示词，方便比较。
 
----
+## SummaGraph 相关工具
 
-## 由 SummaGraph 开源 · 相关视觉 AI 工具
-
-本开源 Skill 同样驱动 **[SummaGraph](https://www.summagraph.com/)** 线上海报引擎——一个专注海报与结构化信息图的双引擎视觉工作台：
-
-- **[在线 AI 海报生成器](https://www.summagraph.com/poster)** — 无需配置命令行，直接在浏览器使用全部 30 种视觉语法风格。
-- **[可编辑 AI 信息图工作室](https://www.summagraph.com/zh/editable-ai-infographic-generator)** — 把文章和报告转为可逐层改字、支持原生 PNG / PDF / SVG 导出的信息图（[免登录在线 SVG 试改沙盒](https://www.summagraph.com/zh/editable-ai-infographic-generator#try-editor)）。
-- **[8 款 AI 信息图工具同文案实测报告](https://www.summagraph.com/best-ai-infographic-generators)** — 用同一篇 940 词财经长文盲测 8 款主流工具的零修图原始产出。
-- **[SummaGraph Agent Skills 与 API 文档](https://www.summagraph.com/zh/agents)** — 将 Claude Code、Codex 与 Antigravity 接入 SummaGraph 视觉生成能力。
-
----
+[在线海报生成器](https://www.summagraph.com/poster) · [可编辑信息图工作室](https://www.summagraph.com/zh/editable-ai-infographic-generator) · [信息图工具对比](https://www.summagraph.com/best-ai-infographic-generators) · [Agent Skills 与 API](https://www.summagraph.com/zh/agents)
 
 ## 贡献
 
-欢迎贡献新的去题材化视觉语法卡、Prompt 优化或评测案例：
+欢迎向 `main` 提交 PR。新增通用风格时，在 `references/styles/<id>.md` 中写明锁定基因、开放变量和触发锚词，并登记到[风格索引](references/style-index.md)。新增节日风格时，同步更新对应节日文件和[节日索引](references/festivals/index.md)。请使用 Markdown 编写规则，保持对不同生图模型的兼容性，附上测试文案，并按需更新中英文示例。
 
-1. Fork 仓库，创建 feature 分支并向 `main` 提交 PR。
-2. 新增风格请遵循 `references/styles/<id>.md` 的三段式语法卡结构（**锁定基因 + 开放变量 + 触发锚词**），并同步登记到 `references/style-index.md`。
-3. 所有规范文件保持纯 Markdown、不绑定具体生图后端。
-
----
-
-## License
+## 许可证
 
 [MIT](LICENSE)

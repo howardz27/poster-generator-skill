@@ -1,6 +1,6 @@
 # Pure Text-Only Prompt Recipe
 
-This prompt structure is model-agnostic and empirically verified across modern native-typography image backends (e.g., GPT-Image, MiniMax H3, Seedream) for high aesthetic craft and near-100% Chinese/English text accuracy.
+Use the same four parts across native-typography backends. Check the actual render for spelling and layout.
 
 ---
 
@@ -15,10 +15,11 @@ Immediately lock the medium before describing any objects:
 ```
 
 ### Part 2: Style Genes + Theme Variables Scene Block (1 cohesive paragraph)
-Write concrete positive visual descriptions—**no percentage coordinates, no "keep 40% completely empty blank area"**:
-1. **【风格基因】**: State the card's tactile medium, lighting, ink/paper craft, and font skeleton.
-2. **【本次主题变量】**: State this poster's specific **theme palette** (explicitly excluding cliché colors if needed), **composition skeleton**, **subject + concrete action verb + bleed/crop** (e.g., `从右下向左上方大角度蹬踏冲入`, `左右下三边出血`), **type-subject interlock** (e.g., `部分水珠飞跃在左侧白色大字笔画前方`), and **purposeful 2nd-layer craft details** (wordless ticks, halftone shadows, creases, steam).
-3. **【触发锚词与画幅】**: Weave the card's de-themed trigger anchors naturally into the scene description (positive visual language first; only add concise material guardrails like `无折痕`/`无褶皱` when the card requires them), followed by orientation & aspect (`竖版9:16。` / `竖版3:4。` / `横版16:9。`).
+**General Mode** — 用一段约 200–350 个汉字写选定的画面，按需为参考图保真或复杂文案扩展。先写主体的具体动作、尺度和画面中最大的形，再写标题与它的空间关系、主色的明暗分布和一处能近看的材料细节。最后注明画幅。把风格锚词融进去一次。省去方案名、候选项、百分比坐标和审美形容词串。不要把卡片里的示例物件、示例色或不相干的装饰直接带进新主题。
+
+**通用风格文案**。只在第 3 部分逐项引用实际文案一次，主题说明、元素名称、排版指令不入引号。保留标点、数字、空格、大小写和指定分组。换行描述用位置和语义，避免再抄标题。描述主标的笔形、字距和落点，给长信息指定换行位置和对齐边，确保中小字与底色有足够明暗差。仅使用用户提供的编号、标签与落款。中英混排时指定主次。
+
+**Festival Mode** — Keep the opening and scene in Chinese even for English copy. Aim for 200–350 Chinese characters of visual direction, including one concrete interaction, the type placement and a local material detail. Skip planning labels, lists of alternatives, references to other posters and repeated anchor blocks. Quote copy only in Part 3, once per item. For a title containing a year, refer to the year by role outside the quote, e.g. `左上两行象牙白宋体大字，年份放大：“迎接 2027 第一缕光”`. Do the same for line breaks. Never quote both the fragments and the full headline.
 
 ### Part 3: Verbatim Copy Map (One line per text group)
 List every text element inside `“双引号”` with **exact position + typography + color + scale**:
@@ -65,9 +66,10 @@ List every text element inside `“双引号”` with **exact position + typogra
 
 ## 英文 / 拉丁语海报：中文画面引擎 + 西文字体映射规范（When `--lang en`）
 
-制作纯英文（或拉丁字母）海报时，**不要整篇改写成松散英文长段落**——直接沿用上方**完全一致的中文四段式结构**描述媒介、光影、创意装置、构图张力与触发锚词（篇幅保持凝练，约 700–1,100 汉字），仅把双引号内的全部可见文案锁死为英文原文，并在描写字体与版式时严格应用以下**西文字体映射规则**（绝不把汉字专属字体基因生硬照搬给英文）：
+制作纯英文（或拉丁字母）海报时，**不要整篇改写成松散英文长段落**——直接沿用上方**完全一致的中文四段式结构**描述媒介、光影、创意装置、构图张力与触发锚词（篇幅保持凝练，画面段沿用对应模式的长度），仅把双引号内的全部可见文案锁死为英文原文，并在描写字体与版式时严格应用以下**西文字体映射规则**（绝不把汉字专属字体基因生硬照搬给英文）：
 
 ### 1. 西文字体与排版自动映射表
+以下字形仅指设计气质。保留原文大小写，行数按完整词组、画幅和卡片关系调整，勿强制全大写或增加署名。
 - **东方书法 / 毛笔行草类**（如 `ink-wash-editorial`、`narrative-scroll-paint`、`japanese-ma-minimal`）：
   - **严禁画毛笔英文、狂草英文或把单个英文字母竖排成一串**！
   - 统一映射为：**雕塑感高对比现代西文衬线大字（Didone / Bodoni / Trajan 气质，粗竖细横、锐利优雅）**，按 2–3 行居中或偏心优雅横排在开阔留白区，副标与信息配 **宽字距疏排大写小字（wide-tracked small-caps）**。
@@ -75,13 +77,22 @@ List every text element inside `“双引号”` with **exact position + typogra
   - **严禁将英文字母硬竖排**！改为 **清雅经典西文编辑衬线体（Garamond / Didone 气质）**，以 2–3 行错落横排或安静的留白区块承载，保证西文自然阅读节奏。
 - **商业冲击 / 工业粗野 / 动感巨字 / 透明充气类**（如 `dark-brush-impact`、`graphic-brutalism`、`kinetic-action-type`、`inflatable-transparent-pop`）：
   - 显式指定地道西文大字骨架：**超粗压缩无衬线大写（Druk / Helvetica Black / Impact 气质，字距极紧、行距极密 ~0.85）**；
-  - **多词英文主标题强制拆成 2–3 行顶天立地撑满全宽**（绝不缩成扁小单行）。
+  - **较长英文主标题可拆成 2–3 行顶天立地撑满全宽**（绝不缩成扁小单行）。
 - **切纸翻层 / 镂空字窗类**（如 `cutout-layer-reveal`、`masked-letter-window`）：
-  - 锁死 **超厚实满幅几何粗黑英文方块大写（Poster Gothic / Druk Heavy 气质）**，两行紧排占满画幅 50%–70% 纵高，确保字内镂空摄影/壁画窗口宽大震撼。
+  - 锁死 **超厚实满幅几何粗黑英文方块大写（Poster Gothic / Druk Heavy 气质）**，短行紧排形成大面积连贯字块，确保字内镂空摄影/壁画窗口宽大震撼。
 - **手绘涂鸦 / 波普漫画 / 黏土 / 水粉 / 物面画布类**（如 `doodle-sticker-board`、`pop-burst-commercial`、`tactile-clay-diorama`、`gouache-storybook`、`object-map-route`）：
   - 多词英文主标题拆成 **2–3 行圆润粗胖手写/漫画大写** 贴近上沿撑满宽度，底部信息贴近下沿，9:16 竖版饱满铺满、不留上下大块死空带。
 - **科技界面 / 暗调流体 / 复古拼贴 / 高奢杂志 / 电影类**（如 `glassmorphism-ui`、`liquid-mineral-tech`、`retro-kraft-collage`、`luxury-editorial`、`cinematic-contrast`、`envelope-card-suite`）：
   - 对应指定地道西文字体气质：`VisionOS / Inter 极净几何无衬线`、`Clarendon 活字粗衬线 + 打字机等宽体`、`极细高对比 Didone 衬线`、`A24 / Criterion 电影宽字距片名与极小演职表`、`古典 Trajan / Baskerville 居中雕刻衬线`。
+- **节日海报模式**（优先于上方通用映射，按原文大小写，英文按词组横排）
+  - `xmas-nordic-modern` / `cny-modern-print` / `ny-kinetic-countdown` / `val-risograph-crush` 用紧排几何重黑或压缩海报体，保留卡片指定的套印或穿插。
+  - `xmas-snow-town` / `xmas-ceramic-diorama` / `cny-reunion-feast` 用饱满的手写招牌体或圆角粗衬线。
+  - `ny-firework-city` / `cny-gilded-cutout` 用宽笔画雕版粗衬线，长词保持完整。
+  - `xmas-fair-isle` / `ny-flip-type` / `ny-chrome-orbit` 用方格、等宽翻牌或宽扁几何字，字面跟随媒介。保留字腔、数字和标点。
+  - `xmas-alpine-ski` / `xmas-advent-house` / `ny-first-train` / `cny-homebound` / `val-photo-booth` 用紧凑交通招贴体或人文无衬线，时间信息用等宽数字。
+  - `xmas-diner-flash` / `ny-balloon-parade` / `cny-red-packet` / `val-pop-comic` / `val-chocolate-world` 用圆胖广告字或斜体漫画字。仅主标题使用立体或描边效果。
+  - `ny-wish-journal` / `val-date-map` 用马克笔手写体，细节用清楚的印刷体。
+  - 其余节日卡用高对比展示衬线配清晰小字，保留卡片的字图关系，竖排改为错落横排。
 
 ### 2. 英文海报专属 Guardrail 尾注（替换 Part 4）
 ```text

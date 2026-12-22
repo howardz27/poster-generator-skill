@@ -1,6 +1,6 @@
 ---
 name: poster-generator
-description: Generates designer-grade posters, campaign key visuals, event flyers, recruitment posters, and product visuals using pure Text-Only de-themed visual grammar cards (gene-vs-variable separation) with any image-generation capability available to the host agent, plus smart reference-image routing (img2img for product/portrait/style refs; slot reservation + precision post-compositing for QR codes and strict brand logos). Use when the user asks for 海报, 活动主视觉, 招募海报, 产品海报, 宣传图, poster, flyer, or campaign key visual.
+description: Generates designer-grade posters, campaign key visuals, festival/holiday posters (Christmas, New Year, Spring Festival, Valentine's Day), event flyers, recruitment posters, and product visuals using pure Text-Only de-themed visual grammar cards (gene-vs-variable separation) with any image-generation capability available to the host agent, plus smart reference-image routing (img2img for product/portrait/style refs; slot reservation + precision post-compositing for QR codes and strict brand logos). Use when the user asks for 海报, 节日海报, 圣诞海报, 新年海报, 春节海报, 情人节海报, 活动主视觉, 招募海报, 产品海报, 宣传图, poster, holiday poster, flyer, or campaign key visual.
 ---
 
 # Poster Generator
@@ -27,7 +27,8 @@ To achieve high visual craft without template repetition or bundled image assets
 
 | Option | Values / Default |
 |---|---|
-| `--style` | Any ID in `references/style-index.md` (if omitted, shortlist 3–4 best matches and confirm once with the user) |
+| `--style` | Any ID in `references/style-index.md` or `references/festivals/index.md` (if omitted, shortlist 3–4 best matches and confirm once with the user) |
+| `--festival` | Optional Festival Poster Mode (`christmas`, `new-year`, `spring-festival`, `valentine`); auto-detected for matching holiday briefs unless a general `--style` is explicitly locked |
 | `--aspect` | `3:4` (default), `9:16` (mobile/vertical), `2:3`, `4:5`, `1:1`, `16:9` (widescreen) |
 | `--lang` | Defaults to the source brief's language (`zh`, `en`, `ja`, etc.) |
 | `--backend` | Runtime-discovered image tool/model (if multiple exist and unspecified, confirm once with the user) |
@@ -50,8 +51,15 @@ Check `.baoyu-skills/poster-generator/EXTEND.md` or `~/.baoyu-skills/poster-gene
 
 ### Step 2: Style Selection & Image Backend Discovery
 
-#### 2A. Decide the Visual Style (4-Dimension Matching Rubric)
-Read `references/style-index.md` (30 de-themed styles) and evaluate the user's brief along **4 dimensions**:
+#### 2A. Decide the Visual Style (Festival Mode First, Otherwise 4-Dimension Rubric)
+- **Festival Poster Mode (Conditional — Check First)**:
+  - Check the style ID **before** the topic. Even without holiday words, `xmas-*` → `christmas`, `ny-*` → `new-year`, `cny-*` → `spring-festival`, `val-*` → `valentine` are Festival Mode. Verify the exact ID in the festival index. An explicit ID from the 30 general styles stays in General Mode even on holidays.
+  - Otherwise enter Festival Mode for `--festival`, an explicit request for 节日海报模式 / festival mode, or a supported holiday **theme**. A date alone, music festival or incidental seasonal mention is insufficient.
+  - Read [the festival index](references/festivals/index.md) and **only the matching pack** (10 styles per holiday). For a catalog request, list the requested styles and IDs without rendering. For a poster request, shortlist by use case before choosing a medium. Honor an explicit style directly. Otherwise recommend the best fit for the subject, tone and amount of copy, offering contrasting alternatives in Step 2C. If asked to auto-select, choose directly.
+  - For unsupported holidays or ordinary posters use General Mode. Resolve ambiguous New Year briefs per the index. If the mode alone is given, establish the holiday before choosing a pack.
+
+- **General Mode (4-Dimension Matching Rubric)**:
+  Read `references/style-index.md` (30 de-themed styles) and evaluate the user's brief along **4 dimensions**:
 1. **Copy Density & Structure**:
    - *Sparse / Hero-first* (title + 1–2 lines) → `dark-brush-impact`, `kinetic-action-type`, `quiet-window-luxury`, `japanese-ma-minimal`, `cinematic-contrast`, `surreal-macro-scale`, `botanical-stamp-pun`
    - *Medium / Editorial* (title + subhead + 2–3 blocks) → `luxury-editorial`, `magazine-type-layer`, `editorial-hero-photo`, `glassmorphism-ui`, `liquid-mineral-tech`, `retro-futurism`, `risograph-zine`, `graphic-brutalism`
@@ -75,17 +83,17 @@ Inspect the host agent's available tools, skills, and MCP servers for image-gene
 - **Channel A reference images present** → prefer a discovered backend that supports image-to-image / reference-image input (if none supports it, inform the user instead of silently dropping the reference image).
 - **Exactly 1 image-generation tool/model is available** → use it directly.
 - **Multiple image-generation tools/models are available** (and unspecified) → include backend selection in the single combined confirmation below.
-- **No image-generation tool is available** → still complete Steps 1–3, save `poster/{topic-slug}/prompts/poster.md`, and report the prompt path so the user can render externally or install an image tool.
+- **No image-generation tool is available** → still complete Steps 1–4, save `poster/{topic-slug}/prompts/poster.md`, and report the prompt path so the user can render externally or install an image tool.
 
 #### 2C. Single Combined Confirmation (At Most Once)
 - If both **style** and **image backend** are already clear (explicitly requested, set in `EXTEND.md`, or only 1 backend exists and user asked to auto-decide) → **proceed directly without asking**.
 - Otherwise, ask **one concise combined confirmation** before rendering:
-  1. **Style** (if unspecified): propose **3–4 distinct candidate styles** from `references/style-index.md`, mark the top match `(Recommended)`, and give a 1-line reason for each tied to the brief's tone, subject, and copy density.
+  1. **Style** (if unspecified): propose **3–4 distinct candidate styles** from the active festival pack (in Festival Mode) or `references/style-index.md` (in General Mode), mark the top match `(Recommended)`, and give a 1-line reason for each tied to the brief's tone, subject, and copy density.
   2. **Image Backend** (only if multiple image tools/models are available and unspecified): list the discovered options and ask which to use.
   3. **Aspect Ratio & Language**: state the inferred defaults so the user can adjust if desired.
 
 ### Step 3: Read Style Card & Decide 4 Dynamic Variables
-1. Read `references/styles/<style>.md` to load its **Locked Genes**, **Open Theme Variables**, and **Trigger Anchors**.
+1. In General Mode, read `references/styles/<style>.md`. Keep its medium and type, choose one visual relationship suited to the brief and specify how the title and facts fit that image. In Festival Mode use the selected section in `references/festivals/<festival-id>.md` for medium, action and typography. Apply the festival index’s composition and copy checks.
 2. Read `references/art-direction.md` and lock the **4 Dynamic Variables** freshly for this brief:
    - **Design Device** (one memorable visual interaction between subject and message)
    - **Theme Palette** (tailored to the topic, respecting the card's contrast rule)
@@ -94,8 +102,8 @@ Inspect the host agent's available tools, skills, and MCP servers for image-gene
 
 ### Step 4: Compile Text-Only Prompt → `poster/{topic-slug}/prompts/poster.md`
 Follow `references/prompt-recipe.md` strictly (write **only the raw image-generation prompt** into `prompts/poster.md`—never include `# Poster Prompt` titles or Markdown planning notes that would leak into the image backend):
-1. **Opening Line**: `一张【题材】海报，【风格名】——` (or English equivalent; anchors medium immediately).
-2. **Gene + Variable Scene Block**: Concrete positive description of medium, tactile cues, theme palette, composition skeleton, subject action/crop/bleed, lighting, and purposeful 2nd-layer details. Weave in the style card's de-themed trigger anchors naturally. Avoid percentage coordinates and avoid "leave giant empty blank boxes".
+1. **Opening Line**: `一张【题材】海报，【风格名】——`. Use Chinese scene direction even for English copy, following the recipe.
+2. **Gene + Variable Scene Block**: Concrete positive description of medium, tactile cues, theme palette, composition skeleton, subject action/crop/bleed, lighting, and purposeful 2nd-layer details. Use the card's material and composition cues once. Avoid percentage coordinates and avoid "leave giant empty blank boxes".
 3. **Verbatim Copy Block (Native Typography)**: List every visible text item inside `“双引号”` (or `"..."`) paired with explicit position + typography/color treatment (e.g., `顶部一整行顶天立地冷银白超粗大字：“午夜噪浪”`).
 4. **Guardrail Footer**: Close with orientation/aspect and the strict verbatim-text guardrail. *(If Channel A or Channel B reference assets are active, apply the fidelity directives, slot-reservation phrasing, and conditional guardrail footer from `references/reference-assets.md`.)*
 
@@ -114,8 +122,10 @@ Call the selected/confirmed image-generation tool, skill, or MCP server using th
    - **Copy accuracy**: Every Chinese/English character, digit, and punctuation mark matches the brief with zero typos or duplicated words.
    - **Layout & legibility**: No unintended subject-over-text occlusion, strong contrast on small copy, clean margins/bleed.
    - **Craft**: Matches the card's tactile medium and trigger anchors; zero invented QR codes, watermarks, or fake UI buttons.
+   - **General posters**: View a scaled-down copy of the same render at phone thumbnail size and identify the main silhouette, the headline and their connection. Check the card’s distinguishing detail at full size. If the subject disappears behind type or the facts collapse into fine print, fix the layer order or reflow the copy.
+   - **Festival posters**: In a thumbnail of the same render, can you recognize the holiday and the brief’s subject from the image, and read the headline? At full size, verify the action and material details, plus any year, price and date.
    - **Reference Assets (if provided)**: Channel A subject matches the original reference faithfully; Channel B QR code / brand logo is crisp, unclipped, high-contrast, properly seated in its reserved slot with clean quiet zone and zero fake-QR/duplicate-logo residue.
-2. If any defect is found: if only Channel B placement/sizing/backing needs tuning, re-run `composite_overlay.py` directly on `poster_raw.png`; otherwise diagnose the exact root cause in `prompts/poster.md`, fix it, and regenerate once (max 2 renders per poster by default).
+2. If any defect is found: if only Channel B placement/sizing/backing needs tuning, re-run `composite_overlay.py` directly on `poster_raw.png`; otherwise diagnose the exact root cause in `prompts/poster.md`, fix it, and regenerate once. Keep both versions and their prompts for comparison. Stop after two images total per poster by default. Deliver the stronger version with its matching prompt and flag unresolved defects.
 3. Deliver the final clickable path to `poster/{topic-slug}/poster.png` and a brief summary (style card used, chosen variables, reference-asset routing if any, aspect ratio, and image backend used).
 
 ## Output Structure

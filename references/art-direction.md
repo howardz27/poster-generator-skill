@@ -22,21 +22,15 @@ A strong poster is not "a nice photo + text on top." Invent **one** concrete vis
 
 ## 2. Composition Skeletons（构图骨架随内容与画幅动态变化）
 
-Pick the skeleton that best serves the brief's copy density and `--aspect`. Common composition skeletons include:
+### General Mode · 从画面关系决定版式
 
-| Skeleton | Best For | Key Execution Rule |
-|---|---|---|
-| **上下三明治（Top-Bottom Sandwich）** | Short 2-part title + strong central hero (product, guitar, drink, gear) | Giant full-width headline at top and bottom; hero cuts diagonally across center without breaking essential glyphs. |
-| **左右破框对撞（Left-Right Clash）** | High-energy launches, sports, 16:9 / 3:4 dynamic topics | Stacked bold display type anchors one side; subject lunges in from the opposite edge with kinetic bleed. |
-| **居中爆发穿插（Centered Eruption）** | Food/drink splash, iconic single hero, 1:1 / 4:5 | Hero dominates lower-center; splash/steam/rays shoot upward right through the headline strokes; small copy flanks left/right dark zones. |
-| **上下二分叙事（Horizon / Sky-Ground Split）** | Outdoor, routes, gouache scenes, hand-drawn boards | Upper 35–40% carries open sky/title; lower 60–65% carries full-bleed scene or torn-paper info panel. |
-| **剪影/斜带叙事（Silhouette + Diagonal Band）** | Cultural, public advocacy, conceptual posters | Oversized dark silhouette bleeds left/bottom; diagonal light band cuts across to hold micro-story; bold title anchors bottom. |
-| **编辑网格 / 留白偏心（Off-Center Editorial）** | Luxury, exhibitions, dense schedules, portraits | Hero sits off-center in natural light; quiet continuous wall/paper plane carries disciplined typographic hierarchy. |
+先在心里试两种明显不同的取景，选缩小后仍能看清主题、标题且容得下原文的一种。只把选定方案写进提示词。风格卡决定层次和笔触，用户指定的位置、文字和主体完整性优先。
 
-### Aspect Ratio Adaptation
-- **Portrait (`3:4`, `2:3`, `9:16`)**: Vertical flow, stacked or top/bottom headline, generous edge bleed for backgrounds, dynamic accents, or texture close-ups (while respecting the Bleed Boundary below).
-- **Landscape (`4:3`, `3:2`, `16:9`)**: Switch immediately to left-right split (hero on one half, typographic hierarchy on the other); never squeeze a vertical stack into 16:9.
-- **Square (`1:1`)**: Tight centered hero or bold diagonal split with minimal copy groups.
+- **轮廓**。用一句话说清最先看见的形、它从哪一边进入、在哪里停。明确一处视觉重心和一片安静的形状。前后景靠大小、遮挡或虚实分开，避免把同样大的小物铺满四周。
+- **字与图**。给标题找一处具体依托，如顺着斜切面收笔、与门洞共用一边、隔着纸白与小景相望。只有风格需要时才穿插，明确谁在前，交叠限于不影响辨字的外缘。正文永远落在稳定、干净的色面。
+- **信息**。先读标题，再读最有用的一项事实，最后读细节。选一条主对齐线，重复相同的边距和组内间距。短文案让背景连起来。长文案按语义分行或分栏，为时间地点留出足够行高，缩减装饰，避免把整串信息缩成最底下一条细线。
+- **画幅**。窄竖幅让视线沿主题动作上下转折，长标题按词义换行。横幅沿长边展开动作，文字落在另一侧或相邻静区。方幅借对角或偏心平衡。信封等轴对称装置保留中轴，随画幅重排内文。
+- **色与质感**。先分明暗，再从主题提取主色。把最亮的反光、最浓的套色或最清晰的笔触放在关键接触处，其他区域退一步。平面印刷保留平面，留白风格让纸色参与造型。
 
 ### Bleed & Subject Integrity Boundary（出血边界：主体完整 vs 氛围出血）
 Off-edge bleed creates scale and kinetic energy, but **distinguish what should bleed from what must stay whole**:
