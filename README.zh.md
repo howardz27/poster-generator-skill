@@ -53,18 +53,14 @@
 
 示例文案仅用于展示效果。正式发布前请核对名称、日期、价格和小字。可在[四模型对比画廊](https://howardz27.github.io/poster-generator-skill/)中比较 H3 Image、GPT-Image、Seedream 5.0 Flash 和 Seedream 5.5 的出图效果。
 
-## 节日海报（44 种）
+## 节日海报风格（44 种）
 
-![圣诞市集、跨年音乐会、春节灯会和情人节露天放映的四张中文海报](examples/festival-sampler.jpg)
+点击拼图放大查看风格 ID，点击节日名称查看风格说明。中文样张由 MiniMax H3 Image 生成。[查看精选示例](examples/festival-sampler.jpg)
 
-选择节日查看风格说明和带风格 ID 的样张。中文示例由 MiniMax H3 Image 生成。
-
-| 节日 | 风格说明 | 中文样张 |
-|---|---|---|
-| 圣诞 | [`christmas`](references/festivals/christmas.md) | [查看 10 种风格](examples/festivals/christmas.jpg) |
-| 元旦与跨年 | [`new-year`](references/festivals/new-year.md) | [查看 10 种风格](examples/festivals/new-year.jpg) |
-| 春节 | [`spring-festival`](references/festivals/spring-festival.md) | [查看 14 种风格](examples/festivals/spring-festival.jpg) |
-| 情人节 | [`valentine`](references/festivals/valentine.md) | [查看 10 种风格](examples/festivals/valentine.jpg) |
+|  |  |
+|:--:|:--:|
+| <a href="examples/festivals/christmas.jpg"><img src="examples/festivals/christmas.jpg" width="222" alt="圣诞海报的 10 种风格" /></a><br />[**圣诞**](references/festivals/christmas.md) · 10 种 | <a href="examples/festivals/new-year.jpg"><img src="examples/festivals/new-year.jpg" width="222" alt="元旦与跨年海报的 10 种风格" /></a><br />[**元旦与跨年**](references/festivals/new-year.md) · 10 种 |
+| <a href="examples/festivals/spring-festival.jpg"><img src="examples/festivals/spring-festival.jpg" width="310" alt="春节海报的 14 种风格" /></a><br />[**春节**](references/festivals/spring-festival.md) · 14 种 | <a href="examples/festivals/valentine.jpg"><img src="examples/festivals/valentine.jpg" width="222" alt="情人节海报的 10 种风格" /></a><br />[**情人节**](references/festivals/valentine.md) · 10 种 |
 
 ```text
 做一张圣诞市集海报，自动选风格。文案为「松林冬日圣诞市集」「手作礼物、肉桂卷与热红酒」「免费入场」。

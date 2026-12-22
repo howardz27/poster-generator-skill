@@ -53,18 +53,14 @@ Pi Agent and DeepSeek V4.1 Flash prepared the prompts for the 30 English example
 
 These examples use illustrative briefs. Check names, dates, prices and small print before publishing. The [four-model gallery](https://howardz27.github.io/poster-generator-skill/en.html) compares outputs from H3 Image, GPT-Image, Seedream 5.0 Flash and Seedream 5.5.
 
-## Holiday posters (44)
+## Holiday poster styles (44)
 
-![GPT-Image examples of a Christmas market, New Year concert, Lunar New Year lantern walk and Valentine’s screening](examples/festival-sampler-en.jpg)
+Select a sheet to see all style IDs or a holiday name to open its guide. The sheets show Chinese H3 Image posters. [View English GPT-Image examples](examples/festival-sampler-en.jpg).
 
-Each sample sheet pairs posters with their style IDs. English examples use **GPT-Image** and Chinese examples use **MiniMax H3 Image**.
-
-| Holiday | Style guide | Chinese sample sheets |
-|---|---|---|
-| Christmas | [`christmas`](references/festivals/christmas.md) | [View 10 styles](examples/festivals/christmas.jpg) |
-| New Year | [`new-year`](references/festivals/new-year.md) | [View 10 styles](examples/festivals/new-year.jpg) |
-| Spring Festival | [`spring-festival`](references/festivals/spring-festival.md) | [View 14 styles](examples/festivals/spring-festival.jpg) |
-| Valentine’s Day | [`valentine`](references/festivals/valentine.md) | [View 10 styles](examples/festivals/valentine.jpg) |
+|  |  |
+|:--:|:--:|
+| <a href="examples/festivals/christmas.jpg"><img src="examples/festivals/christmas.jpg" width="222" alt="10 Christmas poster styles" /></a><br />[**Christmas**](references/festivals/christmas.md) (10) | <a href="examples/festivals/new-year.jpg"><img src="examples/festivals/new-year.jpg" width="222" alt="10 New Year poster styles" /></a><br />[**New Year**](references/festivals/new-year.md) (10) |
+| <a href="examples/festivals/spring-festival.jpg"><img src="examples/festivals/spring-festival.jpg" width="310" alt="14 Spring Festival poster styles" /></a><br />[**Spring Festival**](references/festivals/spring-festival.md) (14) | <a href="examples/festivals/valentine.jpg"><img src="examples/festivals/valentine.jpg" width="222" alt="10 Valentine’s Day poster styles" /></a><br />[**Valentine’s Day**](references/festivals/valentine.md) (10) |
 
 ```text
 Make a Christmas market poster. Pick the style automatically. Print "WINTER MARKET".
