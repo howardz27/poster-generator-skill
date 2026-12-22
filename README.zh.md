@@ -2,25 +2,20 @@
 
 [English](README.md) · **中文** · [在线使用](https://www.summagraph.com/poster) · [安装和使用](#安装和使用)
 
-把活动通知、产品文案或几句想法交给 Agent，就能制作海报。`poster-generator` 提供 **30 种通用风格**和 **44 种节日风格**，每种风格都经过精心调试，不同性能的生图模型都可稳定产出优秀的效果。
-
 ![MiniMax H3 Image 生成的 30 张中文通用风格海报](examples/poster-grid-zh.jpg)
 
+- **每种风格经过精心调试**，提供 **30 种通用风格**和 **44 种节日风格**，每种风格都经过精心调试。
 - **按主题推荐风格**，给出 3–4 种选择。也可以直接告诉 Agent 你喜欢哪款样张，或让它自动选。
-- **同一场活动，多种版面**。手机竖版、社交平台方图、大屏横版都能做。支持中文、英文等多种语言。
-- **使用自己的素材**，把商品照、人物照或场景图与原版 Logo、可扫码的二维码放在同一张海报上。
-- **保留海报、原始需求和提示词**，方便改文案、换风格或对比不同版本。
+- **不依赖特定生图模型型号**，在GPT Image、MiniMax H3 Image、Seedream系列等不同性能的生图模型都可稳定产出优秀的效果。
+- **支持使用自己的素材**，支持商品照、人物照、场景图、Logo、可扫码的二维码等资产注入。
+- **支持自定义图片风格参考**，可以根据用户提供的图片风格参考，生成相似风格的海报。
+- **保留海报、原始需求和提示词等中间结果**，方便改文案、换风格或对比不同版本。
 
 <a id="general-styles"></a>
 
 ## 通用海报风格（30 种）
 
 运动赛事可以用动感巨字突出速度，茶饮新品可以用自然光和留白衬托质感，亲子活动可以用黏土微缩场景讲故事。选定风格后，配色和构图会随主题、文案和画幅调整。
-
-上方是 **MiniMax H3 Image** 生成的中文海报。可以对照 [GPT-Image 英文海报](README.md#general-styles)看同一风格的中英文排版，也可以在[对比画廊](https://howardz27.github.io/poster-generator-skill/)里查看这两款模型与 Seedream 5.0 Flash、Seedream 5.5 的出图效果。
-
-<details>
-<summary>展开查看 30 张中文海报和可直接使用的风格 ID</summary>
 
 |  |  |  |  |  |
 |:-:|:-:|:-:|:-:|:-:|
@@ -37,22 +32,21 @@
 | <img src="examples/zh/retro-kraft-collage.jpg" width="160" alt="retro-kraft-collage" /> | <img src="examples/zh/pop-burst-commercial.jpg" width="160" alt="pop-burst-commercial" /> | <img src="examples/zh/screenprint-silhouette.jpg" width="160" alt="screenprint-silhouette" /> | <img src="examples/zh/doodle-sticker-board.jpg" width="160" alt="doodle-sticker-board" /> | <img src="examples/zh/dark-brush-impact.jpg" width="160" alt="dark-brush-impact" /> |
 | 复古纸张拼贴风<br />`retro-kraft-collage` | 高饱和波普爆炸风<br />`pop-burst-commercial` | 丝网版画剪影隐喻风<br />`screenprint-silhouette` | 手绘涂鸦贴纸风<br />`doodle-sticker-board` | 暗调笔刷冲击风<br />`dark-brush-impact` |
 
-</details>
+以上结果为 **MiniMax H3 Image** 生成。可以对照 [英文海报](README.md#general-styles)看同一风格的中英文排版，也可以在[对比画廊](https://howardz27.github.io/poster-generator-skill/)里查看不同性能的生图模型的出图效果对比。
+
 
 ## 节日海报风格（44 种）
 
-从圣诞市集、跨年音乐会到春节家宴和情人节放映会，告诉 Agent 你在筹备什么活动，就能获得对应的节日风格推荐。点击拼图可放大查看每款海报和风格 ID。[查看精选海报](examples/festival-sampler.jpg)
-
 |  |  |
 |:--:|:--:|
-| <a href="examples/festivals/christmas.jpg"><img src="examples/festivals/christmas.jpg" width="222" alt="圣诞海报的 10 种风格" /></a><br />**圣诞** · 10 种 | <a href="examples/festivals/new-year.jpg"><img src="examples/festivals/new-year.jpg" width="222" alt="元旦与跨年海报的 10 种风格" /></a><br />**元旦与跨年** · 10 种 |
-| <a href="examples/festivals/spring-festival.jpg"><img src="examples/festivals/spring-festival.jpg" width="310" alt="春节海报的 14 种风格" /></a><br />**春节** · 14 种 | <a href="examples/festivals/valentine.jpg"><img src="examples/festivals/valentine.jpg" width="222" alt="情人节海报的 10 种风格" /></a><br />**情人节** · 10 种 |
+| <a href="examples/festivals/christmas.jpg"><img src="examples/festivals/christmas.jpg" width="400" alt="圣诞海报的 10 种风格" /></a><br />**圣诞** · 10 种 | <a href="examples/festivals/new-year.jpg"><img src="examples/festivals/new-year.jpg" width="400" alt="元旦与跨年海报的 10 种风格" /></a><br />**元旦与跨年** · 10 种 |
+| <a href="examples/festivals/spring-festival.jpg"><img src="examples/festivals/spring-festival.jpg" width="400" alt="春节海报的 14 种风格" /></a><br />**春节** · 14 种 | <a href="examples/festivals/valentine.jpg"><img src="examples/festivals/valentine.jpg" width="400" alt="情人节海报的 10 种风格" /></a><br />**情人节** · 10 种 |
 
-### 迎新年份与春节生肖
+### 迎新年份与春节生肖自适应
 
-没指定年份时，Skill 会根据当地日期选择要迎接的年份和对应的春节生肖。做跨年倒计时海报时，活动日期可以写 12 月 31 日，主标题则迎接下一年。做春节贺图时，可以指定生肖，也可以让画面保留生肖，文字只印祝福语。
+没指定年份时，Skill 会根据当地日期选择要迎接的年份和对应的春节生肖。
 
-下面四张贺图的需求里都没写年份和生肖，Skill 自动选用了 **2027 羊年**。剪纸适合民俗贺卡，灯彩适合元宵灯会，泥塑适合亲子拜年，金箔适合品牌贺岁。
+下面四张贺图的需求里都没写年份和生肖，Skill 自动选用了 **2027 羊年**。
 
 ![MiniMax H3 Image 生成的四张 2027 羊年海报，依次为剪纸、灯彩、泥塑和金箔](examples/festivals/spring-zodiac.jpg)
 
@@ -60,7 +54,7 @@
 
 ## 参考图、品牌 Logo 和二维码
 
-附上素材，说明你希望保留什么、放在哪里。例如「用这张咖啡罐实拍图做新品海报，把预约品鉴的二维码放在右下角」。前两组示例中的二维码均指向 [SummaGraph](https://www.summagraph.com/)，可打开大图扫码体验。
+附上素材，说明你希望保留什么、放在哪里。例如「用这张咖啡罐实拍图做新品海报，把预约品鉴的二维码放在右下角」。
 
 | 场景与输入素材 | 中文 · H3 Image | 英文 · GPT-Image |
 |---|:-:|:-:|
@@ -113,24 +107,6 @@ git clone https://github.com/howardz27/poster-generator-skill.git \
 ```
 
 </details>
-
-### 快速上手
-
-安装后，直接把下面的需求发给 Agent。也可以在 Claude Code 中用 `/poster-generator`，在 Codex 中用 `$poster-generator`。
-
-```text
-做一张 9:16 的中文新品发布海报，使用 glassmorphism-ui 风格。
-顶部「2026 开发者预览版」
-主标题「LUMEN 2.0」
-副标题「让界面如光般轻盈」
-说明「自适应空间毛玻璃引擎 · 毫秒级流体交互」
-功能「实时光学折射 / 跨端组件同步 / 零代码动效时间轴」
-底部「6月10日全球开放公测 · lumenofficial.dev」
-```
-
-[查看这张海报的效果](examples/zh/glassmorphism-ui.jpg) · [查看英文版](examples/en/glassmorphism-ui.jpg)
-
-想让 Agent 帮你选风格，可以把第一句换成「做一张 9:16 的中文新品发布海报，自动选择风格」。
 
 <details>
 <summary>更多用法和可选参数</summary>

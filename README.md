@@ -2,25 +2,20 @@
 
 **English** · [中文](README.zh.md) · [Try it online](https://www.summagraph.com/poster) · [Get started](#installation-and-usage)
 
-Turn an event announcement, a product brief or a few rough notes into a poster. Choose from **30 general styles** and **44 holiday styles**, each fine-tuned for use across image models.
-
 ![30 English poster designs rendered with GPT-Image, arranged in three rows](examples/poster-grid-en.jpg)
 
-- **Choose a look.** Pick a style from the gallery, ask for 3–4 recommendations tailored to your brief or let the agent choose.
-- **Design for different screens.** Make a vertical announcement for phones, a square post for social media or a widescreen backdrop. Specify the language and the exact title, date, venue and sign-up details.
-- **Use your own assets.** Combine a product photo, portrait or setting with your original logo and a scannable QR code.
-- **Keep what you need for revisions.** The agent saves your brief and image prompt alongside the poster so you can change the copy, try another style or compare versions.
+- **Choose from 74 carefully tuned styles**, including 30 general styles and 44 holiday styles.
+- **Get recommendations tailored to your theme.** Ask for 3–4 options, pick a favorite from the gallery or let the agent choose.
+- **Use your preferred image model.** The skill works across GPT-Image, MiniMax H3 Image and the Seedream family for consistently high-quality posters.
+- **Bring your own assets.** Combine product photos, portraits or scenes with your original logo and a scannable QR code.
+- **Match the look of a reference image.** Upload an image to guide the colors, textures and overall style of your poster.
+- **Keep everything you need for revisions.** The agent saves the poster, original brief and image prompt so you can edit the copy, try another style or compare versions.
 
 <a id="general-styles"></a>
 
 ## General poster styles (30)
 
 Try bold type and action photography for a race, soft daylight and open space for a tea launch, or a miniature clay scene for a family workshop. The palette and layout adapt to the subject, amount of text and format.
-
-The gallery above shows English posters made with **GPT-Image**. [See the same styles in Chinese with MiniMax H3 Image](README.zh.md#general-styles) or [compare both models with Seedream 5.0 Flash and Seedream 5.5](https://howardz27.github.io/poster-generator-skill/en.html).
-
-<details>
-<summary>Browse all 30 English posters and their style IDs</summary>
 
 |  |  |  |  |  |
 |:-:|:-:|:-:|:-:|:-:|
@@ -37,22 +32,20 @@ The gallery above shows English posters made with **GPT-Image**. [See the same s
 | <img src="examples/en/retro-kraft-collage.jpg" width="160" alt="retro-kraft-collage" /> | <img src="examples/en/pop-burst-commercial.jpg" width="160" alt="pop-burst-commercial" /> | <img src="examples/en/screenprint-silhouette.jpg" width="160" alt="screenprint-silhouette" /> | <img src="examples/en/doodle-sticker-board.jpg" width="160" alt="doodle-sticker-board" /> | <img src="examples/en/dark-brush-impact.jpg" width="160" alt="dark-brush-impact" /> |
 | `retro-kraft-collage` | `pop-burst-commercial` | `screenprint-silhouette` | `doodle-sticker-board` | `dark-brush-impact` |
 
-</details>
+**GPT-Image** generated the posters above. See the [Chinese posters](README.zh.md#general-styles) to compare typography and layout in the same styles, or [compare results across image models](https://howardz27.github.io/poster-generator-skill/en.html).
 
 ## Holiday poster styles (44)
 
-Describe a Christmas market, a New Year’s Eve concert, a Lunar New Year dinner or a Valentine’s Day screening to get style suggestions for that occasion. Open a sheet to see the Chinese H3 Image posters and their style IDs. [View selected English posters made with GPT-Image](examples/festival-sampler-en.jpg).
-
 |  |  |
 |:--:|:--:|
-| <a href="examples/festivals/christmas.jpg"><img src="examples/festivals/christmas.jpg" width="222" alt="10 Christmas poster styles" /></a><br />**Christmas** (10) | <a href="examples/festivals/new-year.jpg"><img src="examples/festivals/new-year.jpg" width="222" alt="10 New Year poster styles" /></a><br />**New Year** (10) |
-| <a href="examples/festivals/spring-festival.jpg"><img src="examples/festivals/spring-festival.jpg" width="310" alt="14 Spring Festival poster styles" /></a><br />**Spring Festival** (14) | <a href="examples/festivals/valentine.jpg"><img src="examples/festivals/valentine.jpg" width="222" alt="10 Valentine’s Day poster styles" /></a><br />**Valentine’s Day** (10) |
+| <a href="examples/festivals/christmas.jpg"><img src="examples/festivals/christmas.jpg" width="400" alt="10 Christmas poster styles" /></a><br />**Christmas** (10) | <a href="examples/festivals/new-year.jpg"><img src="examples/festivals/new-year.jpg" width="400" alt="10 New Year poster styles" /></a><br />**New Year** (10) |
+| <a href="examples/festivals/spring-festival.jpg"><img src="examples/festivals/spring-festival.jpg" width="400" alt="14 Spring Festival poster styles" /></a><br />**Spring Festival** (14) | <a href="examples/festivals/valentine.jpg"><img src="examples/festivals/valentine.jpg" width="400" alt="10 Valentine’s Day poster styles" /></a><br />**Valentine’s Day** (10) |
 
-### New Year dates and zodiac artwork
+### Automatic year and zodiac selection
 
-Leave the year open and the skill uses the local date to choose the year to celebrate and the zodiac animal for Lunar New Year. A countdown poster can show December 31 as the event date while welcoming the next year in the headline. You can also choose an animal yourself or leave the year off the poster.
+If you leave out the year, the skill uses your local date to determine which year to welcome and which zodiac animal to feature for Lunar New Year.
 
-These four briefs specified neither the year nor the animal. The skill selected **2027, the Year of the Goat**, and adapted the motif for a folk greeting card, a lantern fair, a family gift and a premium gift box.
+The briefs for these four posters left both the year and the animal open. The skill automatically selected **2027, the Year of the Goat**.
 
 ![Four English Year of the Goat posters rendered with GPT-Image in paper cutting, lantern craft, painted clay and gold foil](examples/festivals/spring-zodiac-en.jpg)
 
@@ -60,7 +53,7 @@ These four briefs specified neither the year nor the animal. The skill selected 
 
 ## Photos, logos and QR codes
 
-Attach your files and describe what to keep and where to place it. For example, “Use this photo of the coffee tin for a launch poster. Put the tasting reservation QR code in the bottom right.” The QR codes in the first two examples link to [SummaGraph](https://www.summagraph.com/). Open the posters at full size to scan them.
+Attach your files and describe what to keep and where to place it. For example, “Use this photo of the coffee tin for a launch poster. Put the tasting reservation QR code in the bottom right.”
 
 | Brief and input assets | English · GPT-Image | Chinese · H3 Image |
 |---|:-:|:-:|
@@ -113,24 +106,6 @@ git clone https://github.com/howardz27/poster-generator-skill.git \
 ```
 
 </details>
-
-### Quick start
-
-Send this brief to your agent after installation. You can also invoke the skill with `/poster-generator` in Claude Code or `$poster-generator` in Codex.
-
-```text
-Make a 9:16 product launch poster in English. Use glassmorphism-ui.
-Top label "2026 DEVELOPER PREVIEW"
-Headline "LUMEN 2.0"
-Subhead "INTERFACES LIGHT AS AIR"
-Description "ADAPTIVE SPATIAL GLASS ENGINE · FLUID MOTION"
-Features "LIVE OPTICAL REFRACTION / CROSS-DEVICE SYNC / TIMELINE MOTION"
-Footer "PUBLIC BETA JUNE 10 · LUMENOFFICIAL.DEV"
-```
-
-[See the English poster](examples/en/glassmorphism-ui.jpg) · [See the Chinese version](examples/zh/glassmorphism-ui.jpg)
-
-To let the agent choose the style, replace the first line with “Make a 9:16 product launch poster in English. Pick a style for me.”
 
 <details>
 <summary>More examples and optional settings</summary>
