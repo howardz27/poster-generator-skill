@@ -42,7 +42,8 @@ Check `.baoyu-skills/poster-generator/EXTEND.md` or `~/.baoyu-skills/poster-gene
 1. Save raw user input to `poster/{topic-slug}/source-{slug}.md` (2–4 word kebab-case slug).
 2. Separate **verbatim visible copy** (headline, subheadline, bullet points, date/time/venue, price, brand) from **design instructions**.
 3. **Hard Copy Rules**:
-   - Preserve required text, numbers, names, and punctuation verbatim.
+   - Preserve required text, numbers, names, and punctuation verbatim. For a quote alone, typeset the quote alone. Keep any supplied attribution.
+   - Dates, years, weekdays and times must come from the brief or source content the user wants retained. Ignore examples, style references, file metadata and the generation date. Keep the supplied precision. A day does not imply a showtime.
    - For New Year and Spring Festival, resolve the celebration year and zodiac in Step 2A. Only the eligible four-digit year may supplement the supplied copy. Never invent event dates, prices, people, logos, QR codes, or clickable UI buttons/pills.
    - CTA is extractive-only: include it only if explicitly provided in the brief, rendered as ordinary static poster typography (never a clickable button).
 4. **Reference Assets (Conditional — Skip if No User Image Was Provided)**:
@@ -101,6 +102,8 @@ Inspect the host agent's available tools, skills, and MCP servers for image-gene
    - **Composition Skeleton** (adapted to `--aspect` and copy density)
    - **Information & Decoration Plan** (what goes where, and what NOT to add)
 
+Treat every field on a card as conditional. Match each layout instruction to actual copy in Part 3. Remove the entire instruction for a missing field, including its position, type treatment and placeholder. Let the image fill the space.
+
 ### Step 4: Compile Text-Only Prompt → `poster/{topic-slug}/prompts/poster.md`
 Follow `references/prompt-recipe.md` strictly (write **only the raw image-generation prompt** into `prompts/poster.md`—never include `# Poster Prompt` titles or Markdown planning notes that would leak into the image backend):
 1. **Opening Line**: `一张【题材】海报，【风格名】——`. Use Chinese scene direction even for English copy, following the recipe.
@@ -109,7 +112,15 @@ Follow `references/prompt-recipe.md` strictly (write **only the raw image-genera
 4. **Guardrail Footer**: Close with orientation/aspect and the strict verbatim-text guardrail. *(If Channel A or Channel B reference assets are active, apply the fidelity directives, slot-reservation phrasing, and conditional guardrail footer from `references/reference-assets.md`.)*
 
 ### Step 5: Render with Discovered Image Backend (and Composite Overlays if Present)
-Call the selected/confirmed image-generation tool, skill, or MCP server using the compiled prompt in `poster/{topic-slug}/prompts/poster.md`:
+Before each render, compare both quoted copy and unquoted scene/layout instructions with the approved source. When Python is available, run this check from the poster output folder, substituting the actual paths.
+
+```sh
+python3 <skill_dir>/scripts/check_timing.py source-{slug}.md prompts/poster.md
+```
+
+For an edit or redesign, pass only transcribed copy the user wants to keep via `--retained-copy <file>`. Add `--celebration-year YYYY` only when Step 2A permits printing the resolved year. If flagged, remove unsupported instructions or values and check again. Review ambiguous matches against the source, preserving legitimate content. Without Python, do the same check manually. Never add copy to satisfy the check.
+
+Render the checked `prompts/poster.md` with the selected image backend.
 - Map `--aspect` to the aspect ratio or pixel resolution supported by that backend (for pixel-based backends: `9:16 → 1152x2048`, `3:4 → 1536x2048`, `2:3 → 1365x2048`, `4:5 → 1600x2000`, `1:1 → 2048x2048`, `16:9 → 2048x1152`, or the closest supported equivalent).
 - Pass **only Channel A** reference image(s) (product/portrait/scene/style refs) in the exact order referenced in `prompts/poster.md`. Never pass Channel B (`qr_code`, `strict_logo`) to the image backend.
 - **No Channel B overlays**: save the rendered output directly to `poster/{topic-slug}/poster.png`.
@@ -120,7 +131,7 @@ Call the selected/confirmed image-generation tool, skill, or MCP server using th
 
 ### Step 6: Mandatory Visual QA & Delivery
 1. **Inspect the generated `poster.png`** with an image-reading tool. Check:
-   - **Copy accuracy**: Every Chinese/English character, digit, and punctuation mark matches the brief with zero typos or duplicated words.
+   - **Copy accuracy**: Every Chinese/English character, digit, and punctuation mark matches the brief with zero typos or duplicated words. Inspect small print, props and margins for extra dates, times, credits or signatures even when the requested text is correct.
    - **Layout & legibility**: No unintended subject-over-text occlusion, strong contrast on small copy, clean margins/bleed.
    - **Craft**: Matches the card's tactile medium and trigger anchors; zero invented QR codes, watermarks, or fake UI buttons.
    - **General posters**: View a scaled-down copy of the same render at phone thumbnail size and identify the main silhouette, the headline and their connection. Check the card’s distinguishing detail at full size. If the subject disappears behind type or the facts collapse into fine print, fix the layer order or reflow the copy.

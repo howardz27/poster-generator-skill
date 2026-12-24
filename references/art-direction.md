@@ -28,7 +28,7 @@ A strong poster is not "a nice photo + text on top." Invent **one** concrete vis
 
 - **轮廓**。用一句话说清最先看见的形、它从哪一边进入、在哪里停。明确一处视觉重心和一片安静的形状。前后景靠大小、遮挡或虚实分开，避免把同样大的小物铺满四周。
 - **字与图**。给标题找一处具体依托，如顺着斜切面收笔、与门洞共用一边、隔着纸白与小景相望。只有风格需要时才穿插，明确谁在前，交叠限于不影响辨字的外缘。正文永远落在稳定、干净的色面。
-- **信息**。先读标题，再读最有用的一项事实，最后读细节。选一条主对齐线，重复相同的边距和组内间距。短文案让背景连起来。长文案按语义分行或分栏，为时间地点留出足够行高，缩减装饰，避免把整串信息缩成最底下一条细线。
+- **信息**。先读标题，再读最有用的一项事实，最后读细节。选一条主对齐线，重复相同的边距和组内间距。短文案让背景连起来。长文案按语义分行或分栏，为原文中的各项信息留出足够行高，缩减装饰，避免把整串信息缩成最底下一条细线。
 - **画幅**。窄竖幅让视线沿主题动作上下转折，长标题按词义换行。横幅沿长边展开动作，文字落在另一侧或相邻静区。方幅借对角或偏心平衡。信封等轴对称装置保留中轴，随画幅重排内文。
 - **色与质感**。先分明暗，再从主题提取主色。把最亮的反光、最浓的套色或最清晰的笔触放在关键接触处，其他区域退一步。平面印刷保留平面，留白风格让纸色参与造型。
 
@@ -61,4 +61,4 @@ Inspect `poster.png` directly via image reading:
 1. **Exact Copy**: Check every single Chinese character, English word, number, and symbol against `source-{slug}.md`. Catch any duplicated word (e.g., `RUN WITH US US`) or dropped stroke.
 2. **Spatial Integrity**: Verify the main subject does not cut a headline word in half unreadably; verify industrial/packaged product heroes remain 90–100% intact (not awkwardly sliced off at the frame edge); verify small copy has clean contrast against its local background.
 3. **Style Fidelity**: Verify tactile texture (paper grain, halftone dots, hard side light, brush drag) is actually visible—not degraded into smooth generic AI illustration or stock photography.
-4. **No Hallucinations**: Confirm zero unrequested QR codes, watermarks, fake logos, or leftover prompt instructions rendered as text.
+4. **No Hallucinations**: Inspect the margins, small type and scene details for invented dates, timestamps, signatures, QR codes, watermarks, fake logos or prompt instructions.
