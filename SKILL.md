@@ -44,7 +44,7 @@ Check `.baoyu-skills/poster-generator/EXTEND.md` or `~/.baoyu-skills/poster-gene
 3. **Hard Copy Rules**:
    - Preserve required text, numbers, names, and punctuation verbatim. For a quote alone, typeset the quote alone. Keep any supplied attribution.
    - Dates, years, weekdays and times must come from the brief or source content the user wants retained. Ignore examples, style references, file metadata and the generation date. Keep the supplied precision. A day does not imply a showtime.
-   - For New Year and Spring Festival, resolve the celebration year and zodiac in Step 2A. Only the eligible four-digit year may supplement the supplied copy. Never invent event dates, prices, people, logos, QR codes, or clickable UI buttons/pills.
+   - For New Year and Spring Festival, resolve the celebration year and zodiac in Step 2A. A computed year guides the artwork. Print it only if supplied as copy or the user explicitly requests a year mark. Never invent event dates, locations, prices, product specifications, credits, people, logos, QR codes, or clickable UI buttons/pills.
    - CTA is extractive-only: include it only if explicitly provided in the brief, rendered as ordinary static poster typography (never a clickable button).
 4. **Reference Assets (Conditional — Skip if No User Image Was Provided)**:
    - If the user attached or passed any image(s) (`--ref`), **read `references/reference-assets.md` now** before Step 2. Visually inspect each image together with the brief and classify it into **Channel A (Img2Img: `product`, `portrait`, `scene`, `style_layout`)** or **Channel B (Exact-Pixel Overlay: `qr_code`, `strict_logo`)**.
@@ -85,7 +85,7 @@ Inspect the host agent's available tools, skills, and MCP servers for image-gene
 - **Channel A reference images present** → prefer a discovered backend that supports image-to-image / reference-image input (if none supports it, inform the user instead of silently dropping the reference image).
 - **Exactly 1 image-generation tool/model is available** → use it directly.
 - **Multiple image-generation tools/models are available** (and unspecified) → include backend selection in the single combined confirmation below.
-- **No image-generation tool is available** → still complete Steps 1–4, save `poster/{topic-slug}/prompts/poster.md`, and report the prompt path so the user can render externally or install an image tool.
+- **No image-generation tool is available** → still complete Steps 1–3, save `poster/{topic-slug}/prompts/poster.md`, and report the prompt path so the user can render externally or install an image tool.
 
 #### 2C. Single Combined Confirmation (At Most Once)
 - If both **style** and **image backend** are already clear (explicitly requested, set in `EXTEND.md`, or only 1 backend exists and user asked to auto-decide) → **proceed directly without asking**.
@@ -95,7 +95,7 @@ Inspect the host agent's available tools, skills, and MCP servers for image-gene
   3. **Aspect Ratio & Language**: state the inferred defaults so the user can adjust if desired.
 
 ### Step 3: Read Style Card & Decide 4 Dynamic Variables
-1. In General Mode, read `references/styles/<style>.md`. Keep its medium and type, choose one visual relationship suited to the brief and specify how the title and facts fit that image. In Festival Mode use the selected section in `references/festivals/<festival-id>.md` for medium, action and typography. Apply the festival index’s composition and copy checks.
+1. In General Mode, read `references/styles/<style>.md` to load its **Locked Genes**, **Open Theme Variables**, and **Trigger Anchors**. In Festival Mode use the selected section in `references/festivals/<festival-id>.md` for medium, action and typography. Apply the festival index’s composition and copy checks.
 2. Read `references/art-direction.md` and lock the **4 Dynamic Variables** freshly for this brief:
    - **Design Device** (one memorable visual interaction between subject and message)
    - **Theme Palette** (tailored to the topic, respecting the card's contrast rule)
@@ -106,19 +106,19 @@ Treat every field on a card as conditional. Match each layout instruction to act
 
 ### Step 4: Compile Text-Only Prompt → `poster/{topic-slug}/prompts/poster.md`
 Follow `references/prompt-recipe.md` strictly (write **only the raw image-generation prompt** into `prompts/poster.md`—never include `# Poster Prompt` titles or Markdown planning notes that would leak into the image backend):
-1. **Opening Line**: `一张【题材】海报，【风格名】——`. Use Chinese scene direction even for English copy, following the recipe.
-2. **Gene + Variable Scene Block**: Concrete positive description of medium, tactile cues, theme palette, composition skeleton, subject action/crop/bleed, lighting, and purposeful 2nd-layer details. Use the card's material and composition cues once. Avoid percentage coordinates and avoid "leave giant empty blank boxes".
+1. **Opening Line**: `一张【题材】海报，【风格名】——` (or English equivalent; anchors medium immediately).
+2. **Gene + Variable Scene Block**: Concrete positive description of medium, tactile cues, theme palette, composition skeleton, subject action/crop/bleed, lighting, and purposeful 2nd-layer details. Weave in the style card's de-themed trigger anchors naturally. Avoid percentage coordinates and avoid "leave giant empty blank boxes".
 3. **Verbatim Copy Block (Native Typography)**: List every visible text item inside `“双引号”` (or `"..."`) paired with explicit position + typography/color treatment (e.g., `顶部一整行顶天立地冷银白超粗大字：“午夜噪浪”`).
 4. **Guardrail Footer**: Close with orientation/aspect and the strict verbatim-text guardrail. *(If Channel A or Channel B reference assets are active, apply the fidelity directives, slot-reservation phrasing, and conditional guardrail footer from `references/reference-assets.md`.)*
 
 ### Step 5: Render with Discovered Image Backend (and Composite Overlays if Present)
-Before each render, compare both quoted copy and unquoted scene/layout instructions with the approved source. When Python is available, run this check from the poster output folder, substituting the actual paths.
+Before each render, verify every supplied copy group including punctuation, repeated numbers and units. Compare both quoted copy and unquoted scene/layout instructions with the approved source. When Python is available, run this check from the poster output folder, substituting the actual paths.
 
 ```sh
 python3 <skill_dir>/scripts/check_timing.py source-{slug}.md prompts/poster.md
 ```
 
-For an edit or redesign, pass only transcribed copy the user wants to keep via `--retained-copy <file>`. Add `--celebration-year YYYY` only when Step 2A permits printing the resolved year. If flagged, remove unsupported instructions or values and check again. Review ambiguous matches against the source, preserving legitimate content. Without Python, do the same check manually. Never add copy to satisfy the check.
+For an edit or redesign, pass only transcribed copy the user wants to keep via `--retained-copy <file>`. Add `--celebration-year YYYY` only for an explicitly requested year mark calculated in Step 2A. If flagged, remove unsupported instructions or values and check again. Review ambiguous matches against the source, preserving legitimate content. Without Python, do the same check manually. Never add copy to satisfy the check.
 
 Render the checked `prompts/poster.md` with the selected image backend.
 - Map `--aspect` to the aspect ratio or pixel resolution supported by that backend (for pixel-based backends: `9:16 → 1152x2048`, `3:4 → 1536x2048`, `2:3 → 1365x2048`, `4:5 → 1600x2000`, `1:1 → 2048x2048`, `16:9 → 2048x1152`, or the closest supported equivalent).
@@ -132,12 +132,11 @@ Render the checked `prompts/poster.md` with the selected image backend.
 ### Step 6: Mandatory Visual QA & Delivery
 1. **Inspect the generated `poster.png`** with an image-reading tool. Check:
    - **Copy accuracy**: Every Chinese/English character, digit, and punctuation mark matches the brief with zero typos or duplicated words. Inspect small print, props and margins for extra dates, times, credits or signatures even when the requested text is correct.
+   - **Festival posters**: In a thumbnail of the same render, can you recognize the holiday and the brief’s subject from the image, and read the headline? At full size, verify the action and material details, plus any year, price and date. For New Year and Spring Festival, check the target year against the event date and verify any zodiac artwork. Reject unintended year labels or zodiac symbols.
    - **Layout & legibility**: No unintended subject-over-text occlusion, strong contrast on small copy, clean margins/bleed.
    - **Craft**: Matches the card's tactile medium and trigger anchors; zero invented QR codes, watermarks, or fake UI buttons.
-   - **General posters**: View a scaled-down copy of the same render at phone thumbnail size and identify the main silhouette, the headline and their connection. Check the card’s distinguishing detail at full size. If the subject disappears behind type or the facts collapse into fine print, fix the layer order or reflow the copy.
-   - **Festival posters**: In a thumbnail of the same render, can you recognize the holiday and the brief’s subject from the image, and read the headline? At full size, verify the action and material details, plus any year, price and date. For New Year and Spring Festival, check the target year against the event date and verify any zodiac artwork. Reject unintended year labels or zodiac symbols.
    - **Reference Assets (if provided)**: Channel A subject matches the original reference faithfully; Channel B QR code / brand logo is crisp, unclipped, high-contrast, properly seated in its reserved slot with clean quiet zone and zero fake-QR/duplicate-logo residue.
-2. If any defect is found: if only Channel B placement/sizing/backing needs tuning, re-run `composite_overlay.py` directly on `poster_raw.png`; otherwise diagnose the exact root cause in `prompts/poster.md`, fix it, and regenerate once. Keep both versions and their prompts for comparison. Stop after two images total per poster by default. Deliver the stronger version with its matching prompt and flag unresolved defects.
+2. If any defect is found: if only Channel B placement/sizing/backing needs tuning, re-run `composite_overlay.py` directly on `poster_raw.png`; otherwise diagnose the exact root cause in `prompts/poster.md`, fix it, and regenerate once (max 2 renders per poster by default).
 3. Deliver the final clickable path to `poster/{topic-slug}/poster.png` and a brief summary (style card used, chosen variables, reference-asset routing if any, aspect ratio, and image backend used).
 
 ## Output Structure

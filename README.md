@@ -17,6 +17,8 @@
 
 ## General poster styles (30)
 
+These examples come from several development rounds. Some briefs specified composition or typography, and some posters went through revisions. Use the [30 information-only Chinese briefs](tests/briefs_zh.json) to test automatic style selection or specify the corresponding style ID to test each style individually.
+
 Try bold type and action photography for a race, soft daylight and open space for a tea launch, or a miniature clay scene for a family workshop. The palette and layout adapt to the subject, amount of text and format.
 
 |  |  |  |  |  |
@@ -45,9 +47,9 @@ Try bold type and action photography for a race, soft daylight and open space fo
 
 ### Automatic year and zodiac selection
 
-If you leave out the year, the skill uses your local date to determine which year to welcome and which zodiac animal to feature for Lunar New Year.
+If you leave out the year, the skill uses your local date to determine the upcoming year and Lunar New Year animal. The poster prints a year only if you supply it in the copy or ask to display it. Event dates, weekdays and times come from your brief.
 
-The briefs for these four posters left both the year and the animal open. The skill automatically selected **2027, the Year of the Goat**.
+An earlier version generated these four examples. The briefs specified neither the year nor the animal, so the skill selected **2027, the Year of the Goat**.
 
 ![Four English Year of the Goat posters rendered with GPT-Image in paper cutting, lantern craft, painted clay and gold foil](examples/festivals/spring-zodiac-en.jpg)
 
@@ -113,10 +115,7 @@ git clone https://github.com/howardz27/poster-generator-skill.git \
 <summary>More examples and optional settings</summary>
 
 ```text
-Make me a 9:16 vertical poster for this event in English (style: luxury-editorial).
-Title: Design Systems Summit 2026
-Dates: June 26–28, 2026 · San Francisco
-...
+Make a poster for “Design Systems Summit 2026” with the event details “June 26–28, 2026 · San Francisco”.
 ```
 
 | Option | Behavior |
@@ -141,13 +140,9 @@ python3 -m pip install "Pillow>=9.1"
 
 </details>
 
-## How it works
+## Architecture & Workflow
 
-![Six steps from the original brief through style selection, art direction, prompt writing, rendering and visual review](examples/architecture-en.png)
-
-- **Style and composition.** A style defines the medium, lettering and contrast. The layout responds to the brief. For instance, in the frosted glass style, the information panels face forward while light bends behind them.
-- **Copy and assets.** The agent separates design instructions from the words to print and assigns space to headlines, features and event details. Photos guide the image, while original logos and QR codes go into reserved spaces.
-- **Visual review.** The agent checks the subject and headline at thumbnail size, then inspects the same image at full size for text and asset details. The thumbnail requires no extra render. When a new render is needed, the agent revises the prompt and retries once by default.
+![Poster Generator Skill Architecture & Workflow](examples/architecture-en.png)
 
 ## More from SummaGraph
 
