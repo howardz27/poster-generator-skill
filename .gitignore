@@ -22,6 +22,10 @@ output/
 !docs/**/*.jpg
 !docs/**/*.jpeg
 !docs/**/*.webp
+!tests/fixtures/**/*.png
+!tests/fixtures/**/*.jpg
+!tests/fixtures/**/*.jpeg
+!tests/fixtures/**/*.webp
 
 # User / project-level overrides
 .baoyu-skills/

@@ -1,0 +1,290 @@
+{
+  "codeorbit": {
+    "title": "CodeOrbit · 版式迁移与严格标志（CodeOrbit-loops.html）",
+    "scope": "layout_only",
+    "aspect": "3:4",
+    "lang": "en",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "no_screen_source": true,
+    "expected_roles": ["strict_logo", "style_layout"],
+    "expected_quotes": ["CodeOrbit", "Coding practice tracker with a daily habit orbit."],
+    "refs": [
+      "tests/fixtures/codeorbit/logo.png",
+      "tests/fixtures/codeorbit/layout_ref.png"
+    ],
+    "brief_file": "tests/fixtures/codeorbit/brief.md"
+  },
+  "quiet-product": {
+    "title": "咖啡罐 · 只借版式（偏左构图 + 浅蓝平涂）",
+    "scope": "layout_only",
+    "aspect": "9:16",
+    "lang": "en",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["style_layout", "product"],
+    "expected_quotes": ["Morning Roast", "Single Origin"],
+    "refs": [
+      "examples/en/quiet-window-luxury.jpg",
+      "examples/ref-cases/assets/coffee_tin.jpg"
+    ],
+    "brief": "图1只借版式。用图2的咖啡罐实物做一张海报，换成平涂的浅蓝背景和深蓝字，保留包装原样。只用以下文案。\n主标题：Morning Roast\n副标题：Single Origin"
+  },
+  "vertical": {
+    "title": "折纸工作坊 · 右上双列竖排与居中留白",
+    "scope": "layout_only",
+    "aspect": "9:16",
+    "lang": "zh",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["style_layout"],
+    "expected_quotes": ["一纸一折，飞向春天", "社区折纸工作坊"],
+    "refs": [
+      "examples/zh/botanical-stamp-pun.jpg"
+    ],
+    "brief": "借这张图的版式给折纸工作坊做海报。中间换成实拍的橙色纸鹤，底色白。只用以下文案。\n主标题：一纸一折，飞向春天\n副标题：社区折纸工作坊"
+  },
+  "print": {
+    "title": "河流保护 · 复古丝网版画完整风格迁移",
+    "scope": "full_style_layout",
+    "aspect": "9:16",
+    "lang": "en",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["style_layout"],
+    "expected_quotes": ["LET THE RIVER RUN", "Keep the passage open."],
+    "refs": [
+      "examples/en/screenprint-silhouette.jpg"
+    ],
+    "brief": "Make a river conservation poster in the same visual style as the example. Show salmon swimming upstream past a dam. Use only the supplied text.\nHeadline: LET THE RIVER RUN\nSubtitle: Keep the passage open."
+  },
+  "split": {
+    "title": "海边露营 · 双参考图分工（图1版式 + 图2孔版色彩质感）",
+    "scope": "multi_ref_split",
+    "aspect": "9:16",
+    "lang": "zh",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["style_layout", "style_layout"],
+    "expected_quotes": ["听潮露营", "把夜晚交给海风"],
+    "refs": [
+      "examples/zh/ink-wash-editorial.jpg",
+      "examples/en/risograph-zine.jpg"
+    ],
+    "brief": "第一张给版式，第二张只给配色和印刷质感。改成海边露营活动，主视觉是帐篷与海浪。只用以下文案。\n主标题：听潮露营\n副标题：把夜晚交给海风"
+  },
+  "palette": {
+    "title": "周末放风 · 只取配色并改为 16:9 纯色平面",
+    "scope": "palette_only",
+    "aspect": "16:9",
+    "lang": "zh",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["style_layout"],
+    "expected_quotes": ["周末放风"],
+    "refs": [
+      "examples/en/risograph-zine.jpg"
+    ],
+    "brief": "只取参考图的配色，不借图案、字体、版式和材质。做横版 16:9 纯色平面设计，左边一个放大的风筝剪影，右边放一行标题，右对齐。只用以下文案。\n主标题：周末放风"
+  },
+  "qr-first": {
+    "title": "咖啡品鉴 · 二维码先上传 + 实物 + 版式参考",
+    "scope": "multi_ref_split",
+    "aspect": "9:16",
+    "lang": "en",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "has_qr": true,
+    "expected_roles": ["qr_code", "product", "style_layout"],
+    "expected_quotes": ["Harbor Roast", "Tasting Session"],
+    "refs": [
+      "examples/ref-cases/assets/qr-summagraph.png",
+      "examples/ref-cases/assets/coffee_tin.jpg",
+      "examples/en/quiet-window-luxury.jpg"
+    ],
+    "brief": "第一张是报名二维码，放右下角。第二张是咖啡实物，第三张只借海报版式。咖啡罐正面完整可见。只用以下文案。\n主标题：Harbor Roast\n副标题：Tasting Session"
+  },
+  "catalog": {
+    "title": "春日风筝展 · 锁定水彩风格卡 + 局部标题位置参考",
+    "scope": "catalog_with_cue",
+    "aspect": "3:4",
+    "lang": "zh",
+    "style": "watercolor-field-notes",
+    "expected_style": "watercolor-field-notes",
+    "strict_copy": true,
+    "expected_roles": ["style_layout"],
+    "expected_quotes": ["纸鸢入云"],
+    "refs": [
+      "examples/zh/retro-kraft-collage.jpg"
+    ],
+    "brief": "使用我指定的内置风格 watercolor-field-notes，上传的样张只参考大标题的摆放位置。做一张春日风筝展海报。只用以下文案。\n主标题：纸鸢入云"
+  },
+  "no-copy": {
+    "title": "青瓷茶盏 · 完整水墨风格迁移（无字无标记）",
+    "scope": "full_style_layout",
+    "aspect": "9:16",
+    "lang": "zh",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "no_text": true,
+    "expected_roles": ["style_layout"],
+    "expected_quotes": [],
+    "refs": [
+      "examples/en/japanese-ma-minimal.jpg"
+    ],
+    "brief": "请完全沿用参考海报的画面风格和留白，把主体换成一只青瓷茶盏。不要任何文字，不保留标记。"
+  },
+  "dark-brush-transfer": {
+    "title": "暗烘浓缩 · 零提示词完整风格迁移（手冲浓缩咖啡壶）",
+    "scope": "full_style_layout",
+    "aspect": "9:16",
+    "lang": "zh",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["style_layout"],
+    "expected_quotes": [
+      "暗烘 浓缩风暴",
+      "深烘日晒埃塞，一口点燃深夜",
+      "黑巧可可风味 / 19g 双倍萃取 / 绵密黄金油脂",
+      "¥48"
+    ],
+    "refs": [
+      "examples/zh/dark-brush-impact.jpg"
+    ],
+    "brief": "参考这张海报的风格，做一张手冲浓缩咖啡壶新品海报，主体换成手冲浓缩咖啡壶与飞溅咖啡豆。只用以下文案，不补日期。\n主标题：暗烘 浓缩风暴\n副标题：深烘日晒埃塞，一口点燃深夜\n卖点：黑巧可可风味 / 19g 双倍萃取 / 绵密黄金油脂\n价格：¥48"
+  },
+  "pop-comic-transfer": {
+    "title": "黑胶市集 · 零提示词完整风格迁移（黑胶唱片市集）",
+    "scope": "full_style_layout",
+    "aspect": "9:16",
+    "lang": "zh",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["style_layout"],
+    "expected_quotes": [
+      "淘遍绝版唱片？周末见！",
+      "黑胶 寻宝市集!",
+      "现场亮点：3000+ 二手黑胶、独立厂牌首发与试听角",
+      "入场福利：自带旧唱片可换购现金抵用券",
+      "周六 11:00–20:00 · 愚园路红砖院"
+    ],
+    "refs": [
+      "examples/zh/pop-burst-commercial.jpg"
+    ],
+    "brief": "参考这张海报的风格，做一张黑胶唱片市集海报，主体换成手持旋转黑胶唱片与音符飞溅。只用以下文案。\n顶部气泡：淘遍绝版唱片？周末见！\n主标题：黑胶 寻宝市集!\n卡片1：现场亮点：3000+ 二手黑胶、独立厂牌首发与试听角\n卡片2：入场福利：自带旧唱片可换购现金抵用券\n底栏：周六 11:00–20:00 · 愚园路红砖院"
+  },
+  "clay-diorama-transfer": {
+    "title": "暖炉面包屋 · 零提示词完整风格迁移（酸种面包工坊）",
+    "scope": "full_style_layout",
+    "aspect": "9:16",
+    "lang": "zh",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["style_layout"],
+    "expected_quotes": [
+      "暖炉面包屋",
+      "揉一团老面，烤出秋日香气",
+      "天然酵母手作体验 · 含现烤酸种面包带走",
+      "11月15日 周日 14:00 – 17:00",
+      "安福路烘焙工坊 · 限额 12 人"
+    ],
+    "refs": [
+      "examples/zh/tactile-clay-diorama.jpg"
+    ],
+    "brief": "参考这张海报的风格，做一张酸种面包烘焙工坊海报，主题换成几位小面包师围着大酸种面包制作、配一小篮麦穗。只用以下文案。\n主标题：暖炉面包屋\n副标题：揉一团老面，烤出秋日香气\n说明：天然酵母手作体验 · 含现烤酸种面包带走\n时间：11月15日 周日 14:00 – 17:00\n地点：安福路烘焙工坊 · 限额 12 人"
+  },
+  "cross-lang-brutalism": {
+    "title": "Open Source Lab · 零提示词跨语言风格迁移（中→英）",
+    "scope": "full_style_layout",
+    "aspect": "9:16",
+    "lang": "en",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["style_layout"],
+    "expected_quotes": [
+      "OPEN SOURCE LAB",
+      "CODE → BUILD",
+      "FORK → SHIP",
+      "TEST → MERGE",
+      "48H GLOBAL SPRINT · FREE ENTRY",
+      "NOV 21–22 · SHANGHAI TECH HUB",
+      "Dev x Craft"
+    ],
+    "refs": [
+      "examples/zh/graphic-brutalism.jpg"
+    ],
+    "brief": "Follow the style of this reference poster to make an English developer event poster (no Chinese characters). Replace the hand holding a pen with a hand pressing a mechanical keycap. Use only the supplied text.\nHeadline: OPEN SOURCE LAB\nTags: CODE → BUILD / FORK → SHIP / TEST → MERGE\nFooter 1: 48H GLOBAL SPRINT · FREE ENTRY\nFooter 2: NOV 21–22 · SHANGHAI TECH HUB\nBadge: Dev x Craft"
+  },
+  "cross-aspect-retro": {
+    "title": "深空观测站 · 零提示词跨画幅风格迁移（9:16英→16:9中）",
+    "scope": "style_only_cross_aspect",
+    "aspect": "16:9",
+    "lang": "zh",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["style_layout"],
+    "expected_quotes": [
+      "深空观测站",
+      "1950年代复古星际探索特展",
+      "2026.11.08 – 12.20 · 上海天文馆"
+    ],
+    "refs": [
+      "examples/en/retro-futurism.jpg"
+    ],
+    "brief": "参考这张海报的风格，改成 16:9 横版，做一张天文特展中文海报，主体换成射电望远镜穹顶与火箭尾迹。只用以下中文文案，不出现英文。\n主标题：深空观测站\n副标题：1950年代复古星际探索特展\n底栏：2026.11.08 – 12.20 · 上海天文馆"
+  },
+  "portrait-magazine-layer": {
+    "title": "Quiet Systems · 零提示词真人像 + 风格迁移",
+    "scope": "multi_ref_split",
+    "aspect": "9:16",
+    "lang": "en",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["portrait", "style_layout"],
+    "expected_quotes": [
+      "QUIET SYSTEMS",
+      "CHEN MEILING · DESIGNING FOR CALM TECHNOLOGY",
+      "How Architecture Shapes Human Attention",
+      "FRI NOV 14 · 19:00 · SHANGHAI"
+    ],
+    "refs": [
+      "examples/ref-cases/assets/speaker_portrait.jpg",
+      "examples/en/magazine-type-layer.jpg"
+    ],
+    "brief": "Image 1 is the real speaker portrait. Follow the visual style and layout of Image 2 to create a keynote poster using only the supplied text.\nHeadline: QUIET SYSTEMS\nSubhead: CHEN MEILING · DESIGNING FOR CALM TECHNOLOGY\nPull quote: How Architecture Shapes Human Attention\nFooter: FRI NOV 14 · 19:00 · SHANGHAI"
+  },
+  "logo-with-style-ref": {
+    "title": "Atelier Mora · 零提示词品牌 Logo + 风格迁移",
+    "scope": "multi_ref_split",
+    "aspect": "9:16",
+    "lang": "en",
+    "style": "auto",
+    "expected_style": "reference-style",
+    "strict_copy": true,
+    "expected_roles": ["strict_logo", "style_layout"],
+    "expected_quotes": [
+      "Stone & Ash",
+      "AUTUMN CERAMIC SERIES",
+      "HAND-THROWN STONEWARE · LIMITED EDITION"
+    ],
+    "refs": [
+      "examples/ref-cases/assets/logo_atelier_dark.png",
+      "examples/en/quiet-window-luxury.jpg"
+    ],
+    "brief": "Image 1 is our brand logo. Follow the visual style of Image 2 to make a poster for a handcrafted stoneware ceramic vase with a dried reed. Use only the supplied text.\nHeadline: Stone & Ash\nSubtitle: AUTUMN CERAMIC SERIES\nCaption: HAND-THROWN STONEWARE · LIMITED EDITION"
+  }
+}

@@ -1,10 +1,60 @@
-# Pure Text-Only Prompt Recipe
+# Prompt Recipe (Reference-Style & Pure Text-Only)
 
-This prompt structure is model-agnostic and empirically verified across modern native-typography image backends (e.g., GPT-Image, MiniMax H3, Seedream) for high aesthetic craft and near-100% Chinese/English text accuracy.
+This prompt structure is model-agnostic and empirically verified across modern native-typography image backends (e.g., GPT-Image, MiniMax H3, Seedream) for high aesthetic craft, faithful style transfer, and near-100% Chinese/English text accuracy.
 
 ---
 
-## Standard 4-Part Prompt Blueprint
+## Reference-Style Prompt Blueprint (When `style_layout` Is Active)
+
+When one or more `style_layout` reference images are active (and `--style` is `reference-style`, or a catalog style combined with a reference cue), **use this Mirror-and-Replace 4-Part Structure** instead of the General Mode template below. Write in concise, concrete **Chinese** for all visual craft, palette, lighting, and spatial instructions, while locking all visible poster copy strictly inside `“双引号”` in the requested `--lang` language.
+
+> **Core Principle — Make Text and Reference Pixels Pull Together**: Never write a vague one-liner like `"沿用参考图1的风格"` and hope the image model guesses the rest. Mirror every locked observation from your `analyze_reference.py` + visual DNA extraction concretely in positive visual prose so the text encoder and image reference reinforce each other 100%.
+
+### Pattern A: Full Style / Style-Only / Multi-Ref Split (Scopes A, B, D, E)
+1. **Part 1 — Role & Scope Lock (1–2 sentences)**:
+   Name the target aspect ratio, topic, exact 1-based **Channel A** image indices (`参考图1`, `参考图2`, … — skipping excluded Channel B QR/logo overlays!), and the **exact scope** of each image:
+   - *Full Style + Layout*: `一张【画幅】【题材】海报，严格复刻参考图1的【具体媒介工艺，如复古四色平涂丝网版画/高饱和波普漫画/手作哑光黏土立体书】视觉风格、色彩结构、字体气质与构图骨架，仅将画面主体与文案替换为新内容。`
+   - *Style Only (Cross-Aspect)*: `一张【画幅】【题材】海报，严格沿用参考图1的【具体媒介工艺】画风、肌理、色彩配比与字体气质，按【画幅】重新组织构图，完全替换主体与文案。`
+   - *Multi-Ref Split*: `一张【画幅】【题材】海报，参考图1仅提供版式骨架、文字方向与留白重心，参考图2仅提供色彩配比与印刷肌理，仅呈现以下新主体与文案。`
+   - *Palette Only*: `一张【画幅】【题材】海报，参考图1仅提供核心配色组合，图形、版式、字体与纯净平整无纹理的平面材质全部重新设计。`
+2. **Part 2 — Concrete Visual DNA & New Hero Scene (1–2 cohesive paragraphs)**:
+   Concretely articulate every locked visual gene observed from the reference (within scope) applied directly to the **new subject**:
+   - **媒介与表面工艺**: Exact medium, grain/paper fiber/halftone dots/ink misregistration/worn outer paper border/hard offset shadow/matte clay texture/studio lighting direction (or flat zero-texture cleanliness for flat/palette-only briefs).
+   - **色彩结构与配比（默认严格复刻参考图配色）**: Explicitly lock the reference's exact ground color, dominant mass color, secondary color, and **small vivid accent color** with their hex/hue cues and area proportions (never swap to a topic-guessed palette unless the user explicitly overrides colors; never drop a real accent or invent an ungrounded hue).
+   - **构图骨架、核心装置与新主体**: Describe the new subject performing the reference's **exact signature visual device** in the **exact same spatial balance** (left-anchored vs centered vs right-bleeding, bleed edges vs margins, depth overlap with type, and concrete continuous negative-space surfaces). For an object-swap scene (e.g., swapping kettle → celadon teacup under ink-wash eaves), explicitly retain the surrounding framing elements (eaves, pillar, stone ledge, mist, paper grain) while replacing only the focal object.
+   - *(If a Channel A `product` / `portrait` is included, weave in its fidelity directive from `references/reference-assets.md` Section 2D.)*
+   - *(If a Channel B QR code or logo is active, keep its target corner/zone clean and continuous with the poster's natural surface per `references/reference-assets.md` Section 3A—never ask the image model to paint a white placeholder box for a QR code!)*
+3. **Part 3 — Verbatim Copy Map Mirroring Reference Typography DNA (One line per text group)**:
+   List each approved text group **once** inside `“双引号”` with **exact position + alignment axis + orientation/tilt/columns + exact letterform anatomy + color/ink treatment + relative scale**:
+   - Preserve exact spelling and capitalization. **Line-break punctuation**: when a short display headline has an internal clause comma (`，` / `、` / `,`) and breaks across two lines or two vertical columns, **omit that mid-break comma** cleanly (`右上角自右向左两列竖排，右列“一纸一折”、左列“飞向春天”` — no dangling comma hanging off a column end!). Keep sentence-ending `!`/`?` and full-sentence subtitle periods (e.g., `Keep the passage open.`).
+   - **Separated display zones & shorter numerals**: if the reference splits its giant headline across two non-adjacent regions divided by a central graphic (e.g., top giant word + central cutout + bottom giant words), map each zone explicitly to its corresponding verbatim words (`顶部巨字：“OPEN”` + `下半幅两行巨字：“SOURCE LAB”`) rather than putting all words into one quote and leaving the second giant zone unassigned! When a shorter numeral/price replaces a giant longer numeral in the reference (e.g., 2-digit `“¥48”` replacing a 3-digit reference price), never stretch it edge-to-edge across the old width—specify its exact concise digit count and clean margin (`仅两位数字、留有干净边距的价格：“¥48”`) so residual reference digits cannot bleed in.
+   - Match the reference's real alignment (`居中` / `左对齐` / `右对齐`), real column/line count (`单列竖排` / `双列竖排` / `两行上扬约12度` / `两行紧排满宽`), and real letterform (`高挑极窄无衬线` / `极粗压缩磨损板状衬线` / `白色倾斜粗胖漫画字配粗黑描边硬影` / `立体圆润哑光黏土塑形字`).
+   - Omit every reference text slot that has no matching approved copy — do not describe empty text slots.
+4. **Part 4 — Strict Guardrail Footer**:
+   Use the matching language/Channel-B guardrail footer below.
+
+### Pattern B: Layout-Only & Strict-Copy Compact Blueprint (Scope C — e.g., Brand / Product Redesign)
+When the user wants **layout/hierarchy only** (especially with strict zero-invention copy rules and missing screenshots/features), keep the prompt **razor-clean and strictly positive-only**:
+1. **画布与边界** (1 sentence): State aspect ratio, topic, which reference supplies layout/hierarchy ONLY, the approved flat/clean background color & finish, and exact count of approved elements. **Do NOT enumerate excluded reference objects** (no `"不借用手机、手持、气泡、加号、网址"` — leave them completely unmentioned!).
+2. **主视觉与品牌标志尺度** (1 concise paragraph): Clearly separate the **main visual / physical carrier** from the **brand logo** (never inflate a logo to 60–90% width as a giant sticker!):
+   - For a **real product / subject**: describe its exact alignment (`居中` / `左下方偏左，右侧大片留空` / `右下方出血`), edge anchors, and faithful preservation.
+   - For an **app-launch layout reference with a logo and no UI screenshots**: retain the reference's sleek hand-held or bottom-anchored minimalist smartphone silhouette as the hero stage, keep the phone screen a **pure solid-color brand splash screen with ZERO fabricated UI chrome** (no search bar, buttons, icons, charts, or feature cards), and seat the official logo centered neatly inside the screen at a refined app-icon scale (~22%–26% of poster width — placed via Channel B exact-pixel `composite_overlay.py` on a clean solid screen by default, or placed once as Channel A if host routing overrides logos).
+   - For a **corner/header brand logo** alongside a poster subject: describe the authentic topic hero in full, and reserve a clean, quiet corner/header zone (or seat the logo secondarily at ~14%–24% width).
+3. **原文排版** (1 line per approved copy group): Put exact position, shared alignment axis (`顶部居中` / `左上左对齐`), letterform skeleton matching the reference's visual proportion (e.g., tall condensed modern geometric sans matching a tall narrow headline, preserving exact mixed case!), scale, spacing, and exact verbatim quote on the SAME line. Zero text layout instructions outside these lines.
+4. **收尾**: Matching strict verbatim guardrail footer (plus Channel B clause if applicable).
+
+### Pattern C: No-Copy / Textless Style Transfer
+When the user explicitly forbids all text (`不要任何文字` / `no text`):
+- Follow Pattern A for Parts 1–2 (preserving the reference's full medium, framing scenery, composition weight, and intentional open space where text used to sit).
+- **Omit Part 3 completely** (zero quoted strings, zero text slots, and if marks/stamps are also forbidden, explicitly omit any red seal or colored square mark).
+- **Part 4 — No-Text Guardrail Footer**:
+  ```text
+  整幅画面不含任何文字、字母、数字、印章、色块标记、落款、二维码、伪造标志或水印，所有留白区域保持纯净连续。
+  ```
+
+---
+
+## Standard 4-Part Prompt Blueprint (Pure Text-Only & Catalog Styles)
 
 Assemble `prompts/poster.md` in this exact order using concise, concrete **Chinese** for all visual genes, craft, lighting, and layout instructions (directly reusing the style card's proven Chinese trigger anchors with zero translation loss), while locking all visible poster copy inside `“双引号”` strictly in the target `--lang` language:
 
@@ -36,7 +86,7 @@ List each supplied text group inside `“双引号”` with **exact position + t
 画面文字仅使用双引号内的文案，逐字准确、清晰无乱码、每项只出现一次，不画引号，不把设计描述写成文字，不自行补写日期、年份、星期、时刻或落款，不添加二维码、水印、伪造标志或额外按钮。
 ```
 
-> **User-Supplied Reference Images**: When the user provides product/portrait/style references, a QR code, or a strict brand logo, keep this exact 4-part blueprint and apply the fidelity directives, slot-reservation rules, and conditional guardrail footer from `references/reference-assets.md`. When no user image is provided, use this pure text-only blueprint verbatim.
+> **User-Supplied Reference Images**: When the user provides product/portrait/style references, a QR code, or a strict brand logo, apply the Reference-Style Blueprint above (for `style_layout`) and the fidelity directives, slot-reservation rules, and conditional guardrail footer from `references/reference-assets.md`. When no user image is provided, use this pure text-only blueprint verbatim.
 
 ---
 
@@ -58,16 +108,19 @@ List each supplied text group inside `“双引号”` with **exact position + t
 - **版画粗宋**：厚重米白粗宋体大字、带轻微版画油墨磨损肌理
 
 ### Anti-Failure Rules（避坑铁律）
-1. **Never write percentage layout boxes** (`左上 15%-40% 留白不画任何东西`): models obey "blank" over "style" and output sterile stock images. Use relative spatial verbs instead (`撑满全宽`、`从左下斜伸出画`、`压在暗部留白处`).
+1. **Never write percentage layout boxes for empty space** (`左上 15%-40% 留白不画任何东西`): models obey "blank" over "style" and output sterile stock images. Use relative spatial verbs and continuous surface materials instead (`撑满全宽`、`从左下斜伸出画`、`上半幅与右侧大片露出温暖米白宣纸面`).
 2. **Never leave title font unspecified**: always describe the exact display letterform so the model designs the typography instead of stamping plain system sans-serif.
-3. **Keep copy density realistic**: A single line can carry the poster. Group any supplied supporting details by meaning. If the brief has >80 Chinese characters of dense prose, summarize non-verbatim prose (when permitted) or widen negative space cleanly.
-4. **Raw Prompt Only in `prompts/poster.md`**: Store **only** the pure 4-part prompt text in `prompts/poster.md`—never prepend `# Poster Prompt`, `**4 Dynamic Variables**`, or Markdown metadata headers that would pollute the image backend when passed via `$(cat prompts/poster.md)`.
+3. **Never write vague style-reference prompts** (`沿用图1的风格` without concretely describing medium, texture, color ratios, typography anatomy, and visual device): image models drift back to generic defaults unless the prompt concretely mirrors the reference's visual DNA.
+4. **Keep copy density realistic**: A single line can carry the poster. Group any supplied supporting details by meaning. If the brief has >80 Chinese characters of dense prose, summarize non-verbatim prose (when permitted) or widen negative space cleanly.
+5. **Raw Prompt Only in `prompts/poster.md`**: Store **only** the pure 4-part prompt text in `prompts/poster.md`—never prepend `# Poster Prompt`, `**4 Dynamic Variables**`, or Markdown metadata headers that would pollute the image backend when passed via `$(cat prompts/poster.md)`.
 
 ---
 
 ## 英文 / 拉丁语海报：中文画面引擎 + 西文字体映射规范（When `--lang en`）
 
-制作纯英文（或拉丁字母）海报时，**不要整篇改写成松散英文长段落**——直接沿用上方**完全一致的中文四段式结构**描述媒介、光影、创意装置、构图张力与触发锚词（篇幅保持凝练，约 700–1,100 汉字），仅把双引号内的全部可见文案锁死为英文原文，并在描写字体与版式时严格应用以下**西文字体映射规则**（绝不把汉字专属字体基因生硬照搬给英文）：
+制作纯英文（或拉丁字母）海报时，**不要整篇改写成松散英文长段落**——直接沿用上方**完全一致的中文四段式结构**描述媒介、光影、创意装置、构图张力与触发锚词，仅把双引号内的全部可见文案锁死为英文原文（严格保留拼写、大小写与标点）。
+- **在 `reference-style` 模式下**：直接沿用参考图观察到的西文字体骨架、宽窄比例、倾斜角度、对齐轴与层级（遵循用户指定的字体范围与原文大小写），直接使用下方英文尾注，跳过下方的通用风格卡字体映射表与篇幅目标。
+- **在通用风格卡模式下**（篇幅约 700–1,100 汉字，节日卡按节日规则），严格应用以下**西文字体映射规则**（绝不把汉字专属字体基因生硬照搬给英文）：
 
 ### 1. 西文字体与排版自动映射表
 - **东方书法 / 毛笔行草类**（如 `ink-wash-editorial`、`narrative-scroll-paint`、`japanese-ma-minimal`）：

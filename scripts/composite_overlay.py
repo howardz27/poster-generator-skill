@@ -380,8 +380,144 @@ def detect_reserved_slots(
     return candidates[:max_candidates]
 
 
-def render_grid_overlay(img: Image.Image, candidates: List[Dict], out_path: Path) -> None:
-    """Save a visual inspection copy with 0.1 normalized grid lines & candidates."""
+def suggest_qr_slots(
+    img: Image.Image,
+    anchor: str = "bottom-right",
+    size_ratio: float = 0.165,
+    margin_ratio: float = 0.05,
+    max_candidates: int = 3,
+) -> List[Dict]:
+    """Suggest clean, low-occlusion QR placement boxes in a poster WITHOUT any drawn placeholder.
+
+    Computes an RGB gradient-energy map (high on subjects, text, props, and sharp
+    surface transitions; low on calm continuous background), uses a 2D integral image
+    for fast O(1) box scoring, and ranks compact square positions near the target corner.
+    """
+    orig_w, orig_h = img.size
+    rgb_full = img.convert("RGB")
+    scale = min(1.0, 220.0 / float(max(orig_w, 1)))
+    sw = max(32, int(round(orig_w * scale)))
+    sh = max(32, int(round(orig_h * scale)))
+    small = rgb_full.resize((sw, sh), Image.Resampling.BILINEAR)
+    px = small.load()
+
+    # Build gradient energy grid + 2D prefix sums
+    energy = [[0.0] * sw for _ in range(sh)]
+    for y in range(1, sh - 1):
+        for x in range(1, sw - 1):
+            c_r, c_l = px[x + 1, y], px[x - 1, y]
+            c_d, c_u = px[x, y + 1], px[x, y - 1]
+            gx = abs(c_r[0] - c_l[0]) + abs(c_r[1] - c_l[1]) + abs(c_r[2] - c_l[2])
+            gy = abs(c_d[0] - c_u[0]) + abs(c_d[1] - c_u[1]) + abs(c_d[2] - c_u[2])
+            energy[y][x] = float(gx + gy) / 6.0  # ~0..255
+
+    psum = [[0.0] * (sw + 1) for _ in range(sh + 1)]
+    for y in range(sh):
+        row_sum = 0.0
+        for x in range(sw):
+            row_sum += energy[y][x]
+            psum[y + 1][x + 1] = psum[y][x + 1] + row_sum
+
+    def box_mean_energy(x1: int, y1: int, x2: int, y2: int) -> float:
+        x1c, y1c = max(0, x1), max(0, y1)
+        x2c, y2c = min(sw, x2), min(sh, y2)
+        area = max(1, (x2c - x1c) * (y2c - y1c))
+        total = psum[y2c][x2c] - psum[y1c][x2c] - psum[y2c][x1c] + psum[y1c][x1c]
+        return total / float(area)
+
+    short_s = min(sw, sh)
+    side_s = max(16, int(round(short_s * size_ratio)))
+    margin_x = max(4, int(round(sw * margin_ratio)))
+    margin_y = max(4, int(round(sh * margin_ratio)))
+    buf = max(3, int(round(side_s * 0.14)))
+
+    a = anchor.strip().lower().replace("_", "-")
+    if "left" in a:
+        x_lo, x_hi = margin_x, max(margin_x + 1, int(sw * 0.48) - side_s)
+        pref_x = margin_x
+    elif "center" in a:
+        x_lo = max(margin_x, int(sw * 0.25))
+        x_hi = max(x_lo + 1, int(sw * 0.75) - side_s)
+        pref_x = (sw - side_s) // 2
+    else:  # right
+        x_lo = max(margin_x, int(sw * 0.52))
+        x_hi = max(x_lo + 1, sw - margin_x - side_s)
+        pref_x = sw - margin_x - side_s
+
+    if "top" in a:
+        y_lo, y_hi = margin_y, max(margin_y + 1, int(sh * 0.35) - side_s)
+        pref_y = margin_y
+    elif a == "center":
+        y_lo = max(margin_y, int(sh * 0.30))
+        y_hi = max(y_lo + 1, int(sh * 0.70) - side_s)
+        pref_y = (sh - side_s) // 2
+    else:  # bottom
+        y_lo = max(margin_y, int(sh * 0.60))
+        y_hi = max(y_lo + 1, sh - margin_y - side_s)
+        pref_y = sh - margin_y - side_s
+
+    step = max(2, side_s // 8)
+    raw_scored: List[Tuple[float, int, int, float, float]] = []
+    for sy in range(y_lo, y_hi + 1, step):
+        for sx in range(x_lo, x_hi + 1, step):
+            inner_e = box_mean_energy(sx, sy, sx + side_s, sy + side_s)
+            halo_e = box_mean_energy(sx - buf, sy - buf, sx + side_s + buf, sy + side_s + buf)
+            # Normalized distance from preferred balanced corner inset
+            dx = abs(sx - pref_x) / float(max(1, sw))
+            dy = abs(sy - pref_y) / float(max(1, sh))
+            dist_pen = dx * 18.0 + dy * 14.0
+            # Lower cost is better: strongly penalize interior/halo occlusion
+            cost = inner_e * 2.2 + halo_e * 1.1 + dist_pen
+            raw_scored.append((cost, sx, sy, inner_e, halo_e))
+
+    raw_scored.sort(key=lambda t: t[0])
+
+    # Non-maximum suppression so returned suggestions represent distinct positions
+    picked: List[Dict] = []
+    min_sep = side_s * 0.55
+    for cost, sx, sy, inner_e, halo_e in raw_scored:
+        if any(math.hypot(sx - p["_sx"], sy - p["_sy"]) < min_sep for p in picked):
+            continue
+        ox1 = max(0, int(round(sx / scale)))
+        oy1 = max(0, int(round(sy / scale)))
+        oside = max(32, int(round(side_s / scale)))
+        ox2 = min(orig_w, ox1 + oside)
+        oy2 = min(orig_h, oy1 + oside)
+        ow, oh = ox2 - ox1, oy2 - oy1
+        clarity = round(max(0.0, min(0.99, 1.0 - (inner_e * 1.4 + halo_e * 0.6) / 30.0)), 3)
+        picked.append(
+            {
+                "_sx": sx,
+                "_sy": sy,
+                "anchor": a,
+                "box_px": [ox1, oy1, ow, oh],
+                "region_norm": [
+                    round(ox1 / orig_w, 4),
+                    round(oy1 / orig_h, 4),
+                    round(ox2 / orig_w, 4),
+                    round(oy2 / orig_h, 4),
+                ],
+                "inner_energy": round(inner_e, 2),
+                "halo_energy": round(halo_e, 2),
+                "clarity_score": clarity,
+            }
+        )
+        if len(picked) >= max_candidates:
+            break
+
+    for p in picked:
+        p.pop("_sx", None)
+        p.pop("_sy", None)
+    return picked
+
+
+def render_grid_overlay(
+    img: Image.Image,
+    candidates: List[Dict],
+    out_path: Path,
+    suggested_qr_slots: Optional[List[Dict]] = None,
+) -> None:
+    """Save a visual inspection copy with 0.1 normalized grid lines, candidates & suggested QR slots."""
     vis = img.convert("RGBA")
     w, h = vis.size
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -399,7 +535,7 @@ def render_grid_overlay(img: Image.Image, candidates: List[Dict], out_path: Path
         draw.rectangle([4, y + 2, 38, y + 20], fill=(0, 0, 0, 170))
         draw.text((8, y + 4), label, fill=(0, 255, 255, 255))
 
-    # Draw detected candidate boxes
+    # Draw detected reserved box candidates (red)
     for idx, c in enumerate(candidates, start=1):
         bx, by, bw, bh = c["box_px"]
         draw.rectangle(
@@ -409,6 +545,18 @@ def render_grid_overlay(img: Image.Image, candidates: List[Dict], out_path: Path
         )
         tag = f"#{idx} ({c['confidence']:.2f})"
         draw.rectangle([bx, max(0, by - 22), bx + 110, by], fill=(255, 45, 85, 220))
+        draw.text((bx + 5, max(0, by - 19)), tag, fill=(255, 255, 255, 255))
+
+    # Draw auto-suggested low-occlusion QR placement slots (emerald green)
+    for idx, s in enumerate(suggested_qr_slots or [], start=1):
+        bx, by, bw, bh = s["box_px"]
+        draw.rectangle(
+            [bx, by, bx + bw, by + bh],
+            outline=(16, 185, 129, 245),
+            width=max(3, w // 250),
+        )
+        tag = f"S#{idx} ({s['clarity_score']:.2f})"
+        draw.rectangle([bx, max(0, by - 22), bx + 116, by], fill=(16, 185, 129, 230))
         draw.text((bx + 5, max(0, by - 19)), tag, fill=(255, 255, 255, 255))
 
     out = Image.alpha_composite(vis, overlay).convert("RGB")
@@ -467,6 +615,69 @@ def is_binary_monochrome(img: Image.Image) -> bool:
     return (extremes / float(total)) > 0.90
 
 
+def analyze_local_bg(base_img: Image.Image, box: Tuple[int, int, int, int]) -> Dict:
+    """Measure local background luminance, spread, and average RGB under a target box."""
+    bw, bh = base_img.size
+    x1 = max(0, min(bw - 1, box[0]))
+    y1 = max(0, min(bh - 1, box[1]))
+    x2 = max(x1 + 1, min(bw, box[2]))
+    y2 = max(y1 + 1, min(bh, box[3]))
+    crop = base_img.crop((x1, y1, x2, y2)).convert("RGB").resize((24, 24), Image.Resampling.BILINEAR)
+    pixels = list(crop.getdata())
+    n = max(1, len(pixels))
+    lums = sorted(rgb_luminance(p) for p in pixels)
+    mean_lum = sum(lums) / n
+    var = sum((v - mean_lum) ** 2 for v in lums) / n
+    mean_rgb = (
+        int(round(sum(p[0] for p in pixels) / n)),
+        int(round(sum(p[1] for p in pixels) / n)),
+        int(round(sum(p[2] for p in pixels) / n)),
+    )
+    return {
+        "mean_lum": round(mean_lum, 1),
+        "p10_lum": round(lums[int((n - 1) * 0.10)], 1),
+        "p90_lum": round(lums[int((n - 1) * 0.90)], 1),
+        "lum_std": round(math.sqrt(var), 1),
+        "mean_rgb": list(mean_rgb),
+    }
+
+
+def harmonized_pad_color(mean_rgb: List[int]) -> Tuple[int, int, int, int]:
+    """Compute a subtle warm paper-tinted translucent backing harmonized with local poster tone."""
+    r = int(round(0.85 * 250 + 0.15 * mean_rgb[0]))
+    g = int(round(0.85 * 248 + 0.15 * mean_rgb[1]))
+    b = int(round(0.85 * 244 + 0.15 * mean_rgb[2]))
+    return (max(0, min(255, r)), max(0, min(255, g)), max(0, min(255, b)), 232)
+
+
+def prepare_borderless_qr(
+    qr_img: Image.Image,
+    target_w: int,
+    target_h: int,
+    ink_rgb: Tuple[int, int, int],
+    trim: bool = True,
+) -> Image.Image:
+    """Build a transparent borderless monochrome QR overlay (zero outer box)."""
+    side = min(target_w, target_h)
+    qr = trim_uniform_margin(qr_img) if trim else qr_img.convert("RGBA")
+    qw, qh = qr.size
+    scale = min(side / float(max(1, qw)), side / float(max(1, qh)))
+    new_w = max(16, int(round(qw * scale)))
+    new_h = max(16, int(round(qh * scale)))
+    resample = Image.Resampling.NEAREST if scale >= 1.0 else Image.Resampling.LANCZOS
+    qr_resized = qr.resize((new_w, new_h), resample).convert("RGBA")
+
+    # Convert dark QR modules to opaque ink_rgb and light background to transparent alpha=0
+    gray = qr_resized.convert("L")
+    orig_alpha = qr_resized.getchannel("A")
+    ink_alpha = gray.point(lambda p: max(0, min(255, int(round((205 - p) * 2.5)))))
+    final_alpha = ImageChops.multiply(ink_alpha, orig_alpha)
+
+    out = Image.new("RGBA", (new_w, new_h), (ink_rgb[0], ink_rgb[1], ink_rgb[2], 255))
+    out.putalpha(final_alpha)
+    return out
+
+
 def prepare_qr_card(
     qr_img: Image.Image,
     target_w: int,
@@ -499,12 +710,22 @@ def prepare_qr_card(
         resample = Image.Resampling.LANCZOS
     qr_resized = qr.resize((new_w, new_h), resample)
 
-    # Create solid card background (defaults to pure white for maximum scan reliability)
-    bg_rgba = card_bg if card_bg[3] > 0 else (255, 255, 255, 255)
-    card = Image.new("RGBA", (side, side), bg_rgba)
+    # Support transparent or tinted/solid card background
+    if card_bg[3] == 0:
+        if is_binary_monochrome(qr):
+            return prepare_borderless_qr(qr_img, target_w, target_h, (18, 16, 15), trim=trim)
+        return remove_solid_bg_to_alpha(qr_resized)
+
+    card = Image.new("RGBA", (side, side), card_bg)
     ox = (side - new_w) // 2
     oy = (side - new_h) // 2
-    card.alpha_composite(qr_resized, (ox, oy))
+    # If card is semi-transparent or tinted and QR is B&W monochrome, knock out pure white QR cells
+    # so the card tint shows cleanly without a bright inner white square.
+    if is_binary_monochrome(qr) and card_bg[:3] != (255, 255, 255):
+        ink_ov = prepare_borderless_qr(qr, new_w, new_h, (18, 16, 15), trim=False)
+        card.alpha_composite(ink_ov, (ox, oy))
+    else:
+        card.alpha_composite(qr_resized, (ox, oy))
 
     # Apply rounded corners if requested
     eff_radius = max(0, min(radius, side // 4))
@@ -659,11 +880,15 @@ def verify_qr_scannable(poster_img: Image.Image, box: Tuple[int, int, int, int])
     data, points, _ = detector.detectAndDecode(arr)
     if data:
         return {"checked": True, "scannable": True, "decoded": data}
-    # Retry with grayscale + threshold in case of slight background contrast
+    # Retry with grayscale + inverted grayscale (supports borderless light-on-dark QR codes)
     gray = cv2.cvtColor(arr, cv2.COLOR_BGR2GRAY)
     data2, _, _ = detector.detectAndDecode(gray)
     if data2:
         return {"checked": True, "scannable": True, "decoded": data2}
+    inv = 255 - gray
+    data3, _, _ = detector.detectAndDecode(inv)
+    if data3:
+        return {"checked": True, "scannable": True, "decoded": data3, "inverted": True}
     return {
         "checked": True,
         "scannable": False,
@@ -725,14 +950,22 @@ def cmd_inspect(args: argparse.Namespace) -> int:
         prefer_square=not args.any_aspect,
         max_candidates=args.top_k,
     )
+    suggested_qr_slots = suggest_qr_slots(
+        img,
+        anchor=args.anchor,
+        size_ratio=args.size_ratio,
+        margin_ratio=args.margin_ratio,
+        max_candidates=min(3, args.top_k),
+    )
 
     if args.grid:
-        render_grid_overlay(img, candidates, Path(args.grid))
+        render_grid_overlay(img, candidates, Path(args.grid), suggested_qr_slots=suggested_qr_slots)
 
     report = {
         "poster": str(poster_path),
         "size": [w, h],
         "grid_image": str(args.grid) if args.grid else None,
+        "suggested_qr_slots": suggested_qr_slots,
         "candidates": candidates,
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -809,28 +1042,87 @@ def cmd_paste(args: argparse.Namespace) -> int:
         ty2 = min(h, ty2 + exp)
         tw, th = tx2 - tx1, ty2 - ty1
 
+    qr_style: Optional[str] = None
+    local_bg: Optional[Dict] = None
+    qr_verify_res: Optional[Dict] = None
+
     if args.type == "qr":
-        card_bg = parse_hex_color(args.card_bg or "#FFFFFF")
+        side = min(tw, th)
+        sq_x = tx1 + (tw - side) // 2
+        sq_y = ty1 + (th - side) // 2
+        local_bg = analyze_local_bg(base, (sq_x, sq_y, sq_x + side, sq_y + side))
+        mono = is_binary_monochrome(ov_raw)
+        bg_spec = (args.card_bg or "#FFFFFF").strip().lower()
         border_c = parse_hex_color(args.border_color) if args.border_color else None
-        radius = args.radius if args.radius is not None else max(4, int(round(min(tw, th) * 0.06)))
-        card = prepare_qr_card(
-            ov_raw,
-            target_w=tw,
-            target_h=th,
-            quiet_zone=args.quiet_zone,
-            card_bg=card_bg,
-            radius=radius,
-            border_color=border_c,
-            border_width=args.border_width,
-            trim=not args.no_trim,
-        )
-        # Center square card within target box
-        px_x = tx1 + (tw - card.width) // 2
-        px_y = ty1 + (th - card.height) // 2
-        # Default shadow only when not snapped onto an already-drawn card
-        use_shadow = args.shadow if args.shadow is not None else (snapped_candidate is None)
-        result = composite_with_optional_shadow(base, card, px_x, px_y, shadow=use_shadow)
-        placed_box = (px_x, px_y, px_x + card.width, px_y + card.height)
+        fg_override = parse_hex_color(args.fg_color)[:3] if args.fg_color else None
+        use_shadow = bool(args.shadow)
+
+        def _render_pad(pad_bg: Tuple[int, int, int, int], style_tag: str) -> Tuple[Image.Image, Tuple[int, int, int, int], str]:
+            r_val = args.radius if args.radius is not None else max(3, int(round(side * 0.04)))
+            card_im = prepare_qr_card(
+                ov_raw,
+                target_w=tw,
+                target_h=th,
+                quiet_zone=args.quiet_zone,
+                card_bg=pad_bg,
+                radius=r_val,
+                border_color=border_c,
+                border_width=args.border_width,
+                trim=not args.no_trim,
+            )
+            cx = tx1 + (tw - card_im.width) // 2
+            cy = ty1 + (th - card_im.height) // 2
+            comp = composite_with_optional_shadow(base, card_im, cx, cy, shadow=use_shadow)
+            return comp, (cx, cy, cx + card_im.width, cy + card_im.height), style_tag
+
+        def _render_borderless(ink: Tuple[int, int, int], style_tag: str) -> Tuple[Image.Image, Tuple[int, int, int, int], str]:
+            ov_im = prepare_borderless_qr(ov_raw, tw, th, ink_rgb=ink, trim=not args.no_trim)
+            cx = tx1 + (tw - ov_im.width) // 2
+            cy = ty1 + (th - ov_im.height) // 2
+            comp = composite_with_optional_shadow(base, ov_im, cx, cy, shadow=use_shadow)
+            return comp, (cx, cy, cx + ov_im.width, cy + ov_im.height), style_tag
+
+        if bg_spec in ("transparent", "none"):
+            if mono:
+                want_light = args.invert or (fg_override is None and local_bg["mean_lum"] < 115.0)
+                ink = fg_override or ((246, 243, 238) if want_light else (18, 16, 15))
+                result, placed_box, qr_style = _render_borderless(
+                    ink, "borderless-light" if want_light else "borderless-dark"
+                )
+            else:
+                result, placed_box, qr_style = _render_pad((0, 0, 0, 0), "borderless-color")
+            qr_verify_res = verify_qr_scannable(result, placed_box)
+        elif bg_spec == "auto":
+            if snapped_candidate is not None:
+                result, placed_box, qr_style = _render_pad((255, 255, 255, 255), "solid-card")
+                qr_verify_res = verify_qr_scannable(result, placed_box)
+            elif mono and not args.invert and local_bg["mean_lum"] >= 132.0 and local_bg["p10_lum"] >= 100.0 and local_bg["lum_std"] <= 28.0:
+                ink = fg_override or (18, 16, 15)
+                result, placed_box, qr_style = _render_borderless(ink, "borderless-dark")
+                qr_verify_res = verify_qr_scannable(result, placed_box)
+                if qr_verify_res.get("checked") and not qr_verify_res.get("scannable"):
+                    result, placed_box, qr_style = _render_pad(
+                        harmonized_pad_color(local_bg["mean_rgb"]), "harmonized-pad"
+                    )
+                    qr_verify_res = verify_qr_scannable(result, placed_box)
+            elif mono and (args.invert or (local_bg["mean_lum"] <= 112.0 and local_bg["p90_lum"] <= 145.0 and local_bg["lum_std"] <= 28.0)):
+                ink = fg_override or (246, 243, 238)
+                result, placed_box, qr_style = _render_borderless(ink, "borderless-light")
+                qr_verify_res = verify_qr_scannable(result, placed_box)
+                if qr_verify_res.get("checked") and not qr_verify_res.get("scannable"):
+                    result, placed_box, qr_style = _render_pad(
+                        harmonized_pad_color(local_bg["mean_rgb"]), "harmonized-pad"
+                    )
+                    qr_verify_res = verify_qr_scannable(result, placed_box)
+            else:
+                result, placed_box, qr_style = _render_pad(
+                    harmonized_pad_color(local_bg["mean_rgb"]), "harmonized-pad"
+                )
+                qr_verify_res = verify_qr_scannable(result, placed_box)
+        else:
+            card_bg = parse_hex_color(bg_spec)
+            result, placed_box, qr_style = _render_pad(card_bg, "solid-card")
+            qr_verify_res = verify_qr_scannable(result, placed_box)
     else:
         card_bg = parse_hex_color(args.card_bg or "transparent")
         radius = args.radius if args.radius is not None else 12
@@ -893,7 +1185,13 @@ def cmd_paste(args: argparse.Namespace) -> int:
         report["snapped_confidence"] = snapped_candidate["confidence"]
 
     if args.type == "qr":
-        report["qr_verify"] = verify_qr_scannable(result, placed_box)
+        report["qr_style"] = qr_style
+        report["local_bg"] = local_bg
+        report["qr_verify"] = qr_verify_res if qr_verify_res is not None else verify_qr_scannable(result, placed_box)
+        width_ratio = round((placed_box[2] - placed_box[0]) / float(max(1, w)), 3)
+        report["qr_width_ratio"] = width_ratio
+        if width_ratio > 0.25:
+            report["oversized_qr_warning"] = True
     else:
         report["contrast"] = check_logo_contrast(base, logo_ov, placed_box[0], placed_box[1])
 
@@ -908,10 +1206,13 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     # inspect
-    p_ins = sub.add_parser("inspect", help="Detect reserved blank card slots & optionally render coordinate grid.")
+    p_ins = sub.add_parser("inspect", help="Suggest clean low-occlusion QR slots, detect reserved cards & render coordinate grid.")
     p_ins.add_argument("poster", help="Path to raw poster PNG/JPG.")
     p_ins.add_argument("--region", help="Optional normalized search region 'x1,y1,x2,y2' (0..1).")
     p_ins.add_argument("--grid", help="Optional output path to save a 0.0-1.0 coordinate grid preview image.")
+    p_ins.add_argument("--anchor", default="bottom-right", help="Preferred QR corner for low-occlusion slot suggestion (default bottom-right).")
+    p_ins.add_argument("--size-ratio", type=float, default=0.165, help="Target QR width as fraction of poster short side (default 0.165).")
+    p_ins.add_argument("--margin-ratio", type=float, default=0.05, help="Safe outer margin ratio from canvas edge (default 0.05).")
     p_ins.add_argument("--any-aspect", action="store_true", help="Also include non-square rectangular blank zones.")
     p_ins.add_argument("--top-k", type=int, default=5, help="Max candidate slots to return (default 5).")
     p_ins.set_defaults(func=cmd_inspect)
@@ -949,14 +1250,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--auto-snap",
         dest="auto_snap",
         action="store_true",
-        default=True,
-        help="Auto-snap QR code to a detected reserved blank card inside --region or anchor quadrant (default on).",
+        default=False,
+        help="Opt-in: auto-snap QR code to a detected reserved blank card inside --region or anchor quadrant (default off).",
     )
     p_pa.add_argument(
         "--no-snap",
         dest="auto_snap",
         action="store_false",
-        help="Disable auto-snap and paste strictly at --region / --anchor.",
+        help="Disable auto-snap and paste strictly at --region / --anchor (already default).",
     )
     p_pa.add_argument(
         "--cover-expand",
@@ -967,8 +1268,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_pa.add_argument(
         "--quiet-zone",
         type=float,
-        default=0.08,
-        help="QR quiet-zone white margin fraction on each side (default 0.08).",
+        default=0.07,
+        help="QR quiet-zone white margin fraction on each side (default 0.07).",
     )
     p_pa.add_argument(
         "--padding",
@@ -978,7 +1279,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_pa.add_argument(
         "--card-bg",
-        help="Card backing hex color (QR defaults to #FFFFFF; logo defaults to transparent).",
+        help="Backing color: for QR defaults to '#FFFFFF' (crisp tight single white quiet zone, no outer AI box, no drop shadow); use 'auto' or 'transparent' only if borderless QR is explicitly wanted. Logo defaults to transparent.",
+    )
+    p_pa.add_argument(
+        "--fg-color",
+        help="(QR borderless mode) Optional hex color override for monochrome QR modules (e.g. #1A1614 or #F6F1E9).",
+    )
+    p_pa.add_argument(
+        "--invert",
+        action="store_true",
+        help="(QR borderless mode) Render light/cream QR modules on dark backgrounds with zero outer box.",
     )
     p_pa.add_argument("--radius", type=int, help="Corner radius in pixels.")
     p_pa.add_argument("--border-color", help="Optional card border hex color (e.g. #E5E5E5).")
