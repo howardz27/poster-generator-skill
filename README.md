@@ -132,7 +132,7 @@ Make a poster for “Design Systems Summit 2026” with the event details “Jun
 <details>
 <summary>Requirements for reference photos, logos and QR codes</summary>
 
-Product, portrait, scene and layout references require an image tool that accepts images. For original logos and QR codes, use Python 3.8+ and Pillow. Optional `opencv-python` enables automatic QR decoding.
+Product, portrait, scene, brand logo and layout references require an image tool that accepts images. For scannable QR codes (and reference layout analysis), use Python 3.8+ and Pillow. Optional `opencv-python` enables automatic QR decoding.
 
 ```bash
 python3 -m pip install "Pillow>=9.1"

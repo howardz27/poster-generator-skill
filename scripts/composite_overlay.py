@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Precision overlay compositor for poster-generator skill.
 
-Composites non-deformable exact-pixel assets (QR codes, mini-program codes,
-barcodes, strict brand logos) onto a generated poster (`poster_raw.png`)
-without passing them through generative image models.
+Composites non-deformable exact-pixel assets (primarily QR codes, mini-program
+codes, and barcodes in the Channel B workflow; optional manual `--type logo`
+overlay is also retained) onto a generated poster (`poster_raw.png`) without
+passing QR codes through generative image models.
 
 Zero heavy dependencies: requires only Python 3.8+ and Pillow (PIL).
 Optional: if OpenCV (`cv2`) is installed, automatically runs QR scannability

@@ -123,6 +123,10 @@ class StyleReferenceContractTests(unittest.TestCase):
         self.assertIn("Reference-Style Prompt Blueprint", recipe)
         self.assertIn("整幅画面不含任何文字", recipe)
         self.assertIn("NO AI-Drawn White Box", ref_doc)
+        self.assertIn("Channel B: Clean Corner Reservation & Precision Compositing (`qr_code` ONLY)", ref_doc)
+        self.assertIn("Only `qr_code` uses Channel B.", ref_doc)
+        self.assertIn("Channel A (Img2Img: `product`, `portrait`, `scene`, `style_layout`, `strict_logo`)", skill)
+        self.assertIn("Channel B (Exact-Pixel Overlay: `qr_code` ONLY)", skill)
 
     def test_composite_overlay_default_white_quiet_zone_and_auto_slot_suggestion(self):
         from PIL import Image, ImageDraw

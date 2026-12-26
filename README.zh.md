@@ -133,7 +133,7 @@ git clone https://github.com/howardz27/poster-generator-skill.git \
 <details>
 <summary>使用参考图、Logo 和二维码的环境要求</summary>
 
-商品、人物、场景或构图参考需要支持图片输入的生图工具。使用原版 Logo 和二维码需要 Python 3.8 或以上版本和 Pillow。可选装 `opencv-python` 自动识别二维码。
+商品、人物、场景、品牌 Logo 或构图参考需要支持图片输入的生图工具。精准叠放可扫二维码（以及参考图版式分析）需要 Python 3.8 或以上版本和 Pillow。可选装 `opencv-python` 自动识别二维码。
 
 ```bash
 python3 -m pip install "Pillow>=9.1"

@@ -15,16 +15,13 @@ Never guess an image's purpose from its filename alone. **Inspect every user-sup
 | `scene` | Venue photo, architecture, landscape backdrop | **Channel A — Generative Img2Img** | **Yes** |
 | `style_layout` | Reference poster whose visual style, medium, palette, or layout the user wants to follow | **Channel A — Generative Img2Img** | **Yes** |
 | `qr_code` | QR code, WeChat mini-program code (小程序码), barcode | **Channel B — Exact-Pixel Overlay** | **NEVER** (models distort modules & break scanning) |
-| `strict_logo` | Brand logo / emblem / app icon that must stay 100% pixel-faithful | **Channel B — Exact-Pixel Overlay** | **NEVER** by default (models warp strokes & shrink icons) |
-
-> **Host Routing Override**: If the host runtime explicitly mandates routing logos as Channel A image references (e.g., a host that only composites QR codes), follow the host override for logos: identify the logo by its 1-based Channel A backend index, preserve the complete supplied artwork from outer contour inward (Section 2D), and skip Channel B logo reservation and paste. Keep `qr_code` in Channel B always.
+| `strict_logo` | Brand logo, wordmark, emblem, or app icon | **Channel A — Generative Img2Img** | **Yes** (pass directly as ref; preserve exact contour, strokes, lettering & colors at brand-mark scale) |
 
 ### Mixed Multi-Image Routing & 1-Based Channel A Indexing
-A single brief frequently combines both channels (e.g., upload 1 = `event_qr.png`, upload 2 = `coffee_tin.jpg`, upload 3 = `ref_poster.jpg`):
-- **Send ONLY Channel A images** (`coffee_tin.jpg`, `ref_poster.jpg`) to the image backend.
-- **Re-index strictly 1-based by what the image backend actually receives**: in `prompts/poster.md`, `coffee_tin.jpg` is `参考图1` (`Image 1`) and `ref_poster.jpg` is `参考图2` (`Image 2`). Never refer to an excluded Channel B QR code as `参考图1`!
-- Hold **all Channel B images** out of the image backend; reserve clean slots/zones in the prompt, render to `poster_raw.png`, and composite them afterward with `<skill_dir>/scripts/composite_overlay.py`.
-- **Exception for `strict_logo`**: If the user explicitly asks to print/emboss their logo *onto a 3D surface inside the scene* (e.g., embossed on a coffee cup or glowing neon sign) rather than placing a flat graphic/mark, route it to Channel A instead.
+A single brief frequently combines both channels (e.g., upload 1 = `event_qr.png`, upload 2 = `brand_logo.png`, upload 3 = `ref_poster.jpg`):
+- **Send ALL Channel A images** (`product`, `portrait`, `scene`, `style_layout`, **`strict_logo`**) to the image backend. **ONLY `qr_code` is held out for Channel B.**
+- **Re-index strictly 1-based by what the image backend actually receives**: in `prompts/poster.md`, skip any excluded Channel B `qr_code` so `brand_logo.png` is `参考图1` (`Image 1`) and `ref_poster.jpg` is `参考图2` (`Image 2`). Never refer to an excluded Channel B QR code as `参考图1`!
+- When `qr_code` is present, keep its target corner clean and unobstructed in the prompt, render to `poster_raw.png`, and composite the QR code afterward with `<skill_dir>/scripts/composite_overlay.py`. When **no `qr_code`** is present (even if a `strict_logo` is supplied!), deliver directly to `poster.png` with zero post-compositing step.
 
 ---
 
@@ -135,18 +132,22 @@ Always map every Channel A image by its exact 1-based backend input order (`参�
   > `严格保留参考图【编号】中人物的五官特征、神态、眼镜/发型与造型辨识度（或 IP 形象的比例与配色），按参考图【版式编号】的镜头裁切、色调氛围与字图前后景穿插关系自然融入画面。`
 - **Scene (`scene`)**:
   > `以参考图【编号】中的实景空间/建筑为环境基底，保留核心地标结构与透视关系，按本海报的色调与光线氛围统一调色并留出清晰的文字层级空间。`
-- **Complete Brand Artwork / Logo Routed to Channel A (Host Override or 3D Surface)**:
-  Inspect from outer contour inward (note opaque backing shape, rounded corners, faint border, inner symbol strokes, and internal spacing). **Keep the logo at a refined, authentic brand-mark scale — never blow it up into a giant 60–90% sticker!**
+- **Brand Logo / Emblem / App Icon (`strict_logo`, Channel A — Always Direct Img2Img Reference)**:
+  Inspect the uploaded logo visually from outer contour inward (note opaque backing shape or transparent background, rounded corners, faint border, inner symbol geometry, exact wordmark spelling/case, colors, and internal spacing). **Keep the logo at a refined, authentic brand-mark scale — never blow it up into a giant 60–90% sticker, and ensure it appears exactly ONCE!** Place the logo instruction in **Part 2** by referencing `参考图【编号】`—**do NOT put wordmark letters embedded inside the logo image into `“双引号”` in Part 3** unless those words were explicitly listed in the user's poster copy (otherwise `--strict-copy` flags unrequested quoted copy). *(Backend compatibility tip: if a wide horizontal logo has an extreme aspect ratio > 3:1 or tiny height < 200px, pad it cleanly onto a clean neutral/transparent square or 2:1 canvas before passing it as a Channel A reference so the image backend accepts it cleanly on the first call.)*
+  - *Corner / header / footer brand signature (default for most posters)*: place `参考图【编号】` cleanly once in an uncluttered high-contrast corner/header/footer zone (~14%–24% of poster width, away from any QR corner):
+    > `将参考图【编号】作为品牌标志原样置于画面【位置，如左上角/顶部居中/底部角落】干净高对比留白区一次，保持克制精致的次级品牌角标比例（宽约占画幅 16%–22%，绝不放大喧宾夺主）：严格保留其完整图形轮廓、笔画比例、色彩与全部原有字母拼写，不变形、不改色、不裁切、不重复出现，外围保持自然干净的呼吸边距。`
   - *Inside a clean app-launch smartphone splash screen (when no UI screenshot was supplied)*: keep the phone screen a pure solid dark/brand color with **zero UI widgets/search bars/buttons**, and seat `参考图【编号】` centered neatly inside the screen at authentic app-icon scale (~20%–28% of poster width):
     > `将参考图【编号】作为完整品牌标志原样置入手机纯色极简启动屏正中一次，保持精炼克制的真实应用图标比例（宽约占整个画幅的 22%–26%，绝不巨幅撑满整张海报）：从最外沿向内完整等比保留原有【外轮廓、底色与转角】及内部【符号形态、色值、笔画与间距】，不重绘、不裁切、不拉伸、不加发光或阴影；手机屏幕内除这枚原版标志外完全纯净平整，不添加任何搜索栏、图标、按钮、图表或虚拟界面元素。`
-  - *As a corner / header / footer brand signature*: keep it secondary (~14%–24% width) in a clean high-contrast zone with clear breathing space.
+  - *3D surface integration (when explicitly requested, e.g., embossed on a cup or glowing neon sign)*: integrate `参考图【编号】` naturally onto the requested 3D surface while faithfully preserving its exact symbol silhouette and wordmark spelling.
 
 ---
 
-## 3. Channel B: Slot Reservation & Precision Compositing (`qr_code` & `strict_logo`)
+## 3. Channel B: Clean Corner Reservation & Precision Compositing (`qr_code` ONLY)
 
-### 3A. Prompt-Time Slot Reservation (Zero Ugly Blank Boxes)
-Respect `references/prompt-recipe.md`'s Anti-Failure Rules—never write raw percentage blank boxes like `"右下角留 20% 空白"`. Instead, integrate the reserved slot as a **style-native physical carrier or clean typographic zone**:
+> **Only `qr_code` uses Channel B.** All brand logos (`strict_logo`) go directly to Channel A above—do NOT save to `poster_raw.png` or call `composite_overlay.py` when there is no `qr_code`.
+
+### 3A. Prompt-Time Clean Corner Reservation (NO AI-Drawn White Box!)
+Respect `references/prompt-recipe.md`'s Anti-Failure Rules—never write raw percentage blank boxes like `"右下角留 20% 空白"`.
 
 1. **Reserving Clean Space for `qr_code` (NO AI-Drawn White Box!)**:
    - Choose a balanced low-conflict position (default: **bottom-right**; or **bottom-center** / **bottom-left** inside a clean footer band to match the composition skeleton).
@@ -156,33 +157,18 @@ Respect `references/prompt-recipe.md`'s Anti-Failure Rules—never write raw per
    - **Strict Compact Utility Scale**: A QR code is a **secondary functional corner badge**, NOT a co-hero competing with the product! Composite it at **~15%–18% of poster width** on portrait posters (visibly smaller than the main product/subject, NEVER 28%–40% wide!).
    - If the user provided a scan prompt (e.g., `扫码报名` / `Scan to RSVP`), place it cleanly **to the left of or immediately beneath** the quiet QR corner—never overlapping the QR area. Do **not** invent a scan caption if the user didn't provide one.
 
-2. **Reserving Space for `strict_logo` (Default Channel B Path)**:
-   - **Corner / Header / Footer Signature Logo** (default for most posters): Choose an uncluttered header or footer corner (e.g., **top-left**, **top-right**, or **bottom-center**, ~14%–26% width, away from any QR slot) with strong luminance contrast against the logo's actual color.
-   - **App-Launch Brand-Splash Phone Screen** (for app-launch layout references like a hand holding a smartphone when no UI screenshot was supplied): Render the clean, sleek hand-held smartphone frame as the main visual reaching the bottom edge, and keep the entire interior of the phone screen a **pure, uninterrupted solid dark/navy color** with clear luminance separation from the logo's outer edge (e.g., solid deep navy `#0D1B35` screen around a pure-black rounded-square app icon), **ZERO UI chrome, ZERO search bar, ZERO AI-drawn icon inside the screen** (`手机屏幕内部为完全纯净连续的纯深藏蓝纯色启动屏，不画任何搜索栏、按钮、界面元素或标志，留作后期居中置入官方原版标志的区域`). Then visually locate the phone screen center on `poster_grid.png` and composite the exact-pixel logo cleanly centered inside the screen at realistic app-icon scale (~22%–28% of poster width, e.g., `--type logo --region 0.36,0.52,0.64,0.72 --anchor center`)!
-   - **Mandatory Anti-Duplicate Command**:
-     > `预留的品牌标志置入区保持干净简洁、无杂乱线条或主标题遮挡；模型绝不要自行绘制、拼写或编造任何品牌 Logo 或徽标图形。`
-
-3. **Conditional Guardrail Footer (Replaces Part 4 in `prompts/poster.md` ONLY when Channel B is active)**:
-   - **When `qr_code` is present** (no Channel B `strict_logo`):
-     ```text
-     画面文字仅使用双引号内的文案，逐字准确、清晰无乱码、每项只出现一次，不画引号，不把设计描述写成文字，不自行补写日期、年份、星期、时刻或落款；目标角落保持画面自然背景干净连续，绝不绘制白色占位框、白色卡片或任何假二维码、点阵和纹路；不添加水印、伪造标志或额外按钮。
-     ```
-   - **When Channel B `strict_logo` is present** (no `qr_code`):
-     ```text
-     画面文字仅使用双引号内的文案，逐字准确、清晰无乱码、每项只出现一次，不画引号，不把设计描述写成文字，不自行补写日期、年份、星期、时刻或落款；模型不自行绘制或编造任何品牌 Logo 或徽标，不添加二维码、水印或额外按钮。
-     ```
-   - **When both `qr_code` and Channel B `strict_logo` are present**:
-     ```text
-     画面文字仅使用双引号内的文案，逐字准确、清晰无乱码、每项只出现一次，不画引号，不把设计描述写成文字，不自行补写日期、年份、星期、时刻或落款；目标角落保持画面自然背景干净连续，绝不绘制白色占位框、白色卡片或任何假二维码和点阵；模型也不自行绘制或编造任何品牌 Logo 或徽标，不添加水印或额外按钮。
-     ```
-   *(For English-only posters with Channel B assets, add `画面中所有可见文字必须严格使用双引号内的英文原文，绝不出现任何汉字或中文字符` at the start of the footer.)*
+2. **Conditional Guardrail Footer (Replaces Part 4 in `prompts/poster.md` ONLY when `qr_code` is active)**:
+   ```text
+   画面文字仅使用双引号内的文案，逐字准确、清晰无乱码、每项只出现一次，不画引号，不把设计描述写成文字，不自行补写日期、年份、星期、时刻或落款；目标角落保持画面自然背景干净连续，绝不绘制白色占位框、白色卡片或任何假二维码、点阵和纹路；不添加水印、伪造标志或额外按钮。
+   ```
+   *(For English-only posters with `qr_code`, prepend `画面中所有可见文字必须严格使用双引号内的英文原文，绝不出现任何汉字或中文字符，` at the start of the footer.)*
 
 ### 3B. Render Base Image to `poster_raw.png`
-When **any Channel B asset** is active, save the image backend's output to:
+When **`qr_code`** is active, save the image backend's output to:
 `poster/{topic-slug}/poster_raw.png`
-(Keep `poster_raw.png` untouched so you can re-composite or adjust placement instantaneously without re-calling the image backend.)
+(Keep `poster_raw.png` untouched so you can re-composite or adjust QR placement/size instantaneously without re-calling the image backend.)
 
-### 3C. Inspect & Composite Using `<skill_dir>/scripts/composite_overlay.py`
+### 3C. Inspect & Composite QR Code Using `<skill_dir>/scripts/composite_overlay.py`
 The built-in compositor script lives at `<skill_dir>/scripts/composite_overlay.py` (relative to `SKILL.md`) and requires only Python 3 + Pillow.
 
 **Step 1 — Inspect `poster_raw.png`, auto-score unobstructed QR slots, and render the coordinate grid:**
@@ -200,41 +186,20 @@ and saves a `0.1`-step coordinate grid preview to `poster_grid.png`.
 
 **Step 2 — Visually read `poster_grid.png` to confirm exact placement & alignment:**
 - Open `poster_grid.png` with your image-reading tool.
-- For **`qr_code`** (3-layer placement control without any AI white box):
-  1. Check the green auto-suggested slot `S#1` (`suggested_qr_slots[0]["region_norm"]`) — verify it touches zero subjects, props, or text and sits comfortably inside the poster's safe margins.
-  2. Check visual alignment against the poster's layout grid (e.g., align the QR's bottom edge cleanly with the product base or bottom safe margin, or right-align cleanly with text/margins). If `S#1` is great, pass its exact `region_norm`; if you want tighter visual alignment, nudge `--region x1,y1,x2,y2` directly from the `0.0–1.0` grid lines (~15%–18% wide).
-  3. By default (`--card-bg #FFFFFF`, `--quiet-zone 0.07`, `--no-shadow`, `--auto-snap` off), `composite_overlay.py` gives the QR code **its own single crisp, tight white quiet zone** for universal scan reliability—with **zero extra AI-drawn outer white frame** and zero drop-shadow clutter. (Pass `--card-bg transparent` or `--card-bg auto` only if the user explicitly asks for a borderless transparent QR.)
-- For **`strict_logo`**:
-  - Read the exact clean corner, header, or phone-screen interior bounds from `poster_grid.png` and pass `--region x1,y1,x2,y2 --anchor top-left` (or `center` when centering an app icon inside a solid phone splash screen at refined brand-mark scale ~20%–28% of poster width).
+- Check the green auto-suggested slot `S#1` (`suggested_qr_slots[0]["region_norm"]`) — verify it touches zero subjects, props, or text and sits comfortably inside the poster's safe margins.
+- Check visual alignment against the poster's layout grid (e.g., align cleanly with the product base or margins). Pass `S#1`'s `region_norm` directly, or nudge `--region x1,y1,x2,y2` from the `0.0–1.0` grid lines (~15%–18% wide).
+- By default (`--card-bg #FFFFFF`, `--quiet-zone 0.07`, `--no-shadow`, `--auto-snap` off), `composite_overlay.py` gives the QR code **its own single crisp, tight white quiet zone** for universal scan reliability—with **zero extra AI-drawn outer white frame** and zero drop-shadow clutter. (Pass `--card-bg transparent` or `--card-bg auto` only if the user explicitly asks for a borderless transparent QR.)
 
-**Step 3 — Paste Channel B asset(s) onto `poster_raw.png` → `poster.png`:**
-- **Single QR code** (single crisp white quiet zone, compact ~15%–18% width — never a double white box or giant sticker!):
-  ```bash
-  python3 <skill_dir>/scripts/composite_overlay.py paste \
-    --poster poster/{topic-slug}/poster_raw.png \
-    --overlay /abs/path/to/qr.png \
-    --out poster/{topic-slug}/poster.png \
-    --type qr \
-    --region 0.78,0.84,0.95,0.94
-  ```
-  *(Check `"qr_verify"` (`"scannable": true`) and `"qr_width_ratio"` in JSON stdout. If `"oversized_qr_warning": true`, shrink `--region` to ~15%–18% wide. Because `poster_raw.png` has no baked-in AI white box, you can fine-tune QR coordinates/size instantaneously by re-running `paste` on `poster_raw.png` without regenerating!)*
-- **Single strict Logo**:
-  ```bash
-  python3 <skill_dir>/scripts/composite_overlay.py paste \
-    --poster poster/{topic-slug}/poster_raw.png \
-    --overlay /abs/path/to/logo.png \
-    --out poster/{topic-slug}/poster.png \
-    --type logo \
-    --region 0.05,0.03,0.34,0.09 \
-    --anchor top-left
-  ```
-  *(When centering an app icon inside a clean solid smartphone splash screen, read the screen bounds from `poster_grid.png` and use a refined app-icon region such as `--region 0.36,0.52,0.64,0.72 --anchor center` — never blow a logo up to 70–90% of poster width! Pass `--remove-bg` ONLY if the user gave an opaque box logo that should become transparent; NEVER pass `--remove-bg` when the logo's dark/colored rounded square IS part of the official artwork!)*
-- **Both Logo + QR code** (chain two calls):
-  1. `poster_raw.png` + `logo.png` → `poster/{topic-slug}/poster_step1.png`
-  2. `poster_step1.png` + `qr.png` → `poster/{topic-slug}/poster.png`
-
-**Step 4 — Check Script Verification Output:**
-- For QR codes, check `"qr_verify"` in the JSON stdout (`"scannable": true` confirms OpenCV decoded the QR code directly from the final composited `poster.png`).
+**Step 3 — Paste QR code onto `poster_raw.png` → `poster.png`:**
+```bash
+python3 <skill_dir>/scripts/composite_overlay.py paste \
+  --poster poster/{topic-slug}/poster_raw.png \
+  --overlay /abs/path/to/qr.png \
+  --out poster/{topic-slug}/poster.png \
+  --type qr \
+  --region 0.78,0.84,0.95,0.94
+```
+*(Check `"qr_verify"` (`"scannable": true`) and `"qr_width_ratio"` in JSON stdout. If `"oversized_qr_warning": true`, shrink `--region` to ~15%–18% wide. Because `poster_raw.png` has no baked-in AI white box, you can fine-tune QR coordinates/size instantaneously by re-running `paste` on `poster_raw.png` without regenerating!)*
 
 ---
 
@@ -246,7 +211,7 @@ When inspecting the final `poster.png`, place it mentally **side-by-side against
 2. **Layout, Alignment & Scale Fidelity** *(Scopes A, C, D, F)*: Verify headline alignment axis (left vs centered vs right), reading direction/columns/tilt angle, headline width/height proportion, hero horizontal balance (left-weighted vs centered vs right-bleeding), and vertical reach / bottom margin. Reject centered drift on asymmetric references, left-aligned drift on centered references, or **an oversized logo stretched across 60%+ of the poster pretending to be the main visual**.
 3. **Scope Hygiene & Zero Leakage**: Confirm zero leftover reference copy, zero leaked old logos/badges/URLs/phones, zero unwanted red stamps when marks were forbidden, and zero leaked textures/colors in Layout-Only or Palette-Only modes.
 4. **Verbatim Copy, Numerals & Punctuation**: Inspect **every single Chinese/English character, price digit, letter case, and punctuation mark** against `source-{slug}.md` (especially giant price digits replacing a longer reference number, and small-print Chinese characters in dense info cards!). Reject ghosted reference digits (e.g., `¥948` instead of `¥48`), single-character glyph swaps (e.g., `现将` instead of `现场`), dropped/dangling commas, duplicated characters, or invented slogans.
-5. **Asset / Channel B Integrity**:
-   - Channel A `product` / `portrait` / brand artwork preserves silhouette, proportions, key colors, backing shape, packaging text, and facial identity faithfully.
-   - Channel B QR code / strict logo is crisp, unstretched, high-contrast, properly seated at **refined secondary scale** (QR ~15%–18% width with its own single tight white quiet zone—never a double white box from an AI-drawn placeholder and never competing with the hero product; logo ~14%–28% width, never giant-sticker scale), cleanly aligned with zero occlusion of subjects/text and zero AI fake-QR or duplicate-logo residue.
-6. **Fast Iteration Rule**: If `poster_raw.png` is strong and only Channel B placement/scale/backing needs adjustment, **re-run `composite_overlay.py` directly on `poster_raw.png`**. If a Channel A render has a single local sizing/cleanup flaw (e.g., subject slightly too wide, tiny unwanted red dot), either apply 1 targeted image edit on `poster.png` or fix the exact line in `prompts/poster.md` and regenerate once.
+5. **Asset & QR Integrity**:
+   - **Channel A (`product` / `portrait` / `strict_logo`)**: Preserves silhouette, proportions, key colors, backing shape, packaging text, and facial identity faithfully. For **`strict_logo`**, verify closely against the uploaded logo file that it appears **exactly once**, sits at **refined brand-mark scale (~14%–28% width, never giant-sticker scale)**, and preserves exact symbol geometry, colors, and wordmark spelling with zero garbled characters or warping.
+   - **Channel B (`qr_code` ONLY)**: Crisp, unstretched, scannable (`"scannable": true`), properly seated at **refined secondary scale (~15%–18% width)** with its own single tight white quiet zone—never a double white box from an AI-drawn placeholder, zero occlusion of subjects/text, and zero AI fake-QR residue.
+6. **Fast Iteration Rule**: If `poster_raw.png` is strong and only Channel B QR placement/size needs adjustment, **re-run `composite_overlay.py` directly on `poster_raw.png`**. If a Channel A render has a single local sizing/logo-fidelity/cleanup flaw, either apply 1 targeted image edit on `poster.png` or fix the exact line in `prompts/poster.md` and regenerate once.

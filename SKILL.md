@@ -11,7 +11,7 @@ Generates production-ready, designer-grade posters using **Pure Text-Only De-The
 
 To achieve high visual craft without template repetition or bundled image assets:
 
-1. **Pure Text-Only by Default, Dual-Pipeline When User Supplies Images**: Never rely on bundled template reference images. When no user image is provided, run the pure text-only path unchanged. When the user supplies image(s) (style/layout refs, product photos, portraits, scenes, QR codes, or strict brand logos), inspect and route each image into **Channel A (Img2Img)** or **Channel B (Reserve Slot + Precision Overlay)** via `references/reference-assets.md`.
+1. **Pure Text-Only by Default, Dual-Pipeline When User Supplies Images**: Never rely on bundled template reference images. When no user image is provided, run the pure text-only path unchanged. When the user supplies image(s) (style/layout refs, product photos, portraits, scenes, brand logos, or QR codes), inspect and route each image into **Channel A (Img2Img: style/layout, product, portrait, scene, logo)** or **Channel B (Clean Corner + Exact-Pixel Overlay: QR codes ONLY)** via `references/reference-assets.md`.
 2. **Locked Style Genes (`references/styles/<id>.md` or Inspected Reference DNA)**:
    - Without a `style_layout` reference (or when `--style <catalog-id>` is explicitly locked), load enduring aesthetic genes from a de-themed catalog card: medium & tactile craft, typography skeleton, contrast grammar, and trigger anchors.
    - With a `style_layout` reference (and `--style` omitted / `auto` / `reference-style`), **the inspected reference image itself becomes your style/layout card**: extract its concrete visual DNA (medium, texture, color ratios, typography anatomy, composition skeleton, visual device) within the user's requested scope, and **never let an unrequested catalog card hijack it**.
@@ -26,7 +26,7 @@ To achieve high visual craft without template repetition or bundled image assets
 | `--aspect` | `3:4` (default), `9:16` (mobile/vertical), `2:3`, `4:5`, `1:1`, `16:9` (widescreen) |
 | `--lang` | Defaults to the source brief's language (`zh`, `en`, `ja`, etc.) |
 | `--backend` | Runtime-discovered image tool/model (if multiple exist and unspecified, confirm once with the user) |
-| `--ref` | Optional user-supplied image path(s) (auto-routed by visual intent: style/layout/product/portrait/scene → Channel A img2img; QR code/strict logo → Channel B reserve slot + post-composite) |
+| `--ref` | Optional user-supplied image path(s) (auto-routed by visual intent: style/layout/product/portrait/scene/logo → Channel A img2img; QR code → Channel B clean corner + post-composite) |
 
 Check `.baoyu-skills/poster-generator/EXTEND.md` or `~/.baoyu-skills/poster-generator/EXTEND.md` (project before user) if present for user defaults (preferred style, aspect, language, or default image backend).
 
@@ -43,8 +43,8 @@ Check `.baoyu-skills/poster-generator/EXTEND.md` or `~/.baoyu-skills/poster-gene
    - For New Year and Spring Festival, resolve the celebration year and zodiac in Step 2A. A computed year guides the artwork. Print it only if supplied as copy or the user explicitly requests a year mark. Never invent event dates, locations, prices, product specifications, credits, people, logos, QR codes, or clickable UI buttons/pills.
    - CTA is extractive-only: include it only if explicitly provided in the brief, rendered as ordinary static poster typography (never a clickable button).
 4. **Reference Assets (Conditional — Skip if No User Image Was Provided)**:
-   - If the user attached or passed any image(s) (`--ref`), **read `references/reference-assets.md` now** before Step 2. Visually inspect each image together with the brief and classify it into **Channel A (Img2Img: `product`, `portrait`, `scene`, `style_layout`)** or **Channel B (Exact-Pixel Overlay: `qr_code`, `strict_logo`)**.
-   - Never pass `qr_code` to the image backend. Follow the guide's default Channel B routing for `strict_logo` unless the host runtime overrides logo routing to Channel A or the user asks to print/emboss the logo onto a 3D scene surface.
+   - If the user attached or passed any image(s) (`--ref`), **read `references/reference-assets.md` now** before Step 2. Visually inspect each image together with the brief and classify it into **Channel A (Img2Img: `product`, `portrait`, `scene`, `style_layout`, `strict_logo`)** or **Channel B (Exact-Pixel Overlay: `qr_code` ONLY)**.
+   - **Never pass `qr_code` to the image backend** (models distort QR modules and break scanning; QR codes are always composited afterward via `composite_overlay.py`). **Pass ALL supplied brand logos (`strict_logo`) directly to the image backend as Channel A references**, preserving exact outer contour, backing, symbol strokes, wordmark spelling, and colors.
    - **Logo ≠ Main Visual**: A supplied `strict_logo` or app icon is a **brand identity mark**, never a giant blown-up hero visual—keep logos at a refined, tasteful brand-mark scale (typically ~14%–28% of poster width; never stretch a logo across 60–90% of the canvas to fill empty space).
    - Distinguish genuine product/app visuals from reference examples of other products. If a brief forbids fabricating app UI/screenshots and none were supplied, **never invent interface elements** (no fake dashboards, charts, search bars, buttons, navigation tabs, wireframes, or feature pills). When the layout reference uses a hand-held smartphone or device frame as its app-launch hero, keep that clean physical device stage with a **pure solid-color brand splash screen** displaying only the official logo at realistic app-icon scale (zero invented UI chrome); otherwise let an authentic topic visual or disciplined typography carry the main visual while keeping the logo at brand-mark scale.
    - If no user image was provided, skip `references/reference-assets.md` completely and follow the Pure Text-Only path unchanged.
@@ -135,12 +135,12 @@ Add `--strict-copy` for supplied-wording-only briefs, `--no-screen-source` when 
 
 Render the checked `prompts/poster.md` with the selected image backend.
 - Map `--aspect` to the aspect ratio or pixel resolution supported by that backend (for pixel-based backends: `9:16 → 1152x2048`, `3:4 → 1536x2048`, `2:3 → 1365x2048`, `4:5 → 1600x2000`, `1:1 → 2048x2048`, `16:9 → 2048x1152`, or the closest supported equivalent).
-- Pass **only Channel A** reference image(s) (`style_layout`, `product`, `portrait`, `scene`, plus any host-routed Channel A logo) in the exact 1-based order referenced in `prompts/poster.md`. Never pass Channel B (`qr_code`, default `strict_logo`) to the image backend.
-- **No Channel B overlays**: save the rendered output directly to `poster/{topic-slug}/poster.png`.
-- **Channel B overlays present (`qr_code` and/or `strict_logo`)**:
-  1. Save the rendered base poster to `poster/{topic-slug}/poster_raw.png` (keep the target QR/logo corner clean and unobstructed using natural poster background—never paint a white placeholder box for QR codes).
+- Pass **only Channel A** reference image(s) (`style_layout`, `product`, `portrait`, `scene`, `strict_logo`) in the exact 1-based order referenced in `prompts/poster.md`. Never pass `qr_code` (Channel B) to the image backend.
+- **No `qr_code` (Channel B) present**: save the rendered output directly to `poster/{topic-slug}/poster.png`.
+- **`qr_code` (Channel B) present**:
+  1. Save the rendered base poster to `poster/{topic-slug}/poster_raw.png` (keep the target QR corner clean and unobstructed using natural poster background—never paint a white placeholder box for QR codes).
   2. Run `<skill_dir>/scripts/composite_overlay.py inspect` (with `--anchor` and `--grid`) to auto-score unobstructed `suggested_qr_slots` (`S#1`) and visually verify alignment on `poster_grid.png`.
-  3. Run `<skill_dir>/scripts/composite_overlay.py paste` to composite the exact-pixel QR code (with its own single crisp tight `#FFFFFF` quiet zone, ~15%–18% width, zero extra outer box) and/or strict brand logo onto `poster_raw.png` → `poster/{topic-slug}/poster.png` (following `references/reference-assets.md` Section 3C).
+  3. Run `<skill_dir>/scripts/composite_overlay.py paste --type qr` to composite the exact-pixel QR code (with its own single crisp tight `#FFFFFF` quiet zone, ~15%–18% width, zero extra outer box) onto `poster_raw.png` → `poster/{topic-slug}/poster.png` (following `references/reference-assets.md` Section 3C).
 
 ### Step 6: Mandatory Visual QA & Delivery
 1. **Inspect the generated `poster.png`** with an image-reading tool. Check:
@@ -159,6 +159,6 @@ poster/{topic-slug}/
 ├── source-{slug}.md
 ├── ref1_grid.png         # optional coordinate grid from analyze_reference.py
 ├── prompts/poster.md
-├── poster_raw.png        # only when Channel B (QR / strict logo) compositing is used
+├── poster_raw.png        # only when Channel B (QR code) compositing is used
 └── poster.png
 ```

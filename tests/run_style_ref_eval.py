@@ -309,6 +309,9 @@ def run_case(dest: Path, case_id: str, case: dict, model: str, backend: str,
     hijacked_catalog = (case.get("expected_style") == "reference-style") and bool(catalog_card_reads)
     qr_check = verify_qr_in_poster(final_poster) if (final_poster and case.get("has_qr")) else None
     codeorbit_metrics = measure_codeorbit_poster(final_poster) if (final_poster and case_id == "codeorbit") else None
+    has_qr = bool(case.get("has_qr"))
+    # Routing contract: ONLY qr_code uses Channel B compositing; strict_logo always goes to Channel A directly
+    routing_ok = (composited_overlay if has_qr else not composited_overlay)
 
     ok = (
         status == 0
@@ -317,6 +320,7 @@ def run_case(dest: Path, case_id: str, case: dict, model: str, backend: str,
         and len(image_calls) >= 1
         and check_problem is None
         and not hijacked_catalog
+        and routing_ok
         and (qr_check is None or not qr_check.get("checked") or qr_check.get("scannable"))
     )
 
@@ -336,6 +340,7 @@ def run_case(dest: Path, case_id: str, case: dict, model: str, backend: str,
         "analyzed_ref": analyzed_ref,
         "checked_timing": checked_timing,
         "composited_overlay": composited_overlay,
+        "routing_ok": routing_ok,
         "catalog_card_reads": catalog_card_reads,
         "hijacked_catalog": hijacked_catalog,
         "image_calls_count": len(image_calls),
